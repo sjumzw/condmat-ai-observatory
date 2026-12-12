@@ -1,0 +1,728 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Part 1: 10-Year Macro Map — Condensed Matter AI Observatory</title>
+<style>
+:root {
+  --bg: #f8fafc;
+  --card: #ffffff;
+  --ink: #0f172a;
+  --muted: #475569;
+  --subtle: #64748b;
+  --line: #e2e8f0;
+  --soft: #f1f5f9;
+  --accent: #2563eb;
+  --accent-soft: #eff6ff;
+  --warm: #dc2626;
+  --warm-soft: #fef2f2;
+  --green: #059669;
+  --green-soft: #ecfdf5;
+  --amber: #b45309;
+  --amber-soft: #fffbeb;
+  --violet: #7c3aed;
+  --violet-soft: #f5f3ff;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  background: var(--bg);
+  color: var(--ink);
+  line-height: 1.62;
+  font-size: 15px;
+}
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+code, pre {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+code {
+  background: var(--soft);
+  padding: 1px 5px;
+  border-radius: 4px;
+  font-size: 0.86em;
+}
+pre {
+  background: #0f172a;
+  color: #e2e8f0;
+  padding: 14px 16px;
+  border-radius: 10px;
+  overflow-x: auto;
+  font-size: 0.82rem;
+  line-height: 1.5;
+}
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--line);
+}
+.topbar-inner {
+  max-width: 1140px;
+  margin: 0 auto;
+  padding: 10px 20px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.brand {
+  font-weight: 700;
+  color: var(--ink);
+  font-size: 0.96rem;
+  letter-spacing: -0.01em;
+}
+.brand span { color: var(--accent); }
+nav.nav-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+nav.nav-links a {
+  color: var(--muted);
+  font-size: 0.84rem;
+  font-weight: 500;
+  padding: 5px 11px;
+  border-radius: 999px;
+  border: 1px solid transparent;
+}
+nav.nav-links a:hover {
+  background: var(--soft);
+  color: var(--ink);
+  text-decoration: none;
+}
+nav.nav-links a.active {
+  background: var(--ink);
+  color: #fff;
+}
+.wrap {
+  max-width: 1140px;
+  margin: 0 auto;
+  padding: 28px 20px 64px;
+}
+header.hero { margin-bottom: 24px; }
+.eyebrow {
+  display: inline-block;
+  font-size: 0.74rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--accent);
+  background: var(--accent-soft);
+  padding: 3px 10px;
+  border-radius: 999px;
+  margin-bottom: 10px;
+}
+h1 {
+  font-size: 1.8rem;
+  line-height: 1.25;
+  margin: 0 0 8px;
+  letter-spacing: -0.02em;
+}
+h2 {
+  font-size: 1.22rem;
+  margin: 0 0 8px;
+  letter-spacing: -0.01em;
+}
+h3 {
+  font-size: 1.02rem;
+  margin: 14px 0 6px;
+}
+.lead {
+  color: var(--muted);
+  font-size: 0.96rem;
+  margin: 0;
+  max-width: 900px;
+}
+.kpis {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(215px, 1fr));
+  gap: 12px;
+  margin: 22px 0 26px;
+}
+.kpi {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 15px 17px;
+}
+.kpi .k-label { font-size: 0.78rem; color: var(--muted); font-weight: 500; }
+.kpi .k-val {
+  font-size: 1.55rem;
+  font-weight: 800;
+  margin: 4px 0 3px;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.02em;
+}
+.kpi .k-sub { font-size: 0.78rem; color: var(--subtle); }
+section.card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 22px 24px;
+  margin-bottom: 22px;
+}
+.sec-desc {
+  font-size: 0.89rem;
+  color: var(--muted);
+  margin: 0 0 14px;
+}
+.grid-2 {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 16px;
+}
+.grid-3 {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 14px;
+}
+.subcard {
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 16px 18px;
+  background: #fff;
+}
+.subcard-muted {
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 15px 17px;
+  background: var(--bg);
+}
+.callout {
+  margin-top: 12px;
+  padding: 12px 15px;
+  border-radius: 9px;
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-left: 4px solid var(--accent);
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+.callout.warn {
+  background: var(--amber-soft);
+  border-color: #fde68a;
+  border-left-color: var(--amber);
+  color: #78350f;
+}
+.callout.good {
+  background: var(--green-soft);
+  border-color: #a7f3d0;
+  border-left-color: var(--green);
+  color: #065f46;
+}
+.badge {
+  display: inline-block;
+  font-size: 0.74rem;
+  font-weight: 600;
+  padding: 2px 8px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: var(--soft);
+  color: var(--ink);
+  white-space: nowrap;
+}
+.badge.green { background: var(--green-soft); color: #065f46; border-color: #a7f3d0; }
+.badge.blue { background: var(--accent-soft); color: #1e40af; border-color: #bfdbfe; }
+.badge.amber { background: var(--amber-soft); color: #92400e; border-color: #fde68a; }
+.badge.red { background: var(--warm-soft); color: #991b1b; border-color: #fecaca; }
+.badge.violet { background: var(--violet-soft); color: #5b21b6; border-color: #ddd6fe; }
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  margin-bottom: 12px;
+}
+.ctrl-sep { width: 1px; height: 20px; background: var(--line); margin: 0 4px; }
+.mode-btn {
+  border: 1px solid var(--line);
+  background: var(--soft);
+  color: var(--ink);
+  padding: 5px 12px;
+  border-radius: 999px;
+  font-size: 0.82rem;
+  font-weight: 500;
+  cursor: pointer;
+}
+.mode-btn:hover { background: #e2e8f0; }
+.mode-btn.active { background: var(--ink); color: #fff; border-color: var(--ink); }
+.search-input {
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 6px 14px;
+  font-size: 0.84rem;
+  min-width: 220px;
+  outline: none;
+}
+.search-input:focus { border-color: var(--accent); }
+.legend { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 10px; }
+.leg-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.79rem;
+  padding: 4px 10px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: #fff;
+  cursor: pointer;
+  user-select: none;
+}
+.leg-item.off { opacity: 0.4; background: var(--bg); }
+.swatch { width: 14px; height: 3px; border-radius: 2px; display: inline-block; }
+.swatch.dashed { border-top: 2px dashed; height: 0; background: transparent !important; }
+.chart-box { position: relative; width: 100%; overflow-x: auto; }
+svg.chart { width: 100%; height: auto; display: block; }
+.tooltip {
+  position: absolute;
+  pointer-events: none;
+  background: rgba(15, 23, 42, 0.95);
+  color: #fff;
+  padding: 9px 12px;
+  border-radius: 8px;
+  font-size: 0.78rem;
+  line-height: 1.48;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+  display: none;
+  z-index: 20;
+  min-width: 200px;
+}
+.table-wrap { width: 100%; overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; font-size: 0.85rem; }
+th, td {
+  padding: 8px 10px;
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+  vertical-align: top;
+}
+th {
+  font-size: 0.76rem;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--muted);
+  font-weight: 700;
+  background: var(--bg);
+}
+td.num, th.num {
+  text-align: right;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+.bar-wrap { display: flex; align-items: center; gap: 8px; min-width: 140px; }
+.bar { height: 8px; border-radius: 4px; background: var(--accent); flex-shrink: 0; }
+.bar-warm { background: var(--warm); }
+.bar-green { background: var(--green); }
+.bar-violet { background: var(--violet); }
+table.hm th { text-align: center; }
+table.hm th:first-child, table.hm td:first-child { text-align: left; white-space: nowrap; }
+table.hm td.hm-cell {
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+  border: 1px solid #fff;
+  padding: 9px 6px;
+  font-size: 0.82rem;
+}
+table.hm td.hm-meta {
+  text-align: right;
+  color: var(--muted);
+  font-size: 0.78rem;
+  white-space: nowrap;
+}
+.paper-card {
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 15px 17px;
+  margin-bottom: 12px;
+  background: #fff;
+}
+.paper-card:target {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.16);
+}
+.paper-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: center;
+  margin-bottom: 6px;
+}
+.paper-title { font-weight: 700; font-size: 0.97rem; margin: 0 0 8px; color: var(--ink); }
+.field-row { margin: 5px 0; font-size: 0.86rem; }
+.field-label { font-weight: 700; color: var(--ink); }
+.quote {
+  display: block;
+  margin: 3px 0 0 10px;
+  padding-left: 9px;
+  border-left: 2px solid var(--line);
+  color: var(--subtle);
+  font-style: italic;
+  font-size: 0.8rem;
+}
+.cta-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  margin-top: 10px;
+  font-weight: 600;
+  font-size: 0.86rem;
+}
+footer.site-footer {
+  margin-top: 40px;
+  padding-top: 18px;
+  border-top: 1px solid var(--line);
+  color: var(--subtle);
+  font-size: 0.8rem;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 10px;
+}
+</style>
+</head>
+<body>
+<div class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="index.html">Condensed Matter <span>AI Observatory</span></a>
+    <nav class="nav-links" aria-label="Primary navigation"><a href="index.html" class="">Overview</a><a href="part1-macro-map.html" class="active">Part 1: 10-Year Map</a><a href="part2-recent-pulse.html" class="">Part 2: Recent Pulse</a><a href="part3-fulltext-evidence.html" class="">Part 3: Full-Text Audit</a><a href="methodology-and-caveats.html" class="">Methodology & Caveats</a></nav>
+  </div>
+</div>
+<main class="wrap">
+
+<header class="hero">
+  <div class="eyebrow">Part 1 &middot; 10-Year Macro Map (2016–2026)</div>
+  <h1>Subfield AI Penetration, Method Generations &amp; Pure-Physics Cross-Tab</h1>
+  <p class="lead">
+    Quantitative quarterly analysis of <strong>180,241 primary <code>cond-mat.*</code> preprints</strong> across 44 quarters (<code>2016-Q1</code>–<code>2026-Q4*</code>, grouped by initial submission month).
+  </p>
+</header>
+
+<div class="kpis">
+  <div class="kpi">
+    <div class="k-label">Overall AI Penetration (excl. <code>dis-nn</code>, 2026-Q4*)</div>
+    <div class="k-val">10.38%</div>
+    <div class="k-sub">511 / 4,922 papers (22.9&times; vs. 0.45% in 2016-Q1)</div>
+  </div>
+  <div class="kpi">
+    <div class="k-label">Materials Science (<code>cond-mat.mtrl-sci</code>, 2026-Q4*)</div>
+    <div class="k-val">23.10%</div>
+    <div class="k-sub">361 / 1,563 papers (#1 across all subfields)</div>
+  </div>
+  <div class="kpi">
+    <div class="k-label">MLIP Share Within AI Papers (2026-Q4*)</div>
+    <div class="k-val">27.6%</div>
+    <div class="k-sub">141 papers (up from 2.1% in 2020-Q1)</div>
+  </div>
+  <div class="kpi">
+    <div class="k-label">LLM / Foundation / Agents Share (2026-Q4*)</div>
+    <div class="k-val">13.9%</div>
+    <div class="k-sub">71 papers (rapid post-2025 takeoff)</div>
+  </div>
+</div>
+
+<div class="callout warn" style="margin-bottom:20px;">
+  <strong>Partial-Quarter Annotation (<code>2026-Q4*</code>):</strong> Metadata were harvested through <strong>Dec 12, 2026</strong> (~73% of a full quarter). Percentages (10.38%, 23.10%, 27.6%) are stable ratio estimates; raw <code>2026-Q4*</code> counts (511 AI papers) are lower bounds that already exceed full-quarter <code>2026-Q3</code> (508).
+</div>
+
+<section class="card">
+  <h2>Figure 1: 10-Year Subfield AI Penetration &amp; <code>cs.*</code> Cross-List Rate</h2>
+  <p class="sec-desc"><code>cond-mat.dis-nn</code> (Disordered Systems &amp; Neural Networks) is separated as a dashed series to prevent classical spin-glass neural network theory from inflating the overall baseline (<code>ALL_EXCL_DIS_NN</code>). Click legend pills to toggle series.</p>
+  <div class="controls">
+    <button class="mode-btn active" id="f1-mode-ai" onclick="setF1Mode('ai_pct')">AI Penetration (%)</button>
+    <button class="mode-btn" id="f1-mode-cs" onclick="setF1Mode('cs_pct')"><code>cs.*</code> Cross-List Rate (%)</button>
+  </div>
+  <div class="legend" id="f1-legend"></div>
+  <div class="chart-box">
+    <svg id="f1-svg" class="chart" viewBox="0 0 980 370"></svg>
+    <div id="f1-tip" class="tooltip"></div>
+  </div>
+</section>
+
+<section class="card">
+  <h2>Figure 2: Generational Shift Across 5 Specialized AI Method Families</h2>
+  <p class="sec-desc">Tracks explicit mentions of five specialized AI method families inside <code>ALL_EXCL_DIS_NN</code> AI papers. Papers may mention multiple families or only generic terms (<code>machine learning</code>, <code>neural network</code>), so shares do not sum to 100%.</p>
+  <div class="controls">
+    <button class="mode-btn active" id="f2-mode-share" onclick="setF2Mode('share')">Share of AI Papers (%)</button>
+    <button class="mode-btn" id="f2-mode-count" onclick="setF2Mode('count')">Quarterly Paper Count</button>
+  </div>
+  <div class="legend" id="f2-legend"></div>
+  <div class="chart-box">
+    <svg id="f2-svg" class="chart" viewBox="0 0 980 350"></svg>
+    <div id="f2-tip" class="tooltip"></div>
+  </div>
+  <div class="callout">
+    <strong>Lower-Bound Note (*):</strong> In Stage 2–3 vocabulary extraction, <code>gnn</code> (1 term) and <code>generative</code> (2 terms) capture fewer explicit model names than <code>mlip</code> (26 terms); interpret those two curves as strict lower bounds. See <a href="methodology-and-caveats.html">Methodology &amp; Caveats</a>.
+  </div>
+</section>
+
+<section class="card">
+  <h2>Figure 3: Subfield &times; Specialized AI Method Cross-Tab Heatmap</h2>
+  <p class="sec-desc">Compares specialized method adoption across the 8 main <code>cond-mat</code> subfields. <code>Broad AI</code> merges generic terms (<code>other_ai</code> + <code>classic_ml</code>).</p>
+  <div class="controls">
+    <button class="mode-btn active" id="f3-win-2y" onclick="setF3Win('recent_2y')">Recent 2y (2025–2026*)</button>
+    <button class="mode-btn" id="f3-win-10y" onclick="setF3Win('all_10y')">Full 10y (2016–2026*)</button>
+    <span class="ctrl-sep"></span>
+    <button class="mode-btn active" id="f3-val-pct" onclick="setF3Val('pct')">% of Subfield AI Papers</button>
+    <button class="mode-btn" id="f3-val-n" onclick="setF3Val('n')">Paper Count</button>
+  </div>
+  <div class="table-wrap" id="f3-wrap"></div>
+</section>
+
+<section class="card">
+  <h2>Figure 4: Pure-Physics Frontier Trends &times; AI Co-Occurrence (2025–2026*)</h2>
+  <p class="sec-desc">Compares AI co-occurrence across rapidly surging pure condensed-matter topics (red bars) versus applied/classic benchmarks (blue bars).</p>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Physics / Materials Topic</th>
+          <th class="num">2y Papers</th>
+          <th class="num">With AI</th>
+          <th>AI Co-Occurrence Rate</th>
+          <th class="num">MLIP</th>
+          <th class="num">LLM/Fnd.</th>
+          <th class="num">Phys-Opt</th>
+        </tr>
+      </thead>
+      <tbody><tr><td><strong>batteries</strong> <span class='badge blue' style='margin-left:6px;'>Benchmark: Applied Materials</span></td><td class='num'>292</td><td class='num'>95</td><td><div class='bar-wrap'><div class='bar' style='width:100px'></div><strong>32.5%</strong></div></td><td class='num'>36</td><td class='num'>4</td><td class='num'>8</td></tr><tr><td><strong>first-principles calculations</strong> <span class='badge red' style='margin-left:6px;'>Surging Frontier</span></td><td class='num'>68</td><td class='num'>5</td><td><div class='bar-wrap'><div class='bar bar-warm' style='width:23px'></div><strong>7.3%</strong></div></td><td class='num'>1</td><td class='num'>0</td><td class='num'>0</td></tr><tr><td><strong>spin-split electronic structure</strong> <span class='badge red' style='margin-left:6px;'>Surging Frontier</span></td><td class='num'>56</td><td class='num'>4</td><td><div class='bar-wrap'><div class='bar bar-warm' style='width:22px'></div><strong>7.1%</strong></div></td><td class='num'>0</td><td class='num'>0</td><td class='num'>2</td></tr><tr><td><strong>defect-mediated</strong> <span class='badge red' style='margin-left:6px;'>Surging Frontier</span></td><td class='num'>62</td><td class='num'>4</td><td><div class='bar-wrap'><div class='bar bar-warm' style='width:20px'></div><strong>6.5%</strong></div></td><td class='num'>0</td><td class='num'>0</td><td class='num'>0</td></tr><tr><td><strong>2D materials</strong> <span class='badge blue' style='margin-left:6px;'>Benchmark: Materials Class</span></td><td class='num'>5,671</td><td class='num'>340</td><td><div class='bar-wrap'><div class='bar' style='width:18px'></div><strong>6.0%</strong></div></td><td class='num'>47</td><td class='num'>26</td><td class='num'>32</td></tr><tr><td><strong>momentum-dependent spin splitting</strong> <span class='badge red' style='margin-left:6px;'>Surging Frontier</span></td><td class='num'>115</td><td class='num'>5</td><td><div class='bar-wrap'><div class='bar bar-warm' style='width:13px'></div><strong>4.3%</strong></div></td><td class='num'>0</td><td class='num'>0</td><td class='num'>0</td></tr><tr><td><strong>nonrelativistic spin</strong> <span class='badge red' style='margin-left:6px;'>Surging Frontier</span></td><td class='num'>73</td><td class='num'>3</td><td><div class='bar-wrap'><div class='bar bar-warm' style='width:13px'></div><strong>4.1%</strong></div></td><td class='num'>0</td><td class='num'>0</td><td class='num'>1</td></tr><tr><td><strong>topology</strong> <span class='badge blue' style='margin-left:6px;'>Benchmark: Classic Condensed Matter</span></td><td class='num'>5,623</td><td class='num'>229</td><td><div class='bar-wrap'><div class='bar' style='width:13px'></div><strong>4.1%</strong></div></td><td class='num'>18</td><td class='num'>19</td><td class='num'>28</td></tr><tr><td><strong>graphene</strong> <span class='badge blue' style='margin-left:6px;'>Benchmark: Classic Condensed Matter</span></td><td class='num'>1,854</td><td class='num'>71</td><td><div class='bar-wrap'><div class='bar' style='width:12px'></div><strong>3.8%</strong></div></td><td class='num'>9</td><td class='num'>5</td><td class='num'>10</td></tr><tr><td><strong>nonrelativistic spin splitting</strong> <span class='badge red' style='margin-left:6px;'>Surging Frontier</span></td><td class='num'>105</td><td class='num'>4</td><td><div class='bar-wrap'><div class='bar bar-warm' style='width:12px'></div><strong>3.8%</strong></div></td><td class='num'>0</td><td class='num'>0</td><td class='num'>0</td></tr><tr><td><strong>momentum-dependent spin texture</strong> <span class='badge red' style='margin-left:6px;'>Surging Frontier</span></td><td class='num'>134</td><td class='num'>5</td><td><div class='bar-wrap'><div class='bar bar-warm' style='width:11px'></div><strong>3.7%</strong></div></td><td class='num'>0</td><td class='num'>0</td><td class='num'>0</td></tr><tr><td><strong>magnetism</strong> <span class='badge blue' style='margin-left:6px;'>Benchmark: Classic Condensed Matter</span></td><td class='num'>9,383</td><td class='num'>303</td><td><div class='bar-wrap'><div class='bar' style='width:10px'></div><strong>3.2%</strong></div></td><td class='num'>28</td><td class='num'>16</td><td class='num'>32</td></tr><tr><td><strong>odd-parity spin</strong> <span class='badge red' style='margin-left:6px;'>Surging Frontier</span></td><td class='num'>34</td><td class='num'>1</td><td><div class='bar-wrap'><div class='bar bar-warm' style='width:9px'></div><strong>2.9%</strong></div></td><td class='num'>0</td><td class='num'>0</td><td class='num'>0</td></tr><tr><td><strong>superconductivity</strong> <span class='badge blue' style='margin-left:6px;'>Benchmark: Classic Condensed Matter</span></td><td class='num'>4,464</td><td class='num'>114</td><td><div class='bar-wrap'><div class='bar' style='width:8px'></div><strong>2.5%</strong></div></td><td class='num'>14</td><td class='num'>6</td><td class='num'>8</td></tr><tr><td><strong>bilayer nickelates</strong> <span class='badge red' style='margin-left:6px;'>Surging Frontier</span></td><td class='num'>83</td><td class='num'>2</td><td><div class='bar-wrap'><div class='bar bar-warm' style='width:7px'></div><strong>2.4%</strong></div></td><td class='num'>0</td><td class='num'>0</td><td class='num'>0</td></tr><tr><td><strong>altermagnetism</strong> <span class='badge red' style='margin-left:6px;'>Surging Frontier</span></td><td class='num'>1,235</td><td class='num'>27</td><td><div class='bar-wrap'><div class='bar bar-warm' style='width:7px'></div><strong>2.2%</strong></div></td><td class='num'>0</td><td class='num'>0</td><td class='num'>3</td></tr><tr><td><strong>wave magnetism</strong> <span class='badge red' style='margin-left:6px;'>Surging Frontier</span></td><td class='num'>56</td><td class='num'>1</td><td><div class='bar-wrap'><div class='bar bar-warm' style='width:6px'></div><strong>1.8%</strong></div></td><td class='num'>0</td><td class='num'>0</td><td class='num'>0</td></tr><tr><td><strong>wave magnets</strong> <span class='badge red' style='margin-left:6px;'>Surging Frontier</span></td><td class='num'>44</td><td class='num'>0</td><td><div class='bar-wrap'><div class='bar bar-warm' style='width:2px'></div><strong>0.0%</strong></div></td><td class='num'>0</td><td class='num'>0</td><td class='num'>0</td></tr></tbody>
+    </table>
+  </div>
+</section>
+
+<section class="card">
+  <h2>Non-AI Condensed Matter Surge Column (Top 20 Fastest-Growing Physics Terms)</h2>
+  <p class="sec-desc">Ranked by smoothed surge ratio comparing recent 8 quarters (<code>2025-Q1</code>–<code>2026-Q4*</code>) against the 16-quarter baseline (<code>2021-Q1</code>–<code>2024-Q4</code>) across all primary <code>cond-mat</code> papers. Altermagnetism and nonrelativistic / odd-parity spin splitting dominate pure-physics momentum.</p>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th class="num">#</th>
+          <th>Canonical Physics Concept (Sample Terms)</th>
+          <th class="num">Surge Ratio</th>
+          <th class="num">Recent 2y DF</th>
+          <th class="num">Baseline 4y DF</th>
+          <th class="num">10y Total DF</th>
+        </tr>
+      </thead>
+      <tbody><tr><td class='num'>1</td><td><strong>momentum-dependent spin splitting</strong><br><span style='font-size:0.75rem;color:var(--subtle);'>momentum-dependent spin splitting</span></td><td class='num'><strong>13.33&times;</strong></td><td class='num'>115</td><td class='num'>8</td><td class='num'>127</td></tr><tr><td class='num'>2</td><td><strong>momentum-dependent spin texture</strong><br><span style='font-size:0.75rem;color:var(--subtle);'>momentum-dependent spin</span></td><td class='num'><strong>8.46&times;</strong></td><td class='num'>134</td><td class='num'>20</td><td class='num'>162</td></tr><tr><td class='num'>3</td><td><strong>odd-parity spin</strong><br><span style='font-size:0.75rem;color:var(--subtle);'>odd-parity spin</span></td><td class='num'><strong>8.23&times;</strong></td><td class='num'>34</td><td class='num'>1</td><td class='num'>36</td></tr><tr><td class='num'>4</td><td><strong>odd-parity magnet</strong><br><span style='font-size:0.75rem;color:var(--subtle);'>odd-parity magnets</span></td><td class='num'><strong>7.75&times;</strong></td><td class='num'>27</td><td class='num'>0</td><td class='num'>27</td></tr><tr><td class='num'>5</td><td><strong>nonrelativistic spin splitting</strong><br><span style='font-size:0.75rem;color:var(--subtle);'>non-relativistic spin; nonrelativistic spin splitting</span></td><td class='num'><strong>6.95&times;</strong></td><td class='num'>105</td><td class='num'>19</td><td class='num'>124</td></tr><tr><td class='num'>6</td><td><strong>wave magnetism</strong><br><span style='font-size:0.75rem;color:var(--subtle);'>wave magnet; wave magnetism</span></td><td class='num'><strong>6.72&times;</strong></td><td class='num'>56</td><td class='num'>8</td><td class='num'>66</td></tr><tr><td class='num'>7</td><td><strong>symmetry framework</strong><br><span style='font-size:0.75rem;color:var(--subtle);'>symmetry framework</span></td><td class='num'><strong>6.50&times;</strong></td><td class='num'>22</td><td class='num'>0</td><td class='num'>22</td></tr><tr><td class='num'>8</td><td><strong>nonrelativistic spin</strong><br><span style='font-size:0.75rem;color:var(--subtle);'>nonrelativistic spin</span></td><td class='num'><strong>6.42&times;</strong></td><td class='num'>73</td><td class='num'>13</td><td class='num'>88</td></tr><tr><td class='num'>9</td><td><strong>spin-split electronic structure</strong><br><span style='font-size:0.75rem;color:var(--subtle);'>spin-split electronic</span></td><td class='num'><strong>6.29&times;</strong></td><td class='num'>56</td><td class='num'>9</td><td class='num'>68</td></tr><tr><td class='num'>10</td><td><strong>altermagnetism</strong><br><span style='font-size:0.75rem;color:var(--subtle);'>altermagnet; altermagnet am; altermagnet candidate; altermagnet mnte; altermagnetic</span></td><td class='num'><strong>6.28&times;</strong></td><td class='num'>1,235</td><td class='num'>314</td><td class='num'>1,549</td></tr><tr><td class='num'>11</td><td><strong>real-space imaging</strong><br><span style='font-size:0.75rem;color:var(--subtle);'>direct real-space</span></td><td class='num'><strong>6.07&times;</strong></td><td class='num'>24</td><td class='num'>1</td><td class='num'>31</td></tr><tr><td class='num'>12</td><td><strong>bilayer nickelates</strong><br><span style='font-size:0.75rem;color:var(--subtle);'>bilayer nickelates</span></td><td class='num'><strong>6.02&times;</strong></td><td class='num'>83</td><td class='num'>17</td><td class='num'>100</td></tr><tr><td class='num'>13</td><td><strong>magnon splitting</strong><br><span style='font-size:0.75rem;color:var(--subtle);'>magnon splitting</span></td><td class='num'><strong>5.73&times;</strong></td><td class='num'>26</td><td class='num'>2</td><td class='num'>30</td></tr><tr><td class='num'>14</td><td><strong>antiparallel sublattices</strong><br><span style='font-size:0.75rem;color:var(--subtle);'>opposite-spin sublattices</span></td><td class='num'><strong>5.63&times;</strong></td><td class='num'>22</td><td class='num'>1</td><td class='num'>23</td></tr><tr><td class='num'>15</td><td><strong>compensated collinear magnetism</strong><br><span style='font-size:0.75rem;color:var(--subtle);'>compensated collinear</span></td><td class='num'><strong>5.54&times;</strong></td><td class='num'>25</td><td class='num'>2</td><td class='num'>29</td></tr><tr><td class='num'>16</td><td><strong>defect-mediated</strong><br><span style='font-size:0.75rem;color:var(--subtle);'>defect-mediated</span></td><td class='num'><strong>5.50&times;</strong></td><td class='num'>62</td><td class='num'>13</td><td class='num'>91</td></tr><tr><td class='num'>17</td><td><strong>first-principles calculations</strong><br><span style='font-size:0.75rem;color:var(--subtle);'>combining first-principles calculations; employ first-principles calculations</span></td><td class='num'><strong>5.44&times;</strong></td><td class='num'>68</td><td class='num'>15</td><td class='num'>109</td></tr><tr><td class='num'>18</td><td><strong>collective mode</strong><br><span style='font-size:0.75rem;color:var(--subtle);'>collective-mode</span></td><td class='num'><strong>5.42&times;</strong></td><td class='num'>21</td><td class='num'>1</td><td class='num'>28</td></tr><tr><td class='num'>19</td><td><strong>wave magnets</strong><br><span style='font-size:0.75rem;color:var(--subtle);'>wave magnets</span></td><td class='num'><strong>5.38&times;</strong></td><td class='num'>44</td><td class='num'>8</td><td class='num'>52</td></tr><tr><td class='num'>20</td><td><strong>Ruddlesden-Popper nickelate</strong><br><span style='font-size:0.75rem;color:var(--subtle);'>rp nickelates; ruddlesden-popper nickelate</span></td><td class='num'><strong>5.24&times;</strong></td><td class='num'>46</td><td class='num'>9</td><td class='num'>57</td></tr></tbody>
+    </table>
+  </div>
+</section>
+
+<section class="card">
+  <h2>Glossary of Subfields &amp; Method Abbreviations</h2>
+  <div class="grid-2" style="font-size:0.86rem;">
+    <div>
+      <strong>arXiv Condensed Matter Subfields</strong>
+      <ul style="margin:6px 0;padding-left:18px;color:var(--muted);">
+        <li><code>cond-mat.mtrl-sci</code>: Materials Science</li>
+        <li><code>cond-mat.mes-hall</code>: Mesoscale and Nanoscale Physics</li>
+        <li><code>cond-mat.str-el</code>: Strongly Correlated Electrons</li>
+        <li><code>cond-mat.soft</code>: Soft Condensed Matter</li>
+        <li><code>cond-mat.stat-mech</code>: Statistical Mechanics</li>
+        <li><code>cond-mat.supr-con</code>: Superconductivity</li>
+        <li><code>cond-mat.quant-gas</code>: Quantum Gases</li>
+        <li><code>cond-mat.dis-nn</code>: Disordered Systems and Neural Networks</li>
+      </ul>
+    </div>
+    <div>
+      <strong>AI / Computational Physics Abbreviations</strong>
+      <ul style="margin:6px 0;padding-left:18px;color:var(--muted);">
+        <li><strong>MLIP / uMLIP</strong>: Machine-Learning / Universal Interatomic Potential</li>
+        <li><strong>DFT</strong>: Density Functional Theory</li>
+        <li><strong>GNN</strong>: Graph Neural Network (e.g., equivariant message-passing models)</li>
+        <li><strong>LLM</strong>: Large Language Model / Foundation &amp; Agentic Workflows</li>
+        <li><strong>Phys-Opt / PINN / BO</strong>: Physics-Informed ML, Bayesian Optimization, Active Learning, Closed-Loop / SDL</li>
+        <li><strong>DF</strong>: Document Frequency (number of unique papers mentioning a term)</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<footer class="site-footer">
+  <div><strong>Condensed Matter AI Observatory</strong> (`cond-mat × AI`, 2016–2026) &middot; Code: MIT &middot; Derived Data &amp; Reports: CC BY 4.0</div>
+  <div>Thank you to arXiv for use of its open access interoperability.</div>
+</footer>
+</main>
+<script>
+const F1 = {"quarters": ["2016-Q1", "2016-Q2", "2016-Q3", "2016-Q4", "2017-Q1", "2017-Q2", "2017-Q3", "2017-Q4", "2018-Q1", "2018-Q2", "2018-Q3", "2018-Q4", "2019-Q1", "2019-Q2", "2019-Q3", "2019-Q4", "2020-Q1", "2020-Q2", "2020-Q3", "2020-Q4", "2021-Q1", "2021-Q2", "2021-Q3", "2021-Q4", "2022-Q1", "2022-Q2", "2022-Q3", "2022-Q4", "2023-Q1", "2023-Q2", "2023-Q3", "2023-Q4", "2024-Q1", "2024-Q2", "2024-Q3", "2024-Q4", "2025-Q1", "2025-Q2", "2025-Q3", "2025-Q4", "2026-Q1", "2026-Q2", "2026-Q3", "2026-Q4"], "series": [{"key": "ALL_EXCL_DIS_NN", "label": "All cond-mat (excl. dis-nn)", "color": "#0f172a", "dashed": false, "ai_pct": [0.453, 0.656, 0.616, 0.798, 0.758, 1.095, 1.08, 0.976, 1.424, 1.226, 1.48, 1.938, 2.169, 1.801, 1.727, 1.78, 2.672, 2.765, 2.206, 3.139, 3.373, 3.758, 3.662, 3.814, 4.347, 3.951, 4.417, 4.97, 4.608, 5.516, 5.452, 5.852, 5.575, 6.35, 6.347, 6.256, 6.866, 6.758, 8.038, 8.252, 8.914, 8.638, 8.98, 10.382], "cs_pct": [0.255, 0.257, 0.196, 0.55, 0.146, 0.164, 0.51, 0.139, 0.199, 0.245, 0.285, 0.437, 0.467, 0.491, 0.594, 0.638, 0.844, 0.538, 0.466, 1.07, 1.057, 1.022, 1.524, 1.132, 1.074, 1.651, 1.131, 1.746, 1.45, 1.576, 1.687, 1.919, 1.475, 1.631, 1.647, 2.055, 2.038, 2.027, 2.194, 1.783, 2.377, 2.653, 2.174, 2.296], "ai_n": [16, 23, 22, 29, 26, 40, 36, 35, 50, 45, 52, 71, 79, 66, 64, 67, 95, 108, 90, 132, 134, 147, 137, 155, 170, 146, 164, 185, 178, 217, 210, 247, 223, 257, 262, 274, 310, 290, 370, 398, 435, 446, 508, 511], "tot_n": [3533, 3505, 3574, 3635, 3431, 3652, 3332, 3586, 3511, 3669, 3514, 3663, 3643, 3664, 3706, 3763, 3555, 3906, 4080, 4205, 3973, 3912, 3741, 4064, 3911, 3695, 3713, 3722, 3863, 3934, 3852, 4221, 4000, 4047, 4128, 4380, 4515, 4291, 4603, 4823, 4880, 5163, 5657, 4922]}, {"key": "cond-mat.mtrl-sci", "label": "Materials Science (mtrl-sci)", "color": "#2563eb", "dashed": false, "ai_pct": [0.885, 0.844, 1.068, 1.418, 1.693, 1.361, 2.171, 2.457, 3.676, 2.86, 3.086, 3.651, 4.994, 3.856, 3.534, 4.022, 4.082, 6.07, 4.464, 5.922, 7.13, 7.648, 9.422, 8.546, 9.54, 8.85, 10.398, 11.047, 9.78, 12.2, 11.459, 13.562, 12.522, 13.217, 15.012, 13.006, 14.295, 14.048, 17.596, 16.645, 18.346, 19.638, 19.207, 23.097], "cs_pct": [0.253, 0.121, 0.134, 0.473, 0.242, 0.113, 0.383, 0.0, 0.253, 0.33, 0.701, 0.471, 0.832, 0.498, 0.589, 0.447, 1.134, 0.532, 0.601, 1.946, 1.693, 2.199, 3.04, 2.115, 1.821, 4.069, 2.624, 4.167, 2.379, 3.05, 3.133, 3.863, 3.13, 2.909, 3.774, 3.972, 4.383, 4.345, 4.127, 3.663, 4.353, 4.676, 4.458, 4.415], "ai_n": [7, 7, 8, 12, 14, 12, 17, 20, 29, 26, 22, 31, 42, 31, 30, 36, 36, 57, 52, 70, 80, 80, 93, 97, 110, 87, 107, 114, 111, 132, 128, 158, 144, 159, 183, 167, 212, 194, 243, 259, 295, 315, 349, 361], "tot_n": [791, 829, 749, 846, 827, 882, 783, 814, 789, 909, 713, 849, 841, 804, 849, 895, 882, 939, 1165, 1182, 1122, 1046, 987, 1135, 1153, 983, 1029, 1032, 1135, 1082, 1117, 1165, 1150, 1203, 1219, 1284, 1483, 1381, 1381, 1556, 1608, 1604, 1817, 1563]}, {"key": "cond-mat.dis-nn", "label": "Disordered & Neural Nets (dis-nn, dashed)", "color": "#94a3b8", "dashed": true, "ai_pct": [2.899, 4.505, 13.043, 11.009, 11.538, 6.604, 8.602, 10.0, 7.547, 8.511, 24.731, 16.495, 21.429, 11.881, 14.563, 21.014, 15.596, 15.534, 15.315, 14.286, 22.321, 11.504, 22.689, 15.2, 26.415, 20.0, 14.173, 23.2, 23.932, 21.008, 23.276, 24.37, 25.926, 22.414, 28.696, 21.374, 23.932, 23.14, 30.252, 28.244, 31.544, 29.798, 26.22, 29.63], "cs_pct": [5.797, 3.604, 6.522, 4.587, 1.923, 5.66, 5.376, 6.0, 5.66, 7.447, 9.677, 9.278, 7.143, 6.931, 3.883, 13.043, 4.587, 6.796, 5.405, 3.759, 8.929, 8.85, 6.723, 8.0, 12.264, 11.429, 8.661, 7.2, 15.385, 10.924, 13.793, 6.723, 12.037, 12.069, 11.304, 10.687, 13.675, 8.264, 20.168, 6.107, 12.752, 14.141, 15.244, 12.963], "ai_n": [2, 5, 12, 12, 12, 7, 8, 10, 8, 8, 23, 16, 21, 12, 15, 29, 17, 16, 17, 19, 25, 13, 27, 19, 28, 21, 18, 29, 28, 25, 27, 29, 28, 26, 33, 28, 28, 28, 36, 37, 47, 59, 43, 48], "tot_n": [69, 111, 92, 109, 104, 106, 93, 100, 106, 94, 93, 97, 98, 101, 103, 138, 109, 103, 111, 133, 112, 113, 119, 125, 106, 105, 127, 125, 117, 119, 116, 119, 108, 116, 115, 131, 117, 121, 119, 131, 149, 198, 164, 162]}, {"key": "cond-mat.stat-mech", "label": "Statistical Mechanics (stat-mech)", "color": "#059669", "dashed": false, "ai_pct": [0.545, 1.404, 1.081, 0.802, 1.223, 2.4, 1.381, 1.266, 1.488, 2.302, 2.792, 3.125, 2.459, 2.428, 2.184, 1.923, 4.188, 3.091, 1.099, 3.046, 2.771, 4.096, 3.665, 3.902, 4.096, 1.996, 4.336, 3.684, 3.349, 6.591, 4.651, 4.38, 3.069, 5.742, 5.556, 5.702, 6.549, 7.532, 6.019, 5.459, 4.628, 4.786, 7.078, 5.97], "cs_pct": [0.817, 2.247, 1.351, 2.674, 0.917, 1.333, 3.039, 1.013, 1.19, 0.767, 1.269, 2.344, 1.366, 1.545, 1.942, 3.125, 2.618, 1.987, 1.538, 3.299, 1.763, 2.651, 4.712, 1.463, 2.41, 2.217, 2.71, 2.105, 3.11, 3.636, 3.101, 2.92, 1.79, 3.349, 1.263, 4.167, 2.519, 2.597, 3.935, 2.183, 4.225, 4.615, 3.163, 3.317], "ai_n": [2, 5, 4, 3, 4, 9, 5, 5, 5, 9, 11, 12, 9, 11, 9, 8, 16, 14, 5, 12, 11, 17, 14, 16, 17, 9, 16, 14, 14, 29, 18, 18, 12, 24, 22, 26, 26, 29, 26, 25, 23, 28, 47, 36], "tot_n": [367, 356, 370, 374, 327, 375, 362, 395, 336, 391, 394, 384, 366, 453, 412, 416, 382, 453, 455, 394, 397, 415, 382, 410, 415, 451, 369, 380, 418, 440, 387, 411, 391, 418, 396, 456, 397, 385, 432, 458, 497, 585, 664, 603]}, {"key": "cond-mat.str-el", "label": "Strongly Correlated (str-el)", "color": "#7c3aed", "dashed": false, "ai_pct": [0.363, 0.377, 1.239, 0.861, 0.395, 1.347, 1.172, 0.358, 1.248, 0.32, 1.003, 1.508, 2.291, 1.32, 0.638, 0.607, 1.757, 1.463, 1.917, 1.929, 2.091, 2.53, 1.163, 1.493, 1.855, 2.636, 1.157, 1.573, 2.604, 1.852, 0.692, 2.246, 1.99, 2.538, 1.645, 2.355, 2.636, 2.778, 2.515, 4.432, 4.231, 3.856, 4.715, 5.645], "cs_pct": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.178, 0.16, 0.0, 0.0, 0.0, 0.165, 0.0, 0.0, 0.176, 0.325, 0.319, 0.322, 0.348, 0.506, 0.498, 0.166, 0.169, 0.351, 0.165, 0.175, 0.694, 0.505, 0.519, 0.15, 0.332, 0.508, 0.0, 0.314, 0.775, 0.617, 0.74, 0.554, 1.41, 1.596, 0.372, 0.538], "ai_n": [2, 2, 7, 5, 2, 8, 6, 2, 7, 2, 6, 9, 14, 8, 4, 4, 10, 9, 12, 12, 12, 15, 7, 9, 11, 15, 7, 9, 15, 11, 4, 15, 12, 15, 10, 15, 17, 18, 17, 32, 30, 29, 38, 42], "tot_n": [551, 530, 565, 581, 506, 594, 512, 559, 561, 625, 598, 597, 611, 606, 627, 659, 569, 615, 626, 622, 574, 593, 602, 603, 593, 569, 605, 572, 576, 594, 578, 668, 603, 591, 608, 637, 645, 648, 676, 722, 709, 752, 806, 744]}, {"key": "cond-mat.soft", "label": "Soft Condensed Matter (soft)", "color": "#d97706", "dashed": false, "ai_pct": [0.294, 0.984, 0.282, 1.096, 0.295, 0.629, 0.302, 0.509, 0.56, 0.612, 1.14, 1.609, 0.809, 1.127, 2.519, 1.763, 2.611, 3.21, 2.54, 3.808, 2.569, 3.589, 1.777, 2.613, 3.218, 2.899, 2.296, 5.115, 5.357, 2.683, 5.036, 6.342, 4.826, 7.963, 4.118, 6.426, 5.094, 4.374, 7.069, 6.476, 7.372, 4.693, 5.537, 5.094], "cs_pct": [0.588, 0.0, 0.0, 0.274, 0.0, 0.0, 0.604, 0.254, 0.0, 0.0, 0.0, 0.536, 0.809, 1.408, 0.756, 1.259, 0.522, 0.988, 0.462, 1.202, 0.791, 0.478, 0.254, 1.425, 1.149, 0.725, 0.255, 1.79, 1.02, 0.976, 1.918, 1.691, 1.351, 1.405, 1.176, 1.606, 1.698, 1.789, 2.414, 1.714, 1.701, 2.166, 1.14, 1.887], "ai_n": [1, 3, 1, 4, 1, 2, 1, 2, 2, 2, 4, 6, 3, 4, 10, 7, 10, 13, 11, 19, 13, 15, 7, 11, 14, 12, 9, 20, 21, 11, 21, 30, 25, 34, 21, 32, 27, 22, 41, 34, 39, 26, 34, 27], "tot_n": [340, 305, 355, 365, 339, 318, 331, 393, 357, 327, 351, 373, 371, 355, 397, 397, 383, 405, 433, 499, 506, 418, 394, 421, 435, 414, 392, 391, 392, 410, 417, 473, 518, 427, 510, 498, 530, 503, 580, 525, 529, 554, 614, 530]}, {"key": "cond-mat.mes-hall", "label": "Mesoscale & Nanoscale (mes-hall)", "color": "#0891b2", "dashed": false, "ai_pct": [0.323, 0.558, 0.215, 0.324, 0.325, 0.913, 0.618, 0.587, 0.547, 0.339, 0.427, 1.067, 0.961, 0.849, 0.815, 1.237, 1.909, 1.012, 1.003, 1.19, 1.217, 1.278, 1.761, 1.235, 2.171, 2.148, 2.083, 2.42, 1.463, 2.051, 3.714, 1.98, 1.988, 1.746, 1.395, 2.921, 2.227, 1.899, 3.356, 3.229, 3.044, 2.717, 2.854, 2.995], "cs_pct": [0.215, 0.0, 0.108, 0.324, 0.0, 0.0, 0.124, 0.0, 0.0, 0.226, 0.0, 0.107, 0.107, 0.106, 0.582, 0.225, 0.597, 0.0, 0.111, 0.108, 0.73, 0.116, 0.503, 0.786, 0.511, 0.537, 0.368, 0.637, 0.732, 0.483, 0.531, 1.1, 0.373, 0.349, 1.047, 1.124, 0.117, 0.127, 0.671, 0.334, 0.564, 0.522, 0.761, 0.922], "ai_n": [3, 5, 2, 3, 3, 8, 5, 5, 5, 3, 4, 10, 9, 8, 7, 11, 16, 10, 9, 11, 10, 11, 14, 11, 17, 16, 17, 19, 12, 17, 28, 18, 16, 15, 12, 26, 19, 15, 30, 29, 27, 26, 30, 26], "tot_n": [929, 896, 929, 927, 922, 876, 809, 852, 914, 885, 936, 937, 937, 942, 859, 889, 838, 988, 897, 924, 822, 861, 795, 891, 783, 745, 816, 785, 820, 829, 754, 909, 805, 859, 860, 890, 853, 790, 894, 898, 887, 957, 1051, 868]}, {"key": "cond-mat.supr-con", "label": "Superconductivity (supr-con)", "color": "#dc2626", "dashed": false, "ai_pct": [0.315, 0.321, 0.0, 0.424, 0.697, 0.0, 0.727, 0.0, 0.342, 0.361, 0.667, 0.361, 0.0, 0.676, 0.311, 0.364, 1.22, 0.389, 0.0, 0.316, 1.497, 1.744, 0.291, 0.282, 0.326, 1.65, 1.038, 1.543, 1.538, 1.493, 0.756, 0.843, 2.795, 1.929, 1.893, 0.535, 2.356, 1.796, 2.145, 3.474, 3.2, 1.25, 1.238, 2.671], "cs_pct": [0.0, 0.0, 0.0, 0.424, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.898, 0.0, 0.291, 0.0, 0.326, 0.0, 0.0, 0.309, 0.308, 0.299, 0.504, 1.124, 0.932, 0.965, 0.315, 0.0, 0.524, 0.599, 0.536, 0.496, 0.267, 0.25, 0.0, 0.0], "ai_n": [1, 1, 0, 1, 2, 0, 2, 0, 1, 1, 2, 1, 0, 2, 1, 1, 3, 1, 0, 1, 5, 6, 1, 1, 1, 5, 3, 5, 5, 5, 3, 3, 9, 6, 6, 2, 9, 6, 8, 14, 12, 5, 5, 9], "tot_n": [317, 312, 297, 236, 287, 301, 275, 310, 292, 277, 300, 277, 304, 296, 322, 275, 246, 257, 266, 316, 334, 344, 344, 355, 307, 303, 289, 324, 325, 335, 397, 356, 322, 311, 317, 374, 382, 334, 373, 403, 375, 400, 404, 337]}, {"key": "cond-mat.quant-gas", "label": "Quantum Gases (quant-gas)", "color": "#db2777", "dashed": false, "ai_pct": [0.0, 0.0, 0.0, 0.0, 0.0, 0.397, 0.0, 0.0, 0.0, 0.877, 1.546, 0.913, 0.515, 1.036, 1.376, 0.0, 1.732, 1.282, 0.435, 2.609, 1.026, 1.456, 0.5, 3.167, 0.0, 0.495, 2.591, 1.878, 0.0, 4.525, 3.784, 1.835, 2.083, 1.429, 2.475, 1.81, 0.0, 2.727, 1.389, 1.478, 2.752, 5.263, 1.327, 2.513], "cs_pct": [0.0, 0.0, 0.0, 0.386, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.515, 0.0, 0.459, 0.0, 0.866, 0.427, 0.0, 0.0, 0.513, 0.0, 0.0, 0.452, 0.0, 0.495, 0.0, 0.0, 0.0, 0.452, 0.541, 0.0, 0.521, 0.952, 0.495, 0.0, 0.0, 0.455, 0.0, 0.0, 0.0, 1.215, 0.442, 0.503], "ai_n": [0, 0, 0, 0, 0, 1, 0, 0, 0, 2, 3, 2, 1, 2, 3, 0, 4, 3, 1, 6, 2, 3, 1, 7, 0, 1, 5, 4, 0, 10, 7, 4, 4, 3, 5, 4, 0, 6, 3, 3, 6, 13, 3, 5], "tot_n": [210, 243, 269, 259, 188, 252, 230, 232, 232, 228, 194, 219, 194, 193, 218, 211, 231, 234, 230, 230, 195, 206, 200, 221, 190, 202, 193, 213, 174, 221, 185, 218, 192, 210, 202, 221, 197, 220, 216, 203, 218, 247, 226, 199]}]};
+const F2 = {"quarters": ["2016-Q1", "2016-Q2", "2016-Q3", "2016-Q4", "2017-Q1", "2017-Q2", "2017-Q3", "2017-Q4", "2018-Q1", "2018-Q2", "2018-Q3", "2018-Q4", "2019-Q1", "2019-Q2", "2019-Q3", "2019-Q4", "2020-Q1", "2020-Q2", "2020-Q3", "2020-Q4", "2021-Q1", "2021-Q2", "2021-Q3", "2021-Q4", "2022-Q1", "2022-Q2", "2022-Q3", "2022-Q4", "2023-Q1", "2023-Q2", "2023-Q3", "2023-Q4", "2024-Q1", "2024-Q2", "2024-Q3", "2024-Q4", "2025-Q1", "2025-Q2", "2025-Q3", "2025-Q4", "2026-Q1", "2026-Q2", "2026-Q3", "2026-Q4"], "series": [{"key": "mlip", "label": "MLIP (Interatomic Potentials)", "color": "#2563eb", "share": [0.0, 0.0, 0.0, 0.0, 0.0, 2.5, 5.556, 2.857, 4.0, 6.667, 0.0, 0.0, 3.797, 3.03, 3.125, 1.493, 2.105, 5.556, 1.111, 2.273, 5.224, 4.082, 2.92, 3.871, 7.059, 6.164, 6.707, 5.405, 4.494, 5.991, 7.143, 6.883, 8.072, 7.393, 8.779, 13.139, 13.548, 15.862, 21.351, 20.101, 19.31, 22.197, 22.047, 27.593], "count": [0, 0, 0, 0, 0, 1, 2, 1, 2, 3, 0, 0, 3, 2, 2, 1, 2, 6, 1, 3, 7, 6, 4, 6, 12, 9, 11, 10, 8, 13, 15, 17, 18, 19, 23, 36, 42, 46, 79, 80, 84, 99, 112, 141], "top": ["nan", "nan", "nan", "nan", "nan", "MLIP", "MLIP; MACE", "MLIP", "MLIP", "MLIP; near-DFT accuracy", "nan", "nan", "MLIP; MACE", "MLIP", "MLIP", "MLIP", "near-DFT accuracy; MLIP", "MLIP; surrogate model", "MLIP", "MLIP; surrogate model", "MLIP; surrogate model", "MLIP; surrogate model", "MLIP", "MLIP; surrogate model", "MLIP; MACE; surrogate model", "MLIP; MACE; surrogate model; ML-augmented molecular dynamics", "MLIP; surrogate model; near-DFT accuracy", "MLIP; MACE", "MLIP; surrogate model; CHGNet", "MLIP; ML-augmented molecular dynamics", "MLIP; ML-augmented molecular dynamics; MACE; CHGNet; surrogate model", "MLIP; ML-augmented molecular dynamics; surrogate model", "MLIP; MACE; ML-augmented molecular dynamics; universal MLIP; CHGNet", "MLIP; universal MLIP; MACE; CHGNet; surrogate model", "MLIP; MACE; CHGNet; universal MLIP", "MLIP; MACE; near-DFT accuracy; surrogate model; ML-augmented molecular dynamics", "MLIP; MACE; CHGNet; surrogate model; ML-augmented molecular dynamics", "MLIP; near-DFT accuracy; CHGNet; surrogate model; MACE", "MLIP; MACE; surrogate model; CHGNet; universal MLIP", "MLIP; MACE; universal MLIP; surrogate model; CHGNet", "MLIP; MACE; surrogate model; CHGNet; ML-augmented molecular dynamics", "MLIP; MACE; surrogate model; ML-augmented molecular dynamics; near-DFT accuracy", "MLIP; MACE; surrogate model; near-DFT accuracy; ML-augmented molecular dynamics", "MLIP; MACE; surrogate model; ML-augmented molecular dynamics; universal MLIP"]}, {"key": "llm_foundation", "label": "LLM / Foundation / Agents", "color": "#7c3aed", "share": [0.0, 0.0, 0.0, 0.0, 3.846, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 3.03, 0.0, 0.0, 0.0, 0.926, 1.111, 0.0, 0.0, 2.721, 0.0, 0.645, 0.0, 0.0, 3.049, 0.541, 1.685, 1.843, 1.905, 3.239, 2.691, 2.724, 3.053, 4.745, 3.226, 6.207, 6.757, 5.276, 9.655, 10.538, 9.449, 13.894], "count": [0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 2, 0, 0, 0, 1, 1, 0, 0, 4, 0, 1, 0, 0, 5, 1, 3, 4, 4, 8, 6, 7, 8, 13, 10, 18, 25, 21, 42, 47, 48, 71], "top": ["nan", "nan", "nan", "nan", "Transformer", "nan", "nan", "nan", "nan", "nan", "nan", "nan", "nan", "multi-agent system; pretrained model", "nan", "nan", "nan", "multi-agent system", "pretrained model", "nan", "nan", "AI agents; pretrained model; multi-agent system; LLM", "nan", "multi-agent system", "nan", "nan", "pretrained model; zero-shot; Transformer; multi-agent system", "Transformer", "pretrained model; Transformer", "pretrained model", "LLM; pretrained model", "pretrained model; LLM; zero-shot", "LLM; zero-shot; AI agents; multi-agent system; agentic AI", "zero-shot; LLM; pretrained model; Transformer", "LLM; pretrained model; Transformer", "LLM; pretrained model; multi-agent system; zero-shot; Transformer", "LLM; pretrained model; multi-agent system", "Transformer; pretrained model; zero-shot; LLM; AI agents", "pretrained model; Transformer; multi-agent system; zero-shot; AI agents", "LLM; agentic AI; multi-agent system; pretrained model; Transformer", "LLM; agentic AI; Transformer; pretrained model; zero-shot", "LLM; pretrained model; multi-agent system; agentic AI; zero-shot", "agentic AI; LLM; pretrained model; zero-shot; AI agents", "pretrained model; agentic AI; LLM; AI agents; multi-agent system"]}, {"key": "physics_informed_opt", "label": "Physics-Informed / Active Opt.", "color": "#059669", "share": [12.5, 4.348, 0.0, 0.0, 0.0, 2.5, 0.0, 2.857, 2.0, 2.222, 0.0, 1.408, 1.266, 3.03, 0.0, 4.478, 3.158, 0.926, 6.667, 0.758, 3.731, 2.041, 2.92, 4.516, 4.118, 4.795, 1.829, 3.243, 4.494, 4.608, 3.333, 1.215, 4.933, 5.058, 5.725, 4.38, 5.161, 6.552, 9.189, 7.286, 11.494, 13.901, 14.567, 8.219], "count": [2, 1, 0, 0, 0, 1, 0, 1, 1, 1, 0, 1, 1, 2, 0, 3, 3, 1, 6, 1, 5, 3, 4, 7, 7, 7, 3, 6, 8, 10, 7, 3, 11, 13, 15, 12, 16, 19, 34, 29, 50, 62, 74, 42], "top": ["closed-loop; inverse design", "closed-loop", "nan", "nan", "nan", "closed-loop", "nan", "closed-loop", "inverse design", "self-driving lab", "nan", "closed-loop", "physics-informed learning", "closed-loop", "nan", "closed-loop", "closed-loop; self-driving lab; physics-informed ML", "closed-loop", "closed-loop; physics-informed ML; self-driving lab", "active learning", "closed-loop; physics-informed ML", "closed-loop; active learning; self-driving lab", "physics-informed ML; inverse design; closed-loop", "closed-loop; physics-informed ML; active learning; self-driving lab", "physics-informed ML; self-driving lab; closed-loop; active learning", "physics-informed ML; closed-loop", "physics-informed ML; closed-loop", "physics-informed ML; closed-loop; inverse design", "physics-informed ML; closed-loop; inverse design; self-driving lab", "closed-loop; physics-informed ML; self-driving lab", "physics-informed ML; closed-loop; active learning", "inverse design; active learning; closed-loop", "physics-informed ML; closed-loop; self-driving lab; inverse design", "physics-informed ML; closed-loop; active learning; inverse design; physics-informed learning", "physics-informed ML; closed-loop; self-driving lab", "physics-informed ML; self-driving lab; closed-loop; inverse design", "physics-informed ML; closed-loop; self-driving lab; physics-informed learning; active learning", "physics-informed ML; closed-loop; active learning", "physics-informed ML; closed-loop; self-driving lab; inverse design", "physics-informed ML; active learning; closed-loop; inverse design; self-driving lab", "physics-informed ML; closed-loop; self-driving lab; inverse design; active learning", "closed-loop; physics-informed ML; inverse design; active learning; self-driving lab", "physics-informed ML; closed-loop; self-driving lab; inverse design; active learning", "closed-loop; physics-informed ML; self-driving lab; active learning; inverse design"]}, {"key": "gnn", "label": "GNN* (lower bound)", "color": "#d97706", "share": [0.0, 0.0, 9.091, 3.448, 3.846, 2.5, 0.0, 2.857, 2.0, 0.0, 0.0, 1.408, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 2.222, 1.515, 0.746, 0.68, 0.0, 0.645, 1.765, 0.685, 0.0, 1.081, 1.685, 2.765, 1.905, 1.215, 4.036, 3.502, 3.435, 3.285, 3.871, 3.793, 5.405, 4.271, 2.759, 4.26, 4.528, 5.479], "count": [0, 0, 2, 1, 1, 1, 0, 1, 1, 0, 0, 1, 0, 0, 0, 0, 0, 0, 2, 2, 1, 1, 0, 1, 3, 1, 0, 2, 3, 6, 4, 3, 9, 9, 9, 9, 12, 11, 20, 17, 12, 19, 23, 28], "top": ["nan", "nan", "equivariant neural network", "equivariant neural network", "equivariant neural network", "equivariant neural network", "nan", "equivariant neural network", "equivariant neural network", "nan", "nan", "equivariant neural network", "nan", "nan", "nan", "nan", "nan", "nan", "equivariant neural network", "equivariant neural network", "equivariant neural network", "equivariant neural network", "nan", "equivariant neural network", "equivariant neural network", "equivariant neural network", "nan", "equivariant neural network", "equivariant neural network", "equivariant neural network", "equivariant neural network", "equivariant neural network", "equivariant neural network", "equivariant neural network", "equivariant neural network", "equivariant neural network", "equivariant neural network", "equivariant neural network", "equivariant neural network", "equivariant neural network", "equivariant neural network", "equivariant neural network", "equivariant neural network", "equivariant neural network"]}, {"key": "generative", "label": "Generative Models* (lower bound)", "color": "#dc2626", "share": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.685, 0.0, 0.0, 0.0, 0.0, 0.952, 0.81, 0.448, 0.0, 1.145, 0.73, 2.581, 0.345, 0.811, 0.251, 2.069, 1.121, 1.969, 0.783], "count": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 2, 2, 1, 0, 3, 2, 8, 1, 3, 1, 9, 5, 10, 4], "top": ["nan", "nan", "nan", "nan", "nan", "nan", "nan", "nan", "nan", "nan", "nan", "nan", "nan", "nan", "nan", "nan", "nan", "nan", "nan", "nan", "nan", "nan", "nan", "nan", "nan", "crystal structure generation", "nan", "nan", "nan", "nan", "crystal structure generation", "generative AI", "crystal structure generation", "nan", "crystal structure generation; generative AI", "generative AI", "crystal structure generation; generative AI", "generative AI", "generative AI", "crystal structure generation", "generative AI; crystal structure generation", "generative AI; crystal structure generation", "crystal structure generation; generative AI", "crystal structure generation; generative AI"]}]};
+const F3 = {"recent_2y": [{"cat": "cond-mat.mtrl-sci", "ai_n": 2228, "tot_n": 12393, "vals": {"mlip": {"pct": 28.32, "n": 631}, "llm_foundation": {"pct": 10.1, "n": 225}, "physics_informed_opt": {"pct": 10.01, "n": 223}, "gnn": {"pct": 5.21, "n": 116}, "generative": {"pct": 1.62, "n": 36}, "broad_ai": {"pct": 94.97, "n": 2116}}}, {"cat": "cond-mat.dis-nn", "ai_n": 326, "tot_n": 1161, "vals": {"mlip": {"pct": 1.53, "n": 5}, "llm_foundation": {"pct": 3.99, "n": 13}, "physics_informed_opt": {"pct": 7.98, "n": 26}, "gnn": {"pct": 1.84, "n": 6}, "generative": {"pct": 0.92, "n": 3}, "broad_ai": {"pct": 97.85, "n": 319}}}, {"cat": "cond-mat.stat-mech", "ai_n": 240, "tot_n": 4021, "vals": {"mlip": {"pct": 3.75, "n": 9}, "llm_foundation": {"pct": 5.42, "n": 13}, "physics_informed_opt": {"pct": 4.58, "n": 11}, "gnn": {"pct": 2.5, "n": 6}, "generative": {"pct": 1.25, "n": 3}, "broad_ai": {"pct": 92.5, "n": 222}}}, {"cat": "cond-mat.str-el", "ai_n": 223, "tot_n": 5702, "vals": {"mlip": {"pct": 4.04, "n": 9}, "llm_foundation": {"pct": 6.73, "n": 15}, "physics_informed_opt": {"pct": 4.93, "n": 11}, "gnn": {"pct": 4.04, "n": 9}, "generative": {"pct": 0.0, "n": 0}, "broad_ai": {"pct": 95.96, "n": 214}}}, {"cat": "cond-mat.soft", "ai_n": 250, "tot_n": 4365, "vals": {"mlip": {"pct": 6.4, "n": 16}, "llm_foundation": {"pct": 4.8, "n": 12}, "physics_informed_opt": {"pct": 16.4, "n": 41}, "gnn": {"pct": 1.6, "n": 4}, "generative": {"pct": 0.4, "n": 1}, "broad_ai": {"pct": 92.0, "n": 230}}}, {"cat": "cond-mat.mes-hall", "ai_n": 202, "tot_n": 7198, "vals": {"mlip": {"pct": 4.46, "n": 9}, "llm_foundation": {"pct": 4.95, "n": 10}, "physics_informed_opt": {"pct": 15.35, "n": 31}, "gnn": {"pct": 1.98, "n": 4}, "generative": {"pct": 0.5, "n": 1}, "broad_ai": {"pct": 91.09, "n": 184}}}, {"cat": "cond-mat.supr-con", "ai_n": 68, "tot_n": 3008, "vals": {"mlip": {"pct": 11.76, "n": 8}, "llm_foundation": {"pct": 4.41, "n": 3}, "physics_informed_opt": {"pct": 4.41, "n": 3}, "gnn": {"pct": 1.47, "n": 1}, "generative": {"pct": 0.0, "n": 0}, "broad_ai": {"pct": 95.59, "n": 65}}}, {"cat": "cond-mat.quant-gas", "ai_n": 39, "tot_n": 1726, "vals": {"mlip": {"pct": 0.0, "n": 0}, "llm_foundation": {"pct": 5.13, "n": 2}, "physics_informed_opt": {"pct": 10.26, "n": 4}, "gnn": {"pct": 2.56, "n": 1}, "generative": {"pct": 0.0, "n": 0}, "broad_ai": {"pct": 94.87, "n": 37}}}], "all_10y": [{"cat": "cond-mat.mtrl-sci", "ai_n": 4737, "tot_n": 47573, "vals": {"mlip": {"pct": 18.03, "n": 854}, "llm_foundation": {"pct": 5.91, "n": 280}, "physics_informed_opt": {"pct": 6.42, "n": 304}, "gnn": {"pct": 3.53, "n": 167}, "generative": {"pct": 0.97, "n": 46}, "broad_ai": {"pct": 96.69, "n": 4580}}}, {"cat": "cond-mat.dis-nn", "ai_n": 999, "tot_n": 5104, "vals": {"mlip": {"pct": 1.0, "n": 10}, "llm_foundation": {"pct": 1.7, "n": 17}, "physics_informed_opt": {"pct": 3.5, "n": 35}, "gnn": {"pct": 0.9, "n": 9}, "generative": {"pct": 0.4, "n": 4}, "broad_ai": {"pct": 99.0, "n": 989}}}, {"cat": "cond-mat.stat-mech", "ai_n": 675, "tot_n": 18319, "vals": {"mlip": {"pct": 1.78, "n": 12}, "llm_foundation": {"pct": 2.67, "n": 18}, "physics_informed_opt": {"pct": 2.81, "n": 19}, "gnn": {"pct": 1.19, "n": 8}, "generative": {"pct": 0.59, "n": 4}, "broad_ai": {"pct": 96.15, "n": 649}}}, {"cat": "cond-mat.str-el", "ai_n": 536, "tot_n": 26982, "vals": {"mlip": {"pct": 2.61, "n": 14}, "llm_foundation": {"pct": 2.99, "n": 16}, "physics_informed_opt": {"pct": 2.8, "n": 15}, "gnn": {"pct": 4.1, "n": 22}, "generative": {"pct": 0.0, "n": 0}, "broad_ai": {"pct": 96.27, "n": 516}}}, {"cat": "cond-mat.soft", "ai_n": 652, "tot_n": 18775, "vals": {"mlip": {"pct": 3.07, "n": 20}, "llm_foundation": {"pct": 2.3, "n": 15}, "physics_informed_opt": {"pct": 9.36, "n": 61}, "gnn": {"pct": 0.92, "n": 6}, "generative": {"pct": 0.15, "n": 1}, "broad_ai": {"pct": 94.94, "n": 619}}}, {"cat": "cond-mat.mes-hall", "ai_n": 598, "tot_n": 38508, "vals": {"mlip": {"pct": 2.51, "n": 15}, "llm_foundation": {"pct": 2.17, "n": 13}, "physics_informed_opt": {"pct": 8.53, "n": 51}, "gnn": {"pct": 1.17, "n": 7}, "generative": {"pct": 0.17, "n": 1}, "broad_ai": {"pct": 93.65, "n": 560}}}, {"cat": "cond-mat.supr-con", "ai_n": 155, "tot_n": 14108, "vals": {"mlip": {"pct": 6.45, "n": 10}, "llm_foundation": {"pct": 3.23, "n": 5}, "physics_informed_opt": {"pct": 2.58, "n": 4}, "gnn": {"pct": 1.94, "n": 3}, "generative": {"pct": 0.0, "n": 0}, "broad_ai": {"pct": 96.77, "n": 150}}}, {"cat": "cond-mat.quant-gas", "ai_n": 127, "tot_n": 9466, "vals": {"mlip": {"pct": 0.0, "n": 0}, "llm_foundation": {"pct": 1.57, "n": 2}, "physics_informed_opt": {"pct": 10.24, "n": 13}, "gnn": {"pct": 0.79, "n": 1}, "generative": {"pct": 0.0, "n": 0}, "broad_ai": {"pct": 93.7, "n": 119}}}]};
+
+let f1Mode = 'ai_pct';
+let f1Hidden = new Set();
+let f2Mode = 'share';
+let f2Hidden = new Set();
+let f3Win = 'recent_2y';
+let f3Val = 'pct';
+
+function renderLineChart(cfg) {
+  const svg = document.getElementById(cfg.svgId);
+  const tip = document.getElementById(cfg.tipId);
+  const quarters = cfg.quarters;
+  const active = cfg.series.filter(s => !cfg.hidden.has(s.key));
+  const W = 980, H = cfg.height, m = {t: 20, r: 22, b: 44, l: 50};
+  const pw = W - m.l - m.r, ph = H - m.t - m.b;
+  let maxVal = 1;
+  active.forEach(s => s.values.forEach(v => { if (v > maxVal) maxVal = v; }));
+  maxVal = Math.ceil(maxVal * 1.12);
+  const xPos = i => m.l + (pw * i / Math.max(1, quarters.length - 1));
+  const yPos = v => m.t + ph - (ph * v / maxVal);
+
+  let html = '';
+  // Highlight partial 2026-Q4* column
+  const lastX = xPos(quarters.length - 1);
+  html += `<rect x="${(lastX - 10).toFixed(1)}" y="${m.t}" width="20" height="${ph}" fill="#fffbeb"/>`;
+  for (let i = 0; i <= 5; i++) {
+    const v = maxVal * i / 5;
+    const y = yPos(v);
+    html += `<line x1="${m.l}" y1="${y.toFixed(1)}" x2="${W-m.r}" y2="${y.toFixed(1)}" stroke="#e2e8f0"/>`;
+    html += `<text x="${m.l-8}" y="${(y+4).toFixed(1)}" text-anchor="end" font-size="11" fill="#64748b">${cfg.isPct ? v.toFixed(0)+'%' : Math.round(v)}</text>`;
+  }
+  quarters.forEach((q, i) => {
+    if (q.endsWith('-Q1') || i === quarters.length - 1) {
+      const lbl = (i === quarters.length - 1) ? '26Q4*' : q.slice(0,4);
+      html += `<text x="${xPos(i).toFixed(1)}" y="${H-14}" text-anchor="middle" font-size="11" fill="#64748b">${lbl}</text>`;
+    }
+  });
+  active.forEach(s => {
+    const d = s.values.map((v, i) => `${i===0?'M':'L'}${xPos(i).toFixed(1)},${yPos(v).toFixed(1)}`).join(' ');
+    const dash = s.dashed ? ' stroke-dasharray="6,4"' : '';
+    const sw = (s.key === 'ALL_EXCL_DIS_NN' || s.key === 'cond-mat.mtrl-sci' || s.key === 'mlip') ? 2.6 : 1.9;
+    html += `<path d="${d}" fill="none" stroke="${s.color}" stroke-width="${sw}"${dash}/>`;
+  });
+  html += `<line id="${cfg.svgId}-guide" x1="0" y1="${m.t}" x2="0" y2="${m.t+ph}" stroke="#94a3b8" stroke-dasharray="3,3" style="display:none"/>`;
+  html += `<rect id="${cfg.svgId}-hit" x="${m.l}" y="${m.t}" width="${pw}" height="${ph}" fill="transparent" style="cursor:crosshair"/>`;
+  svg.innerHTML = html;
+
+  const hit = document.getElementById(cfg.svgId + '-hit');
+  const guide = document.getElementById(cfg.svgId + '-guide');
+  hit.addEventListener('mousemove', e => {
+    const rect = svg.getBoundingClientRect();
+    const sx = (e.clientX - rect.left) * (W / rect.width);
+    let idx = Math.round((sx - m.l) / pw * (quarters.length - 1));
+    idx = Math.max(0, Math.min(quarters.length - 1, idx));
+    const gx = xPos(idx);
+    guide.setAttribute('x1', gx); guide.setAttribute('x2', gx); guide.style.display = 'block';
+    const qLbl = quarters[idx] + (idx === quarters.length - 1 ? ' (partial)' : '');
+    const sorted = [...active].sort((a, b) => b.values[idx] - a.values[idx]);
+    let rows = `<div style="font-weight:700;margin-bottom:4px;border-bottom:1px solid rgba(255,255,255,0.2);padding-bottom:3px;">${qLbl}</div>`;
+    sorted.forEach(s => {
+      const valStr = cfg.formatVal(s, idx);
+      rows += `<div style="display:flex;justify-content:space-between;gap:12px;"><span style="color:#e2e8f0;"><span style="display:inline-block;width:8px;height:8px;border-radius:50%;background:${s.color};margin-right:5px;"></span>${s.shortLabel}</span><strong>${valStr}</strong></div>`;
+    });
+    tip.innerHTML = rows;
+    tip.style.display = 'block';
+    const leftPx = Math.min(rect.width - 230, Math.max(8, e.clientX - rect.left + 14));
+    const topPx = Math.max(8, e.clientY - rect.top - 10);
+    tip.style.left = leftPx + 'px';
+    tip.style.top = topPx + 'px';
+  });
+  hit.addEventListener('mouseleave', () => {
+    guide.style.display = 'none';
+    tip.style.display = 'none';
+  });
+}
+
+function drawF1() {
+  const leg = document.getElementById('f1-legend');
+  leg.innerHTML = F1.series.map(s => {
+    const off = f1Hidden.has(s.key) ? ' off' : '';
+    const sw = s.dashed ? `class="swatch dashed" style="border-color:${s.color}"` : `class="swatch" style="background:${s.color}"`;
+    return `<span class="leg-item${off}" onclick="toggleF1('${s.key}')"><span ${sw}></span>${s.label}</span>`;
+  }).join('');
+  renderLineChart({
+    svgId: 'f1-svg', tipId: 'f1-tip', height: 370,
+    quarters: F1.quarters, hidden: f1Hidden, isPct: true,
+    series: F1.series.map(s => ({
+      ...s, shortLabel: s.key.replace('cond-mat.', ''), values: s[f1Mode]
+    })),
+    formatVal: (s, i) => f1Mode === 'ai_pct' ? `${s.ai_pct[i].toFixed(2)}% (${s.ai_n[i]}/${s.tot_n[i]})` : `${s.cs_pct[i].toFixed(2)}%`
+  });
+}
+function setF1Mode(m) {
+  f1Mode = m;
+  document.getElementById('f1-mode-ai').classList.toggle('active', m === 'ai_pct');
+  document.getElementById('f1-mode-cs').classList.toggle('active', m === 'cs_pct');
+  drawF1();
+}
+function toggleF1(k) { f1Hidden.has(k) ? f1Hidden.delete(k) : f1Hidden.add(k); drawF1(); }
+
+function drawF2() {
+  const leg = document.getElementById('f2-legend');
+  leg.innerHTML = F2.series.map(s => {
+    const off = f2Hidden.has(s.key) ? ' off' : '';
+    return `<span class="leg-item${off}" onclick="toggleF2('${s.key}')"><span class="swatch" style="background:${s.color}"></span>${s.label}</span>`;
+  }).join('');
+  renderLineChart({
+    svgId: 'f2-svg', tipId: 'f2-tip', height: 350,
+    quarters: F2.quarters, hidden: f2Hidden, isPct: f2Mode === 'share',
+    series: F2.series.map(s => ({
+      ...s, shortLabel: s.label.split(' ')[0], values: s[f2Mode]
+    })),
+    formatVal: (s, i) => f2Mode === 'share' ? `${s.share[i].toFixed(1)}% (${s.count[i]})` : `${s.count[i]} papers`
+  });
+}
+function setF2Mode(m) {
+  f2Mode = m;
+  document.getElementById('f2-mode-share').classList.toggle('active', m === 'share');
+  document.getElementById('f2-mode-count').classList.toggle('active', m === 'count');
+  drawF2();
+}
+function toggleF2(k) { f2Hidden.has(k) ? f2Hidden.delete(k) : f2Hidden.add(k); drawF2(); }
+
+function drawF3() {
+  const rows = F3[f3Win];
+  const cols = [
+    ['mlip', 'MLIP'],
+    ['llm_foundation', 'LLM / Fnd.'],
+    ['physics_informed_opt', 'Phys-Opt'],
+    ['gnn', 'GNN*'],
+    ['generative', 'Gen.*'],
+    ['broad_ai', 'Broad AI']
+  ];
+  const maxSpec = f3Val === 'pct' ? 30 : Math.max(10, ...rows.map(r => Math.max(r.vals.mlip.n, r.vals.llm_foundation.n, r.vals.physics_informed_opt.n)));
+  let html = '<table class="hm"><thead><tr><th>Subfield</th>' + cols.map(c => `<th>${c[1]}</th>`).join('') + '<th class="num">AI / Total Papers</th></tr></thead><tbody>';
+  rows.forEach(r => {
+    html += `<tr><td><strong>${r.cat}</strong></td>`;
+    cols.forEach(([ck]) => {
+      const v = r.vals[ck][f3Val];
+      let bg = '#f8fafc', fg = '#0f172a';
+      if (ck === 'broad_ai') {
+        bg = '#f1f5f9'; fg = '#475569';
+      } else if (v > 0) {
+        const alpha = Math.min(0.85, 0.12 + 0.73 * (v / maxSpec));
+        bg = `rgba(37, 99, 235, ${alpha.toFixed(2)})`;
+        fg = alpha > 0.52 ? '#ffffff' : '#0f172a';
+      }
+      const txt = f3Val === 'pct' ? `${v.toFixed(1)}%` : v.toLocaleString();
+      html += `<td class="hm-cell" style="background:${bg};color:${fg}">${txt}</td>`;
+    });
+    html += `<td class="hm-meta">${r.ai_n.toLocaleString()} / ${r.tot_n.toLocaleString()}</td></tr>`;
+  });
+  html += '</tbody></table>';
+  document.getElementById('f3-wrap').innerHTML = html;
+}
+function setF3Win(w) {
+  f3Win = w;
+  document.getElementById('f3-win-2y').classList.toggle('active', w === 'recent_2y');
+  document.getElementById('f3-win-10y').classList.toggle('active', w === 'all_10y');
+  drawF3();
+}
+function setF3Val(v) {
+  f3Val = v;
+  document.getElementById('f3-val-pct').classList.toggle('active', v === 'pct');
+  document.getElementById('f3-val-n').classList.toggle('active', v === 'n');
+  drawF3();
+}
+
+drawF1(); drawF2(); drawF3();
+</script>
+</body>
+</html>

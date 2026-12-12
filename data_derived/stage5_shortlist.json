@@ -1,0 +1,175 @@
+{
+  "version": "stage5_v01",
+  "description": "Curated 24-paper shortlist for Stage 5 selective full-paper extraction (Part 1 inflection points + Part 2 4-slot picks).",
+  "total_papers": 24,
+  "papers": [
+    {
+      "arxiv_id": "2001.03006",
+      "group": "part1_inflection",
+      "subgroup": "2020-Q1",
+      "primary_category": "cond-mat.mes-hall",
+      "title": "Unsupervised feature recognition in single molecule break junction data"
+    },
+    {
+      "arxiv_id": "2010.04905",
+      "group": "part1_inflection",
+      "subgroup": "2020-Q4",
+      "primary_category": "cond-mat.mtrl-sci",
+      "title": "Accelerating Finite-temperature Kohn-Sham Density Functional Theory with Deep Neural Networks"
+    },
+    {
+      "arxiv_id": "2304.01650",
+      "group": "part1_inflection",
+      "subgroup": "2023-Q2",
+      "primary_category": "cond-mat.mtrl-sci",
+      "title": "Constructing and evaluating machine-learned interatomic potentials for Li-based disordered rocksalts"
+    },
+    {
+      "arxiv_id": "2405.07105",
+      "group": "part1_inflection",
+      "subgroup": "2024-Q2",
+      "primary_category": "cond-mat.mtrl-sci",
+      "title": "Overcoming systematic softening in universal machine learning interatomic potentials by fine-tuning"
+    },
+    {
+      "arxiv_id": "2508.21663",
+      "group": "part1_inflection",
+      "subgroup": "2025-Q3",
+      "primary_category": "cond-mat.mtrl-sci",
+      "title": "Surface Stability Modeling with Universal Machine Learning Interatomic Potentials: A Comprehensive Cleavage Energy Benchmarking Study"
+    },
+    {
+      "arxiv_id": "2509.21647",
+      "group": "part1_inflection",
+      "subgroup": "2025-Q3",
+      "primary_category": "cond-mat.mtrl-sci",
+      "title": "Automated Machine Learning Pipeline: Large Language Models-Assisted Automated Dataset Generation for Training Machine-Learned Interatomic Potentials"
+    },
+    {
+      "arxiv_id": "2610.12151",
+      "group": "part1_inflection",
+      "subgroup": "2026-Q4",
+      "primary_category": "cond-mat.mtrl-sci",
+      "title": "Specialized machine learning force fields for materials dynamics"
+    },
+    {
+      "arxiv_id": "2610.23643",
+      "group": "part1_inflection",
+      "subgroup": "2026-Q4",
+      "primary_category": "cond-mat.mtrl-sci",
+      "title": "Scalable long-range machine learning interatomic potentials with electrical response for atomistic material modeling"
+    },
+    {
+      "arxiv_id": "2611.33538",
+      "group": "part2_slot1_mainstream",
+      "subgroup": "2026-11-24",
+      "primary_category": "cond-mat.mtrl-sci",
+      "title": "ILMlip: fast and universal machine-learning interatomic potentials"
+    },
+    {
+      "arxiv_id": "2610.35653",
+      "group": "part2_slot1_mainstream",
+      "subgroup": "2026-10-26",
+      "primary_category": "cond-mat.mtrl-sci",
+      "title": "Retention-constrained fine-tuning of a pre-trained aluminium MACE potential for non-equilibrium defect dynamics and plasticity"
+    },
+    {
+      "arxiv_id": "2610.02671",
+      "group": "part2_slot1_mainstream",
+      "subgroup": "2026-10-02",
+      "primary_category": "cond-mat.mtrl-sci",
+      "title": "LATHE: LAnguage-driven Toolkit for Hypothesis-based crystal Editing"
+    },
+    {
+      "arxiv_id": "2611.32739",
+      "group": "part2_slot1_mainstream",
+      "subgroup": "2026-11-24",
+      "primary_category": "cond-mat.mtrl-sci",
+      "title": "Neutron Spectroscopy Transformed: Deuterated ZIF-8 and Machine-Learned Potentials Catch Nitrogen Threading Its Gates"
+    },
+    {
+      "arxiv_id": "2610.19404",
+      "group": "part2_slot2_underserved",
+      "subgroup": "2026-10-14",
+      "primary_category": "cond-mat.mtrl-sci",
+      "title": "ActMOF: Mapping Reticular Synthesis through Active Learning"
+    },
+    {
+      "arxiv_id": "2610.29362",
+      "group": "part2_slot2_underserved",
+      "subgroup": "2026-10-21",
+      "primary_category": "cs.LG",
+      "title": "Compositional neural networks for multimodal X-ray and neutron scattering inversion"
+    },
+    {
+      "arxiv_id": "2609.37058",
+      "group": "part2_slot2_underserved",
+      "subgroup": "2026-09-29",
+      "primary_category": "cond-mat.mtrl-sci",
+      "title": "Linear-Scaling Quantum Transport from Machine-Learning Density Functional Theory Hamiltonians"
+    },
+    {
+      "arxiv_id": "2610.35934",
+      "group": "part2_slot2_underserved",
+      "subgroup": "2026-10-20",
+      "primary_category": "cond-mat.str-el",
+      "title": "Agentic Swarms Discover Enhanchment of Fractional Chern Insulator Gaps Beyond Ideal Quantum Geometry"
+    },
+    {
+      "arxiv_id": "2609.30133",
+      "group": "part2_slot3_sim_to_exp",
+      "subgroup": "2026-09-24",
+      "primary_category": "cond-mat.mtrl-sci",
+      "title": "AI-guided high-throughput discovery of iridium- and ruthenium-free palladium-oxide catalysts for durable acidic oxygen evolution"
+    },
+    {
+      "arxiv_id": "2611.40689",
+      "group": "part2_slot3_sim_to_exp",
+      "subgroup": "2026-11-30",
+      "primary_category": "cond-mat.mtrl-sci",
+      "title": "Closed-loop discovery of fluorinated electrolyte additives for high-voltage lithium-metal batteries with expert-guided large language models"
+    },
+    {
+      "arxiv_id": "2609.29344",
+      "group": "part2_slot3_sim_to_exp",
+      "subgroup": "2026-09-24",
+      "primary_category": "cond-mat.mtrl-sci",
+      "title": "Combining physical models with dynamically acquired experimental information for the optimization of multicomponent NASICON fast ionic conductors in a self-driving laboratory"
+    },
+    {
+      "arxiv_id": "2611.34547",
+      "group": "part2_slot3_sim_to_exp",
+      "subgroup": "2026-11-25",
+      "primary_category": "cs.CE",
+      "title": "SCO-Hyper-Meta-Double-GroupNN: A Double-Group SU(2) Hyper-/Meta-Graph Neural Network for Cooperative Spin-Crossover Potential Energy Surfaces"
+    },
+    {
+      "arxiv_id": "2611.40407",
+      "group": "part2_slot4_reality_check",
+      "subgroup": "2026-11-30",
+      "primary_category": "cond-mat.mtrl-sci",
+      "title": "MatCalc: A Workflow Harness for Materials Property Calculation and Benchmarking"
+    },
+    {
+      "arxiv_id": "2611.13898",
+      "group": "part2_slot4_reality_check",
+      "subgroup": "2026-11-10",
+      "primary_category": "cond-mat.mtrl-sci",
+      "title": "Orchestr.AI: A Unified Workflow for Training and Benchmarking of Machine-Learned Interatomic Potentials"
+    },
+    {
+      "arxiv_id": "2609.24293",
+      "group": "part2_slot4_reality_check",
+      "subgroup": "2026-09-21",
+      "primary_category": "cond-mat.mtrl-sci",
+      "title": "Small-supercell and Small-dataset Training Strategy of Machine Learning Interatomic Potentials for Point Defects"
+    },
+    {
+      "arxiv_id": "2611.23760",
+      "group": "part2_slot4_reality_check",
+      "subgroup": "2026-11-18",
+      "primary_category": "cond-mat.mtrl-sci",
+      "title": "Physics-Guided Crystal Structure Elucidation from Powder X-Ray Diffraction with Universal Machine-Learning Interatomic Potentials"
+    }
+  ]
+}

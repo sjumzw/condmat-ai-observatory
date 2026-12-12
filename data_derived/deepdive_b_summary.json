@@ -1,0 +1,27 @@
+{
+  "totals_10y": {
+    "inbound_excl_disnn": 1693,
+    "outbound_excl_disnn": 2113,
+    "outbound_disnn": 471,
+    "inbound_disnn": 504
+  },
+  "recent_2y_inbound_excl_disnn": {
+    "papers": 828,
+    "ai_papers": 602,
+    "mlip": 38,
+    "llm_foundation": 157,
+    "physics_informed_opt": 63,
+    "gnn": 24,
+    "generative": 23
+  },
+  "recent_2y_outbound_excl_disnn": {
+    "papers": 855,
+    "ai_papers": 632,
+    "mlip": 68,
+    "llm_foundation": 118,
+    "physics_informed_opt": 90,
+    "gnn": 37,
+    "generative": 22
+  },
+  "whitespace_topics_count": 34
+}

@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Methodology &amp; Caveats — Condensed Matter AI Observatory</title>
+<style>
+:root {
+  --bg: #f8fafc;
+  --card: #ffffff;
+  --ink: #0f172a;
+  --muted: #475569;
+  --subtle: #64748b;
+  --line: #e2e8f0;
+  --soft: #f1f5f9;
+  --accent: #2563eb;
+  --accent-soft: #eff6ff;
+  --warm: #dc2626;
+  --warm-soft: #fef2f2;
+  --green: #059669;
+  --green-soft: #ecfdf5;
+  --amber: #b45309;
+  --amber-soft: #fffbeb;
+  --violet: #7c3aed;
+  --violet-soft: #f5f3ff;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  background: var(--bg);
+  color: var(--ink);
+  line-height: 1.62;
+  font-size: 15px;
+}
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+code, pre {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+code {
+  background: var(--soft);
+  padding: 1px 5px;
+  border-radius: 4px;
+  font-size: 0.86em;
+}
+pre {
+  background: #0f172a;
+  color: #e2e8f0;
+  padding: 14px 16px;
+  border-radius: 10px;
+  overflow-x: auto;
+  font-size: 0.82rem;
+  line-height: 1.5;
+}
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--line);
+}
+.topbar-inner {
+  max-width: 1140px;
+  margin: 0 auto;
+  padding: 10px 20px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.brand {
+  font-weight: 700;
+  color: var(--ink);
+  font-size: 0.96rem;
+  letter-spacing: -0.01em;
+}
+.brand span { color: var(--accent); }
+nav.nav-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+nav.nav-links a {
+  color: var(--muted);
+  font-size: 0.84rem;
+  font-weight: 500;
+  padding: 5px 11px;
+  border-radius: 999px;
+  border: 1px solid transparent;
+}
+nav.nav-links a:hover {
+  background: var(--soft);
+  color: var(--ink);
+  text-decoration: none;
+}
+nav.nav-links a.active {
+  background: var(--ink);
+  color: #fff;
+}
+.wrap {
+  max-width: 1140px;
+  margin: 0 auto;
+  padding: 28px 20px 64px;
+}
+header.hero { margin-bottom: 24px; }
+.eyebrow {
+  display: inline-block;
+  font-size: 0.74rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--accent);
+  background: var(--accent-soft);
+  padding: 3px 10px;
+  border-radius: 999px;
+  margin-bottom: 10px;
+}
+h1 {
+  font-size: 1.8rem;
+  line-height: 1.25;
+  margin: 0 0 8px;
+  letter-spacing: -0.02em;
+}
+h2 {
+  font-size: 1.22rem;
+  margin: 0 0 8px;
+  letter-spacing: -0.01em;
+}
+h3 {
+  font-size: 1.02rem;
+  margin: 14px 0 6px;
+}
+.lead {
+  color: var(--muted);
+  font-size: 0.96rem;
+  margin: 0;
+  max-width: 900px;
+}
+.kpis {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(215px, 1fr));
+  gap: 12px;
+  margin: 22px 0 26px;
+}
+.kpi {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 15px 17px;
+}
+.kpi .k-label { font-size: 0.78rem; color: var(--muted); font-weight: 500; }
+.kpi .k-val {
+  font-size: 1.55rem;
+  font-weight: 800;
+  margin: 4px 0 3px;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.02em;
+}
+.kpi .k-sub { font-size: 0.78rem; color: var(--subtle); }
+section.card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 22px 24px;
+  margin-bottom: 22px;
+}
+.sec-desc {
+  font-size: 0.89rem;
+  color: var(--muted);
+  margin: 0 0 14px;
+}
+.grid-2 {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 16px;
+}
+.grid-3 {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 14px;
+}
+.subcard {
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 16px 18px;
+  background: #fff;
+}
+.subcard-muted {
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 15px 17px;
+  background: var(--bg);
+}
+.callout {
+  margin-top: 12px;
+  padding: 12px 15px;
+  border-radius: 9px;
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-left: 4px solid var(--accent);
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+.callout.warn {
+  background: var(--amber-soft);
+  border-color: #fde68a;
+  border-left-color: var(--amber);
+  color: #78350f;
+}
+.callout.good {
+  background: var(--green-soft);
+  border-color: #a7f3d0;
+  border-left-color: var(--green);
+  color: #065f46;
+}
+.badge {
+  display: inline-block;
+  font-size: 0.74rem;
+  font-weight: 600;
+  padding: 2px 8px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: var(--soft);
+  color: var(--ink);
+  white-space: nowrap;
+}
+.badge.green { background: var(--green-soft); color: #065f46; border-color: #a7f3d0; }
+.badge.blue { background: var(--accent-soft); color: #1e40af; border-color: #bfdbfe; }
+.badge.amber { background: var(--amber-soft); color: #92400e; border-color: #fde68a; }
+.badge.red { background: var(--warm-soft); color: #991b1b; border-color: #fecaca; }
+.badge.violet { background: var(--violet-soft); color: #5b21b6; border-color: #ddd6fe; }
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  margin-bottom: 12px;
+}
+.ctrl-sep { width: 1px; height: 20px; background: var(--line); margin: 0 4px; }
+.mode-btn {
+  border: 1px solid var(--line);
+  background: var(--soft);
+  color: var(--ink);
+  padding: 5px 12px;
+  border-radius: 999px;
+  font-size: 0.82rem;
+  font-weight: 500;
+  cursor: pointer;
+}
+.mode-btn:hover { background: #e2e8f0; }
+.mode-btn.active { background: var(--ink); color: #fff; border-color: var(--ink); }
+.search-input {
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 6px 14px;
+  font-size: 0.84rem;
+  min-width: 220px;
+  outline: none;
+}
+.search-input:focus { border-color: var(--accent); }
+.legend { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 10px; }
+.leg-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.79rem;
+  padding: 4px 10px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: #fff;
+  cursor: pointer;
+  user-select: none;
+}
+.leg-item.off { opacity: 0.4; background: var(--bg); }
+.swatch { width: 14px; height: 3px; border-radius: 2px; display: inline-block; }
+.swatch.dashed { border-top: 2px dashed; height: 0; background: transparent !important; }
+.chart-box { position: relative; width: 100%; overflow-x: auto; }
+svg.chart { width: 100%; height: auto; display: block; }
+.tooltip {
+  position: absolute;
+  pointer-events: none;
+  background: rgba(15, 23, 42, 0.95);
+  color: #fff;
+  padding: 9px 12px;
+  border-radius: 8px;
+  font-size: 0.78rem;
+  line-height: 1.48;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+  display: none;
+  z-index: 20;
+  min-width: 200px;
+}
+.table-wrap { width: 100%; overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; font-size: 0.85rem; }
+th, td {
+  padding: 8px 10px;
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+  vertical-align: top;
+}
+th {
+  font-size: 0.76rem;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--muted);
+  font-weight: 700;
+  background: var(--bg);
+}
+td.num, th.num {
+  text-align: right;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+.bar-wrap { display: flex; align-items: center; gap: 8px; min-width: 140px; }
+.bar { height: 8px; border-radius: 4px; background: var(--accent); flex-shrink: 0; }
+.bar-warm { background: var(--warm); }
+.bar-green { background: var(--green); }
+.bar-violet { background: var(--violet); }
+table.hm th { text-align: center; }
+table.hm th:first-child, table.hm td:first-child { text-align: left; white-space: nowrap; }
+table.hm td.hm-cell {
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+  border: 1px solid #fff;
+  padding: 9px 6px;
+  font-size: 0.82rem;
+}
+table.hm td.hm-meta {
+  text-align: right;
+  color: var(--muted);
+  font-size: 0.78rem;
+  white-space: nowrap;
+}
+.paper-card {
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 15px 17px;
+  margin-bottom: 12px;
+  background: #fff;
+}
+.paper-card:target {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.16);
+}
+.paper-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: center;
+  margin-bottom: 6px;
+}
+.paper-title { font-weight: 700; font-size: 0.97rem; margin: 0 0 8px; color: var(--ink); }
+.field-row { margin: 5px 0; font-size: 0.86rem; }
+.field-label { font-weight: 700; color: var(--ink); }
+.quote {
+  display: block;
+  margin: 3px 0 0 10px;
+  padding-left: 9px;
+  border-left: 2px solid var(--line);
+  color: var(--subtle);
+  font-style: italic;
+  font-size: 0.8rem;
+}
+.cta-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  margin-top: 10px;
+  font-weight: 600;
+  font-size: 0.86rem;
+}
+footer.site-footer {
+  margin-top: 40px;
+  padding-top: 18px;
+  border-top: 1px solid var(--line);
+  color: var(--subtle);
+  font-size: 0.8rem;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 10px;
+}
+</style>
+</head>
+<body>
+<div class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="index.html">Condensed Matter <span>AI Observatory</span></a>
+    <nav class="nav-links" aria-label="Primary navigation"><a href="index.html" class="">Overview</a><a href="part1-macro-map.html" class="">Part 1: 10-Year Map</a><a href="part2-recent-pulse.html" class="">Part 2: Recent Pulse</a><a href="part3-fulltext-evidence.html" class="">Part 3: Full-Text Audit</a><a href="methodology-and-caveats.html" class="active">Methodology & Caveats</a></nav>
+  </div>
+</div>
+<main class="wrap">
+
+<header class="hero">
+  <div class="eyebrow">Documentation &amp; Scientific Transparency</div>
+  <h1>Methodology, Pipeline Architecture &amp; Six Caveats</h1>
+  <p class="lead">
+    Complete technical specification of how the Condensed Matter AI Observatory harvests arXiv metadata, normalizes terminology, conducts bounded full-text auditing, and guards against known bibliometric pitfalls.
+  </p>
+</header>
+
+<section class="card">
+  <h2>1. Six-Stage Local Pipeline Architecture</h2>
+  <p class="sec-desc">Designed to run reproducibly on a single 32 GB workstation (one local LLM instance at a time; polite sequential arXiv harvesting with &ge;4 s intervals).</p>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Stage</th><th>Script</th><th>Method &amp; Parameters</th><th>Output Artifact</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Stage 1</strong></td><td><code>stage1_fetch_oai.py</code></td><td>arXiv OAI-PMH <code>set=physics:cond-mat</code>, <code>from=2016-01-01</code>, &ge;4.0 s interval, <code>Retry-After</code> compliant. Dates normalized by arXiv ID prefix <code>YYMM</code> (initial submission month, <code>2016-01</code>–<code>2026-12</code>).</td><td>228,790 unique papers (180,241 primary <code>cond-mat</code>; raw files excluded from public repo)</td></tr>
+        <tr><td><strong>Stage 2</strong></td><td><code>stage2_ngrams.py</code></td><td>Document-level boolean 1–3-grams on Title + Abstract (primary <code>cond-mat</code>), <code>DF &ge; 20</code> (79,472 terms) &rarr; union of Top 3,000 overall DF + Top 1,500 recent-2y surge ratio.</td><td>4,473 candidate n-grams</td></tr>
+        <tr><td><strong>Stage 3</strong></td><td><code>stage3_normalize_vocab.py</code></td><td>Local open-weight LLM (<code>Qwen4-35B-A3B</code>, <code>temperature=0.0</code>, batch size 50) + human review of 314 top-DF, top-surge, and flagged terms (0 remaining <code>needs_review</code>).</td><td><code>vocab_map_final.json</code> (72 <code>ai_method</code>, 1,318 <code>physics_target</code>, 3,083 <code>noise</code>)</td></tr>
+        <tr><td><strong>Stage 4</strong></td><td><code>stage4_aggregate.py</code></td><td>Document-level boolean matching across 44 quarters; separates <code>cond-mat.dis-nn</code> from <code>ALL_EXCL_DIS_NN</code>; outputs Figs. 1–4, non-AI physics surge, and QoQ inflection candidates.</td><td><code>fig1</code>–<code>fig4</code> CSVs, <code>col_non_ai_physics_trends.csv</code>, <code>inflection_candidates.json</code></td></tr>
+        <tr><td><strong>Stage 5</strong></td><td><code>stage5a_*.py</code> &amp; <code>stage5b_extract_7fields.py</code></td><td>Polite fetch of 24 shortlisted papers via arXiv HTML (17) and macOS PDFKit fallback (7, temp PDFs immediately deleted). Splits into 3 blocks (4.5k / 7.5k / 7.5k chars) and extracts 7 grounded fields + verbatim quotes (&le;33 words), followed by author-URL reconciliation.</td><td><code>stage5_extracted_7fields.json</code> (24/24)</td></tr>
+        <tr><td><strong>Stage 6</strong></td><td><code>stage6a_*.py</code> &amp; <code>stage6b_*.py</code></td><td>Wave-1 deep-dives reusing the 10-year archive: Track A (171 SDL candidates &rarr; LLM triage into wet-lab vs. in-silico replay) and Track B (10-year bidirectional <code>cs.* &harr; cond-mat</code> flow &amp; 34-topic whitespace).</td><td><code>deepdive_a_*</code> &amp; <code>deepdive_b_*</code> derived tables</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="card">
+  <h2>2. Six Methodological Caveats (Anticipated Domain Critiques)</h2>
+
+  <div class="subcard" style="margin-bottom:12px;">
+    <h3>Caveat 1 — Asymmetric Lexical Recall Across AI Method Families (Lower Bounds in Fig. 2 &amp; Fig. 3)</h3>
+    <p style="font-size:0.88rem;color:var(--muted);margin:6px 0 0;">
+      Among the 72 normalized <code>ai_method</code> terms in <code>vocab_map_final.json</code>, coverage is richest for <code>mlip</code> (26 terms) and generic <code>other_ai</code> (25 terms), followed by <code>llm_foundation</code> (8) and <code>physics_informed_opt</code> (7), whereas <code>gnn</code> contains only 1 term (<code>equivariant neural network</code>), <code>generative</code> contains 2 terms, and <code>classic_ml</code> contains 3 terms. Specific architecture names (e.g., CGCNN, SchNet, PaiNN, CDVAE, DiffCSP, MatterGen, random forest, kernel ridge) either fell below the global top-3,000 DF threshold (dominated by high-DF physics words) or plateaued prior to the 2025–2026 surge window. Because most such papers still write <code>machine learning</code> or <code>neural network</code> in their abstracts, <strong>overall AI penetration in Figure 1 is substantially more complete than the specialized <code>gnn</code> and <code>generative</code> shares in Figures 2–3</strong>, which must be read as strict lower bounds.
+    </p>
+  </div>
+
+  <div class="subcard" style="margin-bottom:12px;">
+    <h3>Caveat 2 — Primary-Category Boundary in Part 1 vs. Cross-List Inclusion in Part 2 &amp; Deep-Dive B</h3>
+    <p style="font-size:0.88rem;color:var(--muted);margin:6px 0 0;">
+      To preserve a stable 10-year denominator across 44 quarters, Part 1 restricts to papers whose primary arXiv category is <code>cond-mat.*</code> (180,241 papers) and excludes 48,549 cross-listed preprints (including 1,693 non-<code>dis-nn</code> papers submitted primarily to <code>cs.*</code>). Because CS-lab crystal generation models and foundation benchmarks frequently submit to <code>cs.LG</code> first and cross-list to <code>cond-mat.mtrl-sci</code>, Part 1 under-counts CS-originated generative models. Part 2 explicitly bridges this boundary (38.9% of its 645 AI papers are cross-lists), and Deep-Dive Track B quantifies the 10-year bidirectional flow directly.
+    </p>
+  </div>
+
+  <div class="subcard" style="margin-bottom:12px;">
+    <h3>Caveat 3 — Lexical Mention Does Not Equal Core Methodological Role</h3>
+    <p style="font-size:0.88rem;color:var(--muted);margin:6px 0 0;">
+      Document-level boolean matching assigns weight <code>1</code> equally to a paper introducing a new MLIP architecture, a paper benchmarking an existing MLIP against DFT, and a review article (e.g., <code>2610.12151</code>). Conversely, experimental papers using routine scikit-learn peak fitting without mentioning ML in the title or abstract are not counted.
+    </p>
+  </div>
+
+  <div class="subcard" style="margin-bottom:12px;">
+    <h3>Caveat 4 — Trade-Off in Separating <code>cond-mat.dis-nn</code></h3>
+    <p style="font-size:0.88rem;color:var(--muted);margin:6px 0 0;">
+      <code>cond-mat.dis-nn</code> (5,104 papers; 29.6% AI-term hit rate in <code>2026-Q4*</code>) hosts statistical mechanics of Hopfield networks, spin glasses, and associative memories. Excluding it from <code>ALL_EXCL_DIS_NN</code> prevents false historical inflation, at the cost of also separating genuine modern ML-for-disordered-matter papers filed in <code>dis-nn</code>. Figure 1 plots both series transparently.
+    </p>
+  </div>
+
+  <div class="subcard" style="margin-bottom:12px;">
+    <h3>Caveat 5 — Non-Random (Purposive) Sampling in Part 3 (N = 24) &amp; Partial Final Quarter (<code>2026-Q4*</code>)</h3>
+    <p style="font-size:0.88rem;color:var(--muted);margin:6px 0 0;">
+      Part 3's 24 full-text audited papers were purposefully curated across Part 1 inflection spikes and Part 2's four editorial slots (20/24 are <code>cond-mat.mtrl-sci</code>, and 4 were selected specifically for computation-to-experiment bridges). Therefore, <strong>37.5% (9/24) experimental validation reflects an upper-tail frontier shortlist, not the field-wide average</strong>. Additionally, <code>2026-Q4*</code> reflects submissions through Dec 12, 2026 (~73% of a full quarter).
+    </p>
+  </div>
+
+  <div class="subcard">
+    <h3>Caveat 6 — Bounded 3-Block Extraction Window (19,500 Chars) &amp; Single-Model Extraction</h3>
+    <p style="font-size:0.88rem;color:var(--muted);margin:6px 0 0;">
+      To maintain deterministic local inference within 32 GB RAM, Stage 5 feeds three bounded blocks per paper (4,500 chars Intro + 7,500 chars Methods + 7,500 chars Results/Limitations). In 45–80 page manuscripts, appendices, compute runtimes, or end-of-paper availability statements can fall outside this window. Author-owned code/data URLs were therefore additionally reconciled from full-text HTML/PDF link annotations (recovering 7 repositories while excluding LaTeXML boilerplate and third-party libraries). Single-model LLM extraction (<code>Qwen4-35B-A3B</code>) was audited via 314-term human review in Stage 3 and verbatim quote grounding in Stage 5, without multi-annotator inter-rater kappa across all 4,473 terms.
+    </p>
+  </div>
+</section>
+
+<section class="card">
+  <h2>3. Data Redistribution, Licensing &amp; Prompt Governance</h2>
+  <ul style="font-size:0.88rem;color:var(--muted);margin:6px 0;padding-left:20px;">
+    <li><strong>No Bulk Abstract or Full-Text Redistribution:</strong> Raw OAI harvests (<code>data/oai_condmat_raw.jsonl</code>, <code>*.parquet</code>) and full-text caches (<code>data/fulltext/</code>, <code>*.pdf</code>) are excluded via <code>.gitignore</code>. Only derived aggregate CSVs, normalized taxonomy JSONs, and short bibliographic verification quotes (&le;33 words) with links to <code>arxiv.org</code> are published in <code>data_derived/</code>.</li>
+    <li><strong>Externalized Detailed Prompts:</strong> Detailed LLM system prompts are kept in git-ignored local files (<code>scripts/prompts/private_*.txt</code>); the public repository ships the full reproducible code, schema contract, and a simplified structured output example.</li>
+    <li><strong>Dual License:</strong> Code is released under the <strong>MIT License</strong>; derived data tables and written reports are released under <strong>CC BY 4.0</strong>.</li>
+    <li><strong>arXiv Acknowledgment:</strong> Thank you to arXiv for use of its open access interoperability.</li>
+  </ul>
+</section>
+
+<footer class="site-footer">
+  <div><strong>Condensed Matter AI Observatory</strong> (`cond-mat × AI`, 2016–2026) &middot; Code: MIT &middot; Derived Data &amp; Reports: CC BY 4.0</div>
+  <div>Thank you to arXiv for use of its open access interoperability.</div>
+</footer>
+</main>
+
+</body>
+</html>

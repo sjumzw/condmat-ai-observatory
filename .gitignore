@@ -1,0 +1,25 @@
+# Raw & bulk arXiv data (never redistribute bulk abstracts or full-text caches)
+data/
+*.parquet
+*raw*.jsonl
+*_ckpt.jsonl
+fulltext/
+pdf_cache/
+*.pdf
+
+# Non-public detailed prompts & local overrides
+scripts/prompts/private_*
+config.local.json
+.env
+
+# Python / macOS / IDE artifacts
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+.vscode/
+.idea/

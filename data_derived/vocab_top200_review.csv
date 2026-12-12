@@ -1,0 +1,315 @@
+term,total_df,surge_ratio,role,parent_group,canonical,needs_review
+bare,940,1.326,noise,,,True
+operations,940,1.2597,noise,,,True
+synchrotron,940,1.2293,physics_target,,synchrotron,False
+formulated,939,1.333,noise,,,True
+batteries,939,1.2382,physics_target,,batteries,False
+hove,939,0.9481,noise,,,True
+s-wave,939,0.8524,physics_target,,s-wave,False
+ml,938,1.1172,ai_method,other_ai,machine learning,False
+majorana zero,938,0.7926,physics_target,,majorana zero,False
+promising candidates,937,1.5585,noise,,,True
+electronic correlations,937,1.3663,physics_target,,electronic correlations,False
+sense,937,0.567,noise,,,True
+redistribution,936,3.8303,noise,,,True
+combinations,936,1.0202,noise,,,True
+incorporates,935,2.2691,noise,,,True
+micromagnetic simulations,935,1.1369,physics_target,,micromagnetic simulations,False
+resonator,935,1.0179,physics_target,,resonator,False
+solitons,935,0.8648,physics_target,,solitons,False
+key role,935,0.8412,noise,,,True
+analytical expressions,934,1.4367,noise,,,True
+wave cdw,934,0.7385,physics_target,,wave cdw,False
+quantified,933,1.3764,noise,,,True
+logic,933,1.2019,noise,,,True
+match,933,1.1286,noise,,,True
+gold,933,0.9226,physics_target,,gold,False
+derivative,932,1.1486,noise,,,True
+maintaining,931,1.9531,noise,,,True
+incorporate,931,1.4486,noise,,,True
+aqueous,931,1.0165,physics_target,,aqueous,False
+van hove,931,0.9472,physics_target,,van hove,False
+earth,931,0.7837,noise,,,True
+energy landscape,930,1.3601,physics_target,,energy landscape,False
+optimize,930,1.0641,noise,,,True
+correctly,930,0.9087,noise,,,True
+except,930,0.7964,noise,,,True
+experimental observation,930,0.7664,noise,,,True
+elevated,929,1.6076,noise,,,True
+damage,929,1.2338,noise,,,True
+nor,929,1.0785,noise,,,True
+spin relaxation,929,1.024,physics_target,,spin relaxation,False
+transistor,929,0.9948,physics_target,,transistor,False
+reminiscent,929,0.906,noise,,,True
+defining,928,1.5081,noise,,,True
+zero-field,928,1.2829,physics_target,,zero-field,False
+coulomb interactions,928,1.142,physics_target,,coulomb interactions,False
+respective,927,0.9104,noise,,,True
+definition,927,0.8408,noise,,,True
+applies,926,1.3398,noise,,,True
+desirable,926,0.7591,noise,,,True
+femtosecond,925,1.1902,physics_target,,femtosecond,False
+quantum,45742,1.0378,physics_target,,quantum,False
+magnetic,42221,0.9787,physics_target,,magnetism,False
+field,38364,0.9351,physics_target,,field,False
+energy,38007,0.9551,physics_target,,energy,False
+temperature,37159,0.8777,physics_target,,temperature,False
+theory,36322,1.0196,noise,,,False
+transition,35965,0.9401,physics_target,,phase transition,False
+materials,34917,1.0832,physics_target,,materials,False
+density,33502,1.0139,physics_target,,density,False
+spin,33232,1.0305,physics_target,,spin,False
+dynamics,31456,1.198,physics_target,,dynamics,False
+due,28078,0.735,noise,,,False
+experimental,27801,0.9664,noise,,,False
+electronic,26577,1.0908,physics_target,,electronic structure,False
+coupling,25948,1.1817,physics_target,,coupling,False
+but,25882,1.1121,noise,,,False
+lattice,25732,1.0758,physics_target,,lattice,False
+potential,25114,1.0209,physics_target,,potential,False
+interactions,23905,1.1621,physics_target,,interactions,False
+calculations,23780,1.1258,noise,,,False
+topological,23713,0.8863,physics_target,,topology,False
+simulations,22943,1.1938,noise,,,False
+strong,22414,1.0262,noise,,,False
+interaction,22167,0.8893,physics_target,,interactions,False
+transport,21876,1.3146,physics_target,,transport,False
+electron,21735,0.9657,physics_target,,electron,False
+symmetry,21516,1.1354,physics_target,,symmetry,False
+critical,21441,1.0966,physics_target,,critical,False
+surface,20939,0.937,physics_target,,surface,False
+function,20630,0.8156,noise,,,False
+provide,19886,1.3632,noise,,,False
+band,19337,1.0064,physics_target,,band structure,False
+single,19169,1.0411,noise,,,False
+first,19038,0.8642,noise,,,False
+charge,19033,1.014,physics_target,,charge,False
+material,18800,0.9364,physics_target,,materials,False
+measurements,18740,1.1233,noise,,,False
+two-dimensional,18691,1.0446,physics_target,,2D materials,False
+applications,18674,0.9269,noise,,,False
+local,18384,1.2752,noise,,,False
+further,18243,1.2986,noise,,,False
+via,18074,1.2574,noise,,,False
+all,17864,0.9683,noise,,,False
+effective,17718,1.2131,noise,,,False
+presence,16723,0.696,noise,,,False
+theoretical,16716,0.9511,noise,,,False
+experiments,16465,0.8221,noise,,,False
+regime,16046,1.3415,noise,,,False
+point,15846,0.9537,noise,,,False
+parameters,15828,0.9772,noise,,,False
+optical,15732,1.0733,physics_target,,optical properties,False
+including,15574,1.2738,noise,,,False
+current,15328,0.9384,physics_target,,electric current,False
+dependence,15224,1.0231,noise,,,False
+provides,15189,1.5495,noise,,,False
+bulk,15088,1.0339,physics_target,,bulk material,False
+strongly,14942,1.3061,noise,,,False
+thermal,14935,1.1051,physics_target,,thermal properties,False
+limit,14898,1.0469,noise,,,False
+obtained,14895,0.6888,noise,,,False
+role,14679,1.0603,noise,,,False
+devices,14650,1.0805,physics_target,,devices,False
+fields,14627,1.0814,physics_target,,physical fields,False
+even,14624,1.0419,noise,,,False
+numerical,14624,0.8797,noise,,,False
+framework,14539,2.7206,noise,,,False
+superconducting,14514,0.9924,physics_target,,superconductivity,False
+magnetic field,14458,0.8487,physics_target,,magnetic field,False
+finite,14362,1.2334,noise,,,False
+transitions,14301,1.1165,physics_target,,phase transitions,False
+functional,14297,1.1482,physics_target,,density functional theory,False
+structural,14275,1.4304,physics_target,,structural properties,False
+response,14246,1.6308,physics_target,,physical response,False
+gap,14232,1.0276,physics_target,,band gap,False
+understanding,14135,0.9958,noise,,,False
+reveal,14088,1.666,noise,,,False
+recent,14068,0.8093,noise,,,False
+exhibit,14060,1.4463,noise,,,False
+temperatures,13983,0.9361,physics_target,,temperature,False
+scattering,13970,0.9888,physics_target,,scattering,False
+crystal,13841,0.9476,physics_target,,crystal structure,False
+findings,13621,1.5477,noise,,,False
+induced,13546,0.8347,noise,,,False
+mechanism,13539,1.3316,physics_target,,mechanism,False
+parameter,13462,1.2061,noise,,,False
+space,13460,1.0469,noise,,,False
+physics,13445,0.9695,noise,,,False
+applied,13392,0.8656,noise,,,False
+formation,13204,1.0706,noise,,,False
+studied,13166,0.6429,noise,,,False
+conditions,13153,1.2569,noise,,,False
+particular,13072,0.7253,noise,,,False
+fermi,13015,0.9153,physics_target,,Fermi surface,False
+spectroscopy,12980,1.1319,physics_target,,spectroscopy,False
+complex,12848,1.1834,noise,,,False
+novel,12740,0.7944,noise,,,False
+physical,12647,1.0522,noise,,,False
+three,12615,1.1146,noise,,,False
+along,12599,1.0332,noise,,,False
+control,12596,1.471,noise,,,False
+molecular,12576,1.1488,physics_target,,molecular,False
+form,12542,0.9398,noise,,,False
+metal,12528,0.841,physics_target,,metal,False
+recently,12498,0.6911,noise,,,False
+modes,12462,1.1194,physics_target,,modes,False
+various,12224,0.6426,noise,,,False
+thus,12059,0.8125,noise,,,False
+wave,12014,1.0304,physics_target,,wave,False
+near,11974,1.4456,noise,,,False
+size,11968,0.914,noise,,,False
+nature,11896,0.7397,noise,,,False
+experimentally,11840,1.1194,noise,,,False
+possible,11771,0.6148,noise,,,False
+associated,11724,1.1138,noise,,,False
+distribution,11579,0.9714,noise,,,False
+ground,11566,0.9411,noise,,,False
+features,11561,0.9868,noise,,,False
+2d,11553,0.8232,physics_target,,2D materials,False
+across,11513,2.5602,noise,,,False
+exhibits,11513,1.506,noise,,,False
+remains,11502,2.5409,noise,,,False
+coupled,11498,1.1991,physics_target,,coupling,False
+process,11496,0.8505,noise,,,False
+fluctuations,11481,1.1114,physics_target,,fluctuations,False
+distinct,11461,2.0606,noise,,,False
+hall,11452,1.0876,physics_target,,Hall effect,False
+level,11380,0.94,noise,,,False
+studies,11324,0.945,noise,,,False
+phenomena,11243,1.119,physics_target,,phenomena,False
+superconductivity,11231,0.9678,physics_target,,superconductivity,False
+atomic,11200,1.0448,physics_target,,atomic,False
+leads,11187,0.7711,noise,,,False
+linear,11119,1.0533,physics_target,,linear,False
+driven,10988,1.4801,physics_target,,driven,False
+dynamical,10939,1.1506,physics_target,,dynamical,False
+strength,10884,1.0102,noise,,,False
+terms,10841,0.7847,noise,,,False
+important,10837,0.6162,noise,,,False
+significant,10836,0.9664,noise,,,False
+resulting,10810,1.4754,noise,,,False
+simple,10786,0.8247,noise,,,False
+electrons,10765,0.8033,physics_target,,electrons,False
+compared,10757,0.8603,noise,,,False
+identify,10717,1.8982,noise,,,False
+furthermore,10681,1.0646,noise,,,False
+particles,10657,0.8561,physics_target,,particles,False
+general,10590,0.9981,noise,,,False
+graphene,10537,0.8173,physics_target,,graphene,False
+conventional,10461,1.7872,noise,,,False
+allows,10444,0.7052,noise,,,False
+findings establish,841,12.8585,noise,,,False
+route toward,425,9.3891,noise,,,False
+framework provides,278,7.4238,noise,,,False
+central challenge,270,11.0217,noise,,,False
+selects,250,7.1657,noise,,,False
+reshapes,239,15.3504,noise,,,False
+reshape,222,11.8345,noise,,,False
+mlips,220,7.244,ai_method,mlip,MLIP,False
+potentials mlips,193,7.3014,ai_method,mlip,MLIP,False
+pathway toward,189,8.4179,noise,,,False
+interatomic potentials mlips,189,7.3697,ai_method,mlip,MLIP,False
+remains central,177,16.3469,noise,,,False
+reconstructs,171,7.4363,noise,,,False
+establish direct,167,10.3273,noise,,,False
+momentum-dependent spin,162,8.462,physics_target,,momentum-dependent spin texture,False
+fixes,158,8.2905,noise,,,False
+practical route,143,15.6461,noise,,,False
+establish general,138,7.0733,noise,,,False
+platform for engineering,136,6.7451,noise,,,False
+reveal pronounced,134,8.402,noise,,,False
+remains central challenge,133,18.3665,noise,,,False
+altermagnetic spin,129,9.4324,physics_target,,altermagnetism,False
+machine-learned interatomic potentials,128,7.0733,ai_method,mlip,MLIP,False
+momentum-dependent spin splitting,127,13.3347,physics_target,,momentum-dependent spin splitting,False
+powerful route,119,11.6359,noise,,,False
+establish unified,113,16.8658,noise,,,False
+altermagnetic spin splitting,95,8.7644,physics_target,,altermagnetism,False
+wave altermagnets,94,8.0779,physics_target,,altermagnetism,False
+organizes,93,9.5081,noise,,,False
+reorganize,91,6.9638,noise,,,False
+wave altermagnet,90,6.7496,physics_target,,altermagnetism,False
+insufficiently,88,6.8709,noise,,,False
+remains fundamental,86,8.7404,noise,,,False
+reveals pronounced,84,8.1801,noise,,,False
+predictive framework,83,8.4043,noise,,,False
+general route,82,9.3587,noise,,,False
+redistributes,80,10.8313,noise,,,False
+promising route toward,80,7.6525,noise,,,False
+transport remains,80,7.1717,noise,,,False
+framework for interpreting,78,10.9861,noise,,,False
+universal machine learning,76,6.7949,ai_method,other_ai,universal ML,False
+wave altermagnetic,75,10.4548,physics_target,,altermagnetism,False
+reorganizes,74,9.8897,noise,,,False
+providing microscopic,73,9.903,noise,,,False
+quantitative framework,72,7.8231,noise,,,False
+scalable route,70,15.1622,noise,,,False
+response remains,69,8.1889,noise,,,False
+physically grounded,67,14.5124,noise,,,False
+framework that integrates,66,8.3189,noise,,,False
+nonrelativistic spin splitting,65,9.0421,physics_target,,nonrelativistic spin splitting,False
+baselines,65,6.9807,noise,,,False
+previously unrecognized,65,6.4992,noise,,,False
+agentic,64,14.5124,ai_method,llm_foundation,agentic AI,False
+remains fundamental challenge,62,8.3357,noise,,,False
+applying this framework,60,7.279,noise,,,False
+yet the microscopic,59,11.0855,noise,,,False
+held-out,57,9.919,noise,,,False
+universal machine-learning,54,10.5122,ai_method,other_ai,universal ML,False
+unified microscopic,54,8.8929,noise,,,False
+across four,54,6.4991,noise,,,False
+practical guidelines,53,7.0118,noise,,,False
+accompanied by pronounced,53,6.6403,noise,,,False
+provides scalable,52,6.4991,noise,,,False
+chemical-potential,51,7.8668,physics_target,,chemical potential,False
+governed primarily,49,11.0468,noise,,,False
+resulting framework,49,7.8668,noise,,,False
+remains challenging because,48,7.8668,noise,,,False
+universal machine-learning interatomic,47,10.8302,ai_method,mlip,MLIP,False
+framework linking,47,7.1178,noise,,,False
+framework establishes,45,6.9631,noise,,,False
+opening route,45,6.4987,noise,,,False
+umlips,44,8.792,ai_method,mlip,MLIP,False
+wave magnet,44,6.8084,physics_target,,wave magnetism,False
+microscopic origin remains,43,7.5248,noise,,,False
+fundamentally alters,43,6.6697,noise,,,False
+findings clarify,42,6.8408,noise,,,False
+strategy for engineering,41,8.2187,noise,,,False
+symmetry-selective,41,8.0275,noise,,,False
+geometry-driven,41,6.4987,noise,,,False
+routes toward,39,6.8808,noise,,,False
+altermagnets ams,39,6.8408,physics_target,,altermagnetism,False
+interatomic potentials umlips,38,8.8809,ai_method,mlip,MLIP,False
+potentials umlips,38,8.8809,ai_method,mlip,MLIP,False
+establish practical,38,7.6453,noise,,,False
+explicitly incorporates,37,6.6897,noise,,,False
+odd-parity spin,36,8.2311,physics_target,,odd-parity spin,False
+yields closed-form,35,6.8808,noise,,,False
+route to controlling,34,6.6897,noise,,,False
+actionable,34,6.4985,noise,,,False
+provides predictive,33,7.3647,noise,,,False
+establish design,33,6.6897,noise,,,False
+enables controlled,32,8.4972,noise,,,False
+establish route,32,7.5813,noise,,,False
+provides practical route,32,7.1481,noise,,,False
+findings position,32,6.4985,noise,,,False
+thereby suppressing,32,6.4983,noise,,,False
+practical pathway,31,7.1481,noise,,,False
+provides controlled,31,6.7149,noise,,,False
+provide predictive,30,6.7149,noise,,,False
+odd-parity magnets,27,7.7475,physics_target,,odd-parity magnet,False
+network,6424,1.2819,physics_target,,network,False
+networks,4982,1.2686,physics_target,,networks,False
+potentials,4899,1.4113,physics_target,,potentials,False
+interatomic potentials,808,3.1103,physics_target,,interatomic potentials,False
+variational,2358,1.2852,physics_target,,variational,False
+clustering,919,1.1962,physics_target,,clustering,False
+attention,3950,0.8553,noise,,,False
+algorithm,3332,0.7476,noise,,,False
+deep,2813,1.0332,noise,,,False
+multi-agent,48,4.7065,ai_method,llm_foundation,multi-agent system,False
+ai agents,26,4.6176,ai_method,llm_foundation,AI agents,False
+pretrained,113,4.8483,ai_method,llm_foundation,pretrained model,False
+closed-loop,161,3.9644,ai_method,physics_informed_opt,closed-loop,False
+self-driving,55,3.5832,ai_method,physics_informed_opt,self-driving lab,False

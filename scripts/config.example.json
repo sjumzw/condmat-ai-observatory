@@ -1,0 +1,72 @@
+{
+  "project": "condmat_trend_v01",
+  "period": {
+    "start_ym": "2016-01",
+    "end_ym": "2026-12"
+  },
+  "oai": {
+    "base_url": "https://oaipmh.arxiv.org/oai",
+    "set_spec": "physics:cond-mat",
+    "metadata_prefix": "arXiv",
+    "from_date": "2016-01-01",
+    "request_interval_sec": 4.0,
+    "min_interval_sec": 3.0,
+    "timeout_sec": 180,
+    "retry_waits_sec": [30, 60, 120],
+    "user_agent": "condmat-trend-v01/0.1 (personal research; one request at a time)"
+  },
+  "ngrams": {
+    "ngram_min": 1,
+    "ngram_max": 3,
+    "min_df": 20,
+    "min_recent_df_for_surge": 10,
+    "top_overall": 3000,
+    "top_recent_surge": 1500,
+    "recent_quarters": 8,
+    "baseline_quarters": 16,
+    "surge_smoothing_eps": 0.0001
+  },
+  "llm": {
+    "api_base": "http://127.0.0.1:8080/v1",
+    "api_key": "local-none",
+    "model": "qwen4-35b-a3b",
+    "batch_size": 50,
+    "temperature": 0.0,
+    "max_tokens": 4096,
+    "timeout_sec": 180,
+    "max_retries": 2,
+    "review_top_n": 200
+  },
+  "taxonomy": {
+    "roles": ["ai_method", "physics_target", "noise"],
+    "parent_groups": [
+      "classic_ml",
+      "gnn",
+      "mlip",
+      "generative",
+      "llm_foundation",
+      "physics_informed_opt",
+      "other_ai"
+    ],
+    "dis_nn_category": "cond-mat.dis-nn"
+  },
+  "inflection": {
+    "top_quarters": 6,
+    "papers_per_quarter": 5
+  },
+  "paths": {
+    "raw_jsonl": "data/oai_condmat_raw.jsonl",
+    "checkpoint_json": "data/oai_checkpoint.json",
+    "parquet": "data/condmat_2016_2026.parquet",
+    "ngram_candidates": "out/ngram_candidates.json",
+    "ngram_quarterly_df": "out/ngram_quarterly_df.csv",
+    "vocab_ckpt_jsonl": "out/vocab_normalize_ckpt.jsonl",
+    "vocab_draft": "out/vocab_map_draft.json",
+    "vocab_review_csv": "out/vocab_top200_review.csv",
+    "vocab_final": "out/vocab_map_final.json",
+    "fig1_csv": "out/fig1_subfield_ai_penetration.csv",
+    "fig2_csv": "out/fig2_method_generation_shift.csv",
+    "col_physics_csv": "out/col_non_ai_physics_trends.csv",
+    "inflection_json": "out/inflection_candidates.json"
+  }
+}

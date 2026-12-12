@@ -1,0 +1,19 @@
+canonical,theme_type,surge_ratio,recent_total_papers,recent_ai_papers,ai_rate_pct,mlip_papers,llm_foundation_papers,physics_opt_papers,top_specialized_groups,top_all_groups
+momentum-dependent spin splitting,急伸トレンド,13.33,115,5,4.35,0,0,0,-,other_ai; classic_ml
+momentum-dependent spin texture,急伸トレンド,8.46,134,5,3.73,0,0,0,-,other_ai; classic_ml
+odd-parity spin,急伸トレンド,8.23,34,1,2.94,0,0,0,-,other_ai
+nonrelativistic spin splitting,急伸トレンド,6.95,105,4,3.81,0,0,0,-,other_ai
+wave magnetism,急伸トレンド,6.72,56,1,1.79,0,0,0,-,other_ai
+nonrelativistic spin,急伸トレンド,6.42,73,3,4.11,0,0,1,physics_informed_opt,other_ai; physics_informed_opt
+spin-split electronic structure,急伸トレンド,6.29,56,4,7.14,0,0,2,physics_informed_opt,other_ai; physics_informed_opt
+altermagnetism,急伸トレンド,6.28,1235,27,2.19,0,0,3,physics_informed_opt; gnn,other_ai; classic_ml; physics_informed_opt
+bilayer nickelates,急伸トレンド,6.02,83,2,2.41,0,0,0,-,other_ai; classic_ml
+defect-mediated,急伸トレンド,5.5,62,4,6.45,0,0,0,-,other_ai; classic_ml
+first-principles calculations,急伸トレンド,5.44,68,5,7.35,1,0,0,mlip,classic_ml; other_ai; mlip
+wave magnets,急伸トレンド,5.38,44,0,0.0,0,0,0,-,-
+batteries,比較基準（応用材料）,,292,95,32.53,36,4,8,mlip; physics_informed_opt,other_ai; classic_ml; mlip
+2D materials,比較基準（材料系）,,5671,340,6.0,47,26,32,mlip; physics_informed_opt,other_ai; classic_ml; mlip
+graphene,比較基準（定番物性）,,1854,71,3.83,9,5,10,physics_informed_opt; mlip,other_ai; classic_ml; physics_informed_opt
+superconductivity,比較基準（定番物性）,,4464,114,2.55,14,6,8,mlip; physics_informed_opt,other_ai; classic_ml; mlip
+topology,比較基準（定番物性）,,5623,229,4.07,18,19,28,physics_informed_opt; llm_foundation,other_ai; classic_ml; physics_informed_opt
+magnetism,比較基準（定番物性）,,9383,303,3.23,28,16,32,physics_informed_opt; mlip,other_ai; classic_ml; physics_informed_opt

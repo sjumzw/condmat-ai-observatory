@@ -1,0 +1,6 @@
+workflow_key,workflow_label,papers,share_of_ai_pct,evidence_experiment,evidence_simulation,evidence_theory,evidence_other,mlip,llm_foundation,physics_informed_opt,gnn,generative
+discovery_design,1. 探索・設計（Discovery / Design）,251,38.91,45,49,14,143,62,55,32,13,13
+simulation_calculation,2. 計算・シミュレーション（Simulation / Calculation）,385,59.69,35,149,23,178,138,44,21,27,6
+measurement_analysis,3. 計測・解析（Measurement / Analysis）,191,29.61,33,40,20,98,30,26,17,9,0
+synthesis_process,4. 合成・プロセス（Synthesis / Process）,81,12.56,15,23,1,42,14,21,16,1,4
+other_unspecified,その他・理論/未特定,99,15.35,15,21,20,43,3,7,6,3,0

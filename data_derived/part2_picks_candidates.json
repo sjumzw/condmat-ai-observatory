@@ -1,0 +1,834 @@
+{
+  "window": {
+    "first_day": "2026-09-17",
+    "last_day": "2026-12-04",
+    "days": 52
+  },
+  "counts": {
+    "total_all_arxiv_unique": 85635,
+    "total_condmat_primary": 4416,
+    "total_condmat_crosslist_from_other": 1432,
+    "condmat_ai_all": 683,
+    "condmat_ai_excl_disnn": 645,
+    "condmat_ai_excl_disnn_primary": 394,
+    "condmat_ai_excl_disnn_crosslist": 251
+  },
+  "evidence_counts": {
+    "mixed": 259,
+    "simulation": 190,
+    "experiment": 94,
+    "theory": 61,
+    "none": 26,
+    "data": 15
+  },
+  "claim_counts": {
+    "new_method": 332,
+    "finding": 179,
+    "theory": 63,
+    "resource": 22,
+    "review": 21,
+    "big_jump": 13,
+    "first": 10,
+    "open_problem": 3,
+    "overturn": 2
+  },
+  "slots": {
+    "slot1_mainstream_frontier": [
+      {
+        "arxiv_id": "2611.33538",
+        "day": "2026-11-24",
+        "primary_category": "cond-mat.mtrl-sci",
+        "categories": [
+          "cond-mat.mtrl-sci"
+        ],
+        "is_primary_condmat": true,
+        "is_dis_nn": false,
+        "title": "ILMlip: fast and universal machine-learning interatomic potentials",
+        "one_line": "ILMlip is a fast machine-learning interatomic potential that runs molecular dynamics up to about 1000 times faster than MACE while keeping high accuracy.",
+        "topic": "fast interatomic potentials",
+        "claim": "big_jump",
+        "evidence": "experiment",
+        "quote": "up to about $10^3$ times faster than state-of-the-art message-passing potentials such as MACE",
+        "quote_ok": true,
+        "score": 2,
+        "matched_groups": [
+          "broad_ai",
+          "gnn",
+          "llm_foundation",
+          "mlip"
+        ],
+        "spec_groups": [
+          "gnn",
+          "llm_foundation",
+          "mlip"
+        ],
+        "matched_terms": [
+          "equivariant",
+          "mace",
+          "machine-learned",
+          "machine-learned interatomic",
+          "machine-learned interatomic potentials",
+          "machine-learning",
+          "machine-learning interatomic",
+          "machine-learning interatomic potentials",
+          "pretrained",
+          "universal machine-learning",
+          "universal machine-learning interatomic",
+          "zero-shot"
+        ],
+        "workflows": [
+          "discovery_design",
+          "simulation_calculation"
+        ],
+        "is_reality_check": false
+      },
+      {
+        "arxiv_id": "2610.35653",
+        "day": "2026-10-26",
+        "primary_category": "cond-mat.mtrl-sci",
+        "categories": [
+          "cond-mat.mtrl-sci"
+        ],
+        "is_primary_condmat": true,
+        "is_dis_nn": false,
+        "title": "Retention-constrained fine-tuning of a pre-trained aluminium MACE potential for non-equilibrium defect dynamics and plasticity",
+        "one_line": "A fine-tuning protocol for an aluminium machine-learning potential improved defect accuracy while preserving bulk mechanical response.",
+        "topic": "machine-learning potential fine-tuning",
+        "claim": "new_method",
+        "evidence": "mixed",
+        "quote": "establish a retention-constrained fine-tuning protocol for improving plastic-deformation observables",
+        "quote_ok": true,
+        "score": 2,
+        "matched_groups": [
+          "broad_ai",
+          "mlip",
+          "physics_informed_opt"
+        ],
+        "spec_groups": [
+          "mlip",
+          "physics_informed_opt"
+        ],
+        "matched_terms": [
+          "active-learning",
+          "closed-loop",
+          "mace",
+          "machine-learning",
+          "machine-learning interatomic",
+          "machine-learning interatomic potential",
+          "neural",
+          "training"
+        ],
+        "workflows": [
+          "discovery_design",
+          "simulation_calculation"
+        ],
+        "is_reality_check": false
+      },
+      {
+        "arxiv_id": "2609.31895",
+        "day": "2026-09-25",
+        "primary_category": "cond-mat.mtrl-sci",
+        "categories": [
+          "cond-mat.mtrl-sci"
+        ],
+        "is_primary_condmat": true,
+        "is_dis_nn": false,
+        "title": "The Young-E(3) Tensor Product Decomposition for Rotation and Permutation Equivariant Cluster Expansions",
+        "one_line": "A new tensor product basis for cluster expansions handles rotation and permutation symmetries together, improving speed and accuracy.",
+        "topic": "cluster expansion symmetry basis",
+        "claim": "new_method",
+        "evidence": "theory",
+        "quote": "surpass existing rotation-adapted expansions in both speed and accuracy",
+        "quote_ok": true,
+        "score": 2,
+        "matched_groups": [
+          "broad_ai",
+          "gnn",
+          "mlip"
+        ],
+        "spec_groups": [
+          "gnn",
+          "mlip"
+        ],
+        "matched_terms": [
+          "equivariant",
+          "machine-learned",
+          "machine-learned interatomic",
+          "machine-learned interatomic potentials"
+        ],
+        "workflows": [
+          "simulation_calculation"
+        ],
+        "is_reality_check": false
+      },
+      {
+        "arxiv_id": "2610.02671",
+        "day": "2026-10-02",
+        "primary_category": "cond-mat.mtrl-sci",
+        "categories": [
+          "cond-mat.mtrl-sci"
+        ],
+        "is_primary_condmat": true,
+        "is_dis_nn": false,
+        "title": "LATHE: LAnguage-driven Toolkit for Hypothesis-based crystal Editing",
+        "one_line": "LATHE, a toolkit that turns seven crystallographic properties into differentiable objectives, enables fine-grained geometric editing of crystal structures.",
+        "topic": "crystal structure editing toolkit",
+        "claim": "new_method",
+        "evidence": "mixed",
+        "quote": "We present LATHE, a geometric toolkit that closes this gap",
+        "quote_ok": true,
+        "score": 2,
+        "matched_groups": [
+          "llm_foundation",
+          "physics_informed_opt"
+        ],
+        "spec_groups": [
+          "llm_foundation",
+          "physics_informed_opt"
+        ],
+        "matched_terms": [
+          "closed-loop",
+          "inverse-design",
+          "multi-agent"
+        ],
+        "workflows": [
+          "discovery_design"
+        ],
+        "is_reality_check": false
+      },
+      {
+        "arxiv_id": "2611.32739",
+        "day": "2026-11-24",
+        "primary_category": "cond-mat.mtrl-sci",
+        "categories": [
+          "cond-mat.mtrl-sci",
+          "physics.chem-ph"
+        ],
+        "is_primary_condmat": true,
+        "is_dis_nn": false,
+        "title": "Neutron Spectroscopy Transformed: Deuterated ZIF-8 and Machine-Learned Potentials Catch Nitrogen Threading Its Gates",
+        "one_line": "Machine-learned potentials plus deuterated ZIF-8 revealed a new neutron-scattering band showing nitrogen molecules threading through the framework's windows.",
+        "topic": "Neutron scattering of ZIF-8",
+        "claim": "first",
+        "evidence": "mixed",
+        "quote": "This is the first vibrational signature of the threaded state",
+        "quote_ok": true,
+        "score": 2,
+        "matched_groups": [
+          "broad_ai",
+          "mlip"
+        ],
+        "spec_groups": [
+          "mlip"
+        ],
+        "matched_terms": [
+          "interatomic potentials mlips",
+          "machine-learned",
+          "machine-learned interatomic",
+          "machine-learned interatomic potentials",
+          "mlips",
+          "potentials mlips"
+        ],
+        "workflows": [
+          "measurement_analysis",
+          "simulation_calculation"
+        ],
+        "is_reality_check": false
+      }
+    ],
+    "slot2_underserved_entry": [
+      {
+        "arxiv_id": "2610.19404",
+        "day": "2026-10-14",
+        "primary_category": "cond-mat.mtrl-sci",
+        "categories": [
+          "cond-mat.mtrl-sci",
+          "cs.LG",
+          "physics.chem-ph"
+        ],
+        "is_primary_condmat": true,
+        "is_dis_nn": false,
+        "title": "ActMOF: Mapping Reticular Synthesis through Active Learning",
+        "one_line": "ActMOF, a benchmark for AI-guided metal-organic framework synthesis, showed Gaussian-process policies performed best and produced crystals in all six tests.",
+        "topic": "AI-guided MOF synthesis",
+        "claim": "resource",
+        "evidence": "mixed",
+        "quote": "an experiment-grounded benchmark for comparing search strategies in aluminum-carboxylate MOF synthesis",
+        "quote_ok": true,
+        "score": 3,
+        "matched_groups": [
+          "broad_ai",
+          "llm_foundation",
+          "physics_informed_opt"
+        ],
+        "spec_groups": [
+          "llm_foundation",
+          "physics_informed_opt"
+        ],
+        "matched_terms": [
+          "active-learning",
+          "ai-driven",
+          "learning",
+          "llm"
+        ],
+        "workflows": [
+          "synthesis_process",
+          "measurement_analysis",
+          "discovery_design"
+        ],
+        "is_reality_check": true
+      },
+      {
+        "arxiv_id": "2610.29362",
+        "day": "2026-10-21",
+        "primary_category": "cs.LG",
+        "categories": [
+          "cs.LG",
+          "cond-mat.mtrl-sci",
+          "physics.app-ph"
+        ],
+        "is_primary_condmat": false,
+        "is_dis_nn": false,
+        "title": "Compositional neural networks for multimodal X-ray and neutron scattering inversion",
+        "one_line": "A modular framework combines separately trained models for X-ray and neutron scattering data, enabling flexible multimodal structural analysis.",
+        "topic": "multimodal scattering inversion",
+        "claim": "new_method",
+        "evidence": "experiment",
+        "quote": "we introduce a modular framework for probabilistic multi-measurement analysis",
+        "quote_ok": true,
+        "score": 2,
+        "matched_groups": [
+          "broad_ai",
+          "llm_foundation"
+        ],
+        "spec_groups": [
+          "llm_foundation"
+        ],
+        "matched_terms": [
+          "machine-learning",
+          "neural",
+          "neural networks",
+          "pretrained",
+          "retraining",
+          "trained",
+          "uncertainty-aware"
+        ],
+        "workflows": [
+          "measurement_analysis"
+        ],
+        "is_reality_check": false
+      },
+      {
+        "arxiv_id": "2609.37058",
+        "day": "2026-09-29",
+        "primary_category": "cond-mat.mtrl-sci",
+        "categories": [
+          "cond-mat.mtrl-sci"
+        ],
+        "is_primary_condmat": true,
+        "is_dis_nn": false,
+        "title": "Linear-Scaling Quantum Transport from Machine-Learning Density Functional Theory Hamiltonians",
+        "one_line": "A graph-neural-network method predicts quantum transport in devices of over 10,000 atoms, over 1000 times faster than standard approaches.",
+        "topic": "linear-scaling quantum transport",
+        "claim": "big_jump",
+        "evidence": "mixed",
+        "quote": "speedups exceeding three orders of magnitude over fully self-consistent DFT-NEGF",
+        "quote_ok": true,
+        "score": 2,
+        "matched_groups": [
+          "broad_ai",
+          "gnn"
+        ],
+        "spec_groups": [
+          "gnn"
+        ],
+        "matched_terms": [
+          "equivariant",
+          "machine-learning",
+          "neural",
+          "neural network",
+          "predictive modeling",
+          "trained",
+          "training"
+        ],
+        "workflows": [
+          "measurement_analysis",
+          "simulation_calculation"
+        ],
+        "is_reality_check": false
+      },
+      {
+        "arxiv_id": "2610.35934",
+        "day": "2026-10-20",
+        "primary_category": "cond-mat.str-el",
+        "categories": [
+          "cond-mat.str-el"
+        ],
+        "is_primary_condmat": true,
+        "is_dis_nn": false,
+        "title": "Agentic Swarms Discover Enhanchment of Fractional Chern Insulator Gaps Beyond Ideal Quantum Geometry",
+        "one_line": "AI agents found that departing from ideal quantum geometry can make fractional Chern insulator gaps more than ten times larger.",
+        "topic": "AI-discovered gap enhancement",
+        "claim": "big_jump",
+        "evidence": "theory",
+        "quote": "many-body gaps more than an order of magnitude larger than in the ideal case",
+        "quote_ok": true,
+        "score": 2,
+        "matched_groups": [
+          "broad_ai",
+          "llm_foundation"
+        ],
+        "spec_groups": [
+          "llm_foundation"
+        ],
+        "matched_terms": [
+          "agentic",
+          "ai",
+          "ai agents",
+          "ai-assisted",
+          "ai-driven",
+          "multi-agent"
+        ],
+        "workflows": [
+          "discovery_design",
+          "simulation_calculation"
+        ],
+        "is_reality_check": false
+      },
+      {
+        "arxiv_id": "2609.27405",
+        "day": "2026-09-23",
+        "primary_category": "cond-mat.mtrl-sci",
+        "categories": [
+          "cond-mat.mtrl-sci"
+        ],
+        "is_primary_condmat": true,
+        "is_dis_nn": false,
+        "title": "Physics-guided inverse design of Co-based superalloys using machine learning and multi-objective optimization for enhanced $\\gamma'$ solvus temperature",
+        "one_line": "A physics-informed machine learning framework identified new Co-based superalloy compositions with predicted high-temperature stability.",
+        "topic": "Co-based superalloy inverse design",
+        "claim": "new_method",
+        "evidence": "mixed",
+        "quote": "a physics-informed machine learning framework for the inverse design of Co-based superalloys",
+        "quote_ok": true,
+        "score": 2,
+        "matched_groups": [
+          "broad_ai",
+          "physics_informed_opt"
+        ],
+        "spec_groups": [
+          "physics_informed_opt"
+        ],
+        "matched_terms": [
+          "learning",
+          "learning framework",
+          "machine learning",
+          "machine learning framework",
+          "physics-informed",
+          "uncertainty-aware"
+        ],
+        "workflows": [
+          "measurement_analysis",
+          "discovery_design"
+        ],
+        "is_reality_check": false
+      }
+    ],
+    "slot3_sim_to_exp_bridge": [
+      {
+        "arxiv_id": "2609.25293",
+        "day": "2026-09-21",
+        "primary_category": "physics.flu-dyn",
+        "categories": [
+          "physics.flu-dyn",
+          "cond-mat.mtrl-sci",
+          "physics.app-ph",
+          "physics.med-ph"
+        ],
+        "is_primary_condmat": false,
+        "is_dis_nn": false,
+        "title": "Silk-templated Nanostrips as Superprotonic Fibre Sensors",
+        "one_line": "Silk fibres coated with metal-organic framework nanostrips became proton-conducting sensors with conductivity two orders of magnitude above the state of the art.",
+        "topic": "silk-based protonic fibre sensors",
+        "claim": "big_jump",
+        "evidence": "experiment",
+        "quote": "two orders of magnitude above the state of the art",
+        "quote_ok": true,
+        "score": 3,
+        "matched_groups": [
+          "broad_ai"
+        ],
+        "spec_groups": [],
+        "matched_terms": [
+          "learning"
+        ],
+        "workflows": [
+          "simulation_calculation"
+        ],
+        "is_reality_check": false
+      },
+      {
+        "arxiv_id": "2611.34547",
+        "day": "2026-11-25",
+        "primary_category": "cs.CE",
+        "categories": [
+          "cs.CE",
+          "cond-mat.dis-nn",
+          "physics.comp-ph"
+        ],
+        "is_primary_condmat": false,
+        "is_dis_nn": false,
+        "title": "SCO-Hyper-Meta-Double-GroupNN: A Double-Group SU(2) Hyper-/Meta-Graph Neural Network for Cooperative Spin-Crossover Potential Energy Surfaces",
+        "one_line": "A new graph neural network predicts potential energy surfaces for magnetic materials, cutting energy error by 37–44% versus a baseline.",
+        "topic": "magnetic material potentials",
+        "claim": "new_method",
+        "evidence": "experiment",
+        "quote": "We introduce SCO-Hyper-Meta-Double-GroupNN, a geometry-only architecture",
+        "quote_ok": true,
+        "score": 2,
+        "matched_groups": [
+          "broad_ai",
+          "gnn",
+          "llm_foundation",
+          "mlip"
+        ],
+        "spec_groups": [
+          "gnn",
+          "llm_foundation",
+          "mlip"
+        ],
+        "matched_terms": [
+          "equivariant",
+          "learning",
+          "mace",
+          "neural",
+          "neural network",
+          "pretrained",
+          "training"
+        ],
+        "workflows": [
+          "simulation_calculation"
+        ],
+        "is_reality_check": true
+      },
+      {
+        "arxiv_id": "2609.30133",
+        "day": "2026-09-24",
+        "primary_category": "cond-mat.mtrl-sci",
+        "categories": [
+          "cond-mat.mtrl-sci"
+        ],
+        "is_primary_condmat": true,
+        "is_dis_nn": false,
+        "title": "AI-guided high-throughput discovery of iridium- and ruthenium-free palladium-oxide catalysts for durable acidic oxygen evolution",
+        "one_line": "An AI-guided platform discovered iridium- and ruthenium-free palladium-oxide catalysts that kept low overpotential for over 1,000 hours.",
+        "topic": "AI-discovered oxygen evolution catalysts",
+        "claim": "new_method",
+        "evidence": "experiment",
+        "quote": "We report an artificial intelligence (AI)-guided, human-supervised closed-loop platform",
+        "quote_ok": true,
+        "score": 2,
+        "matched_groups": [
+          "broad_ai",
+          "physics_informed_opt"
+        ],
+        "spec_groups": [
+          "physics_informed_opt"
+        ],
+        "matched_terms": [
+          "ai",
+          "ai-driven",
+          "closed-loop",
+          "learning",
+          "machine-learning"
+        ],
+        "workflows": [
+          "synthesis_process",
+          "discovery_design"
+        ],
+        "is_reality_check": false
+      },
+      {
+        "arxiv_id": "2611.40689",
+        "day": "2026-11-30",
+        "primary_category": "cond-mat.mtrl-sci",
+        "categories": [
+          "cond-mat.mtrl-sci",
+          "cs.LG"
+        ],
+        "is_primary_condmat": true,
+        "is_dis_nn": false,
+        "title": "Closed-loop discovery of fluorinated electrolyte additives for high-voltage lithium-metal batteries with expert-guided large language models",
+        "one_line": "An expert-guided loop using large language models found two electrolyte additives that greatly improved lithium-metal battery capacity retention.",
+        "topic": "fluorinated electrolyte additives",
+        "claim": "new_method",
+        "evidence": "experiment",
+        "quote": "we present FLEX, an expert-guided closed loop in which large language models (LLMs) select candidates",
+        "quote_ok": true,
+        "score": 2,
+        "matched_groups": [
+          "broad_ai",
+          "physics_informed_opt"
+        ],
+        "spec_groups": [
+          "physics_informed_opt"
+        ],
+        "matched_terms": [
+          "closed-loop",
+          "retraining"
+        ],
+        "workflows": [
+          "discovery_design"
+        ],
+        "is_reality_check": false
+      },
+      {
+        "arxiv_id": "2609.29344",
+        "day": "2026-09-24",
+        "primary_category": "cond-mat.mtrl-sci",
+        "categories": [
+          "cond-mat.mtrl-sci",
+          "physics.chem-ph"
+        ],
+        "is_primary_condmat": true,
+        "is_dis_nn": false,
+        "title": "Combining physical models with dynamically acquired experimental information for the optimization of multicomponent NASICON fast ionic conductors in a self-driving laboratory",
+        "one_line": "A cost-guided autonomous synthesis framework found 18 promising NASICON electrolyte compositions in 78 robotic trials, two with high ionic conductivity.",
+        "topic": "autonomous materials discovery",
+        "claim": "new_method",
+        "evidence": "experiment",
+        "quote": "we developed a cost-guided autonomous solid-state synthesis (CASS) framework",
+        "quote_ok": true,
+        "score": 2,
+        "matched_groups": [
+          "physics_informed_opt"
+        ],
+        "spec_groups": [
+          "physics_informed_opt"
+        ],
+        "matched_terms": [
+          "physics-informed",
+          "self-driving"
+        ],
+        "workflows": [
+          "synthesis_process",
+          "discovery_design"
+        ],
+        "is_reality_check": false
+      }
+    ],
+    "slot4_reality_check": [
+      {
+        "arxiv_id": "2611.40407",
+        "day": "2026-11-30",
+        "primary_category": "cond-mat.mtrl-sci",
+        "categories": [
+          "cond-mat.mtrl-sci",
+          "physics.comp-ph"
+        ],
+        "is_primary_condmat": true,
+        "is_dis_nn": false,
+        "title": "MatCalc: A Workflow Harness for Materials Property Calculation and Benchmarking",
+        "one_line": "MatCalc is an open-source framework for materials property calculations that ships a benchmark and tests ten foundation potentials.",
+        "topic": "materials simulation framework",
+        "claim": "resource",
+        "evidence": "mixed",
+        "quote": "it is the first public FP benchmark against r2SCAN and experiment for multiple properties",
+        "quote_ok": true,
+        "score": 2,
+        "matched_groups": [
+          "broad_ai",
+          "llm_foundation",
+          "mlip"
+        ],
+        "spec_groups": [
+          "llm_foundation",
+          "mlip"
+        ],
+        "matched_terms": [
+          "ai",
+          "ai agents",
+          "mlip",
+          "mlips",
+          "potentials mlips",
+          "training"
+        ],
+        "workflows": [
+          "simulation_calculation"
+        ],
+        "is_reality_check": true
+      },
+      {
+        "arxiv_id": "2611.13898",
+        "day": "2026-11-10",
+        "primary_category": "cond-mat.mtrl-sci",
+        "categories": [
+          "cond-mat.mtrl-sci"
+        ],
+        "is_primary_condmat": true,
+        "is_dis_nn": false,
+        "title": "Orchestr.AI: A Unified Workflow for Training and Benchmarking of Machine-Learned Interatomic Potentials",
+        "one_line": "Orchestr.AI is a unified workflow that coordinates five machine-learning interatomic potential frameworks and reproduces expected benchmark trends.",
+        "topic": "unified ML potential workflow",
+        "claim": "new_method",
+        "evidence": "mixed",
+        "quote": "Orchestr.AI addresses this limitation through a unified workflow",
+        "quote_ok": true,
+        "score": 1,
+        "matched_groups": [
+          "broad_ai",
+          "mlip",
+          "physics_informed_opt"
+        ],
+        "spec_groups": [
+          "mlip",
+          "physics_informed_opt"
+        ],
+        "matched_terms": [
+          "active-learning",
+          "ai",
+          "mace",
+          "machine-learned",
+          "machine-learned interatomic",
+          "machine-learned interatomic potentials",
+          "machine-learning",
+          "machine-learning interatomic",
+          "machine-learning interatomic potentials",
+          "mlip",
+          "trained",
+          "training"
+        ],
+        "workflows": [
+          "discovery_design",
+          "simulation_calculation"
+        ],
+        "is_reality_check": true
+      },
+      {
+        "arxiv_id": "2609.24293",
+        "day": "2026-09-21",
+        "primary_category": "cond-mat.mtrl-sci",
+        "categories": [
+          "cond-mat.mtrl-sci"
+        ],
+        "is_primary_condmat": true,
+        "is_dis_nn": false,
+        "title": "Small-supercell and Small-dataset Training Strategy of Machine Learning Interatomic Potentials for Point Defects",
+        "one_line": "A training scheme using small supercells and only four DFT relaxations predicts defect formation energies in larger cells with errors mostly under 0.3 eV.",
+        "topic": "MLIP training for point defects",
+        "claim": "new_method",
+        "evidence": "simulation",
+        "quote": "we propose an efficient MLIP training scheme for neutral and lowly charged point defects",
+        "quote_ok": true,
+        "score": 1,
+        "matched_groups": [
+          "broad_ai",
+          "mlip"
+        ],
+        "spec_groups": [
+          "mlip"
+        ],
+        "matched_terms": [
+          "interatomic potentials mlips",
+          "learning",
+          "learning interatomic",
+          "learning interatomic potentials",
+          "machine learning",
+          "machine learning interatomic",
+          "mlip",
+          "mlips",
+          "potentials mlips",
+          "trained",
+          "training"
+        ],
+        "workflows": [
+          "simulation_calculation"
+        ],
+        "is_reality_check": true
+      },
+      {
+        "arxiv_id": "2611.23760",
+        "day": "2026-11-18",
+        "primary_category": "cond-mat.mtrl-sci",
+        "categories": [
+          "cond-mat.mtrl-sci"
+        ],
+        "is_primary_condmat": true,
+        "is_dis_nn": false,
+        "title": "Physics-Guided Crystal Structure Elucidation from Powder X-Ray Diffraction with Universal Machine-Learning Interatomic Potentials",
+        "one_line": "XCAPE, a new framework combining powder X-ray diffraction data with machine-learning potentials, recovered 92% of benchmark crystal structures.",
+        "topic": "crystal structure prediction",
+        "claim": "new_method",
+        "evidence": "mixed",
+        "quote": "we present XCAPE (XRD-Constrained Accelerated Prediction Engine), a crystal structure prediction (CSP) framework",
+        "quote_ok": true,
+        "score": 1,
+        "matched_groups": [
+          "broad_ai",
+          "mlip"
+        ],
+        "spec_groups": [
+          "mlip"
+        ],
+        "matched_terms": [
+          "interatomic potential mlip",
+          "machine-learning",
+          "machine-learning interatomic",
+          "machine-learning interatomic potential",
+          "machine-learning interatomic potentials",
+          "mlip",
+          "potential mlip",
+          "symmetry-aware",
+          "universal machine-learning",
+          "universal machine-learning interatomic"
+        ],
+        "workflows": [
+          "measurement_analysis",
+          "discovery_design",
+          "simulation_calculation"
+        ],
+        "is_reality_check": true
+      },
+      {
+        "arxiv_id": "2609.35346",
+        "day": "2026-09-28",
+        "primary_category": "cond-mat.mtrl-sci",
+        "categories": [
+          "cond-mat.mtrl-sci"
+        ],
+        "is_primary_condmat": true,
+        "is_dis_nn": false,
+        "title": "Machine-learning-guided exploration of domain walls in the hybrid improper ferroelectric Ca3Ti2O7",
+        "one_line": "Machine-learned interatomic potentials mapped domain walls in Ca3Ti2O7, cutting formation-energy errors by 70% and revealing a low-energy switching pathway.",
+        "topic": "domain walls in hybrid improper ferroelectrics",
+        "claim": "new_method",
+        "evidence": "simulation",
+        "quote": "A charge-aware training framework combined with reference Born effective charges reduces the prediction errors",
+        "quote_ok": true,
+        "score": 1,
+        "matched_groups": [
+          "broad_ai",
+          "mlip"
+        ],
+        "spec_groups": [
+          "mlip"
+        ],
+        "matched_terms": [
+          "interatomic potentials mlips",
+          "machine-learned",
+          "machine-learned interatomic",
+          "machine-learned interatomic potentials",
+          "mlip",
+          "mlips",
+          "potentials mlips",
+          "trained",
+          "training"
+        ],
+        "workflows": [
+          "simulation_calculation"
+        ],
+        "is_reality_check": true
+      }
+    ]
+  }
+}

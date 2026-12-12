@@ -1,0 +1,309 @@
+quarter,parent_group,matched_papers,share_of_ai_papers_pct,share_of_all_papers_pct,top_canonical_terms
+2016-Q1,classic_ml,3,18.75,0.085,machine learning
+2016-Q1,gnn,0,0.0,0.0,
+2016-Q1,mlip,0,0.0,0.0,
+2016-Q1,generative,0,0.0,0.0,
+2016-Q1,llm_foundation,0,0.0,0.0,
+2016-Q1,physics_informed_opt,2,12.5,0.057,closed-loop; inverse design
+2016-Q1,other_ai,13,81.25,0.368,machine learning; neural network; training; predictive modeling
+2016-Q2,classic_ml,5,21.739,0.143,machine learning
+2016-Q2,gnn,0,0.0,0.0,
+2016-Q2,mlip,0,0.0,0.0,
+2016-Q2,generative,0,0.0,0.0,
+2016-Q2,llm_foundation,0,0.0,0.0,
+2016-Q2,physics_informed_opt,1,4.348,0.029,closed-loop
+2016-Q2,other_ai,21,91.304,0.599,machine learning; neural network; training; ML framework
+2016-Q3,classic_ml,9,40.909,0.252,machine learning
+2016-Q3,gnn,2,9.091,0.056,equivariant neural network
+2016-Q3,mlip,0,0.0,0.0,
+2016-Q3,generative,0,0.0,0.0,
+2016-Q3,llm_foundation,0,0.0,0.0,
+2016-Q3,physics_informed_opt,0,0.0,0.0,
+2016-Q3,other_ai,18,81.818,0.504,machine learning; neural network; training; predictive modeling
+2016-Q4,classic_ml,11,37.931,0.303,machine learning
+2016-Q4,gnn,1,3.448,0.028,equivariant neural network
+2016-Q4,mlip,0,0.0,0.0,
+2016-Q4,generative,0,0.0,0.0,
+2016-Q4,llm_foundation,0,0.0,0.0,
+2016-Q4,physics_informed_opt,0,0.0,0.0,
+2016-Q4,other_ai,23,79.31,0.633,machine learning; training; neural network
+2017-Q1,classic_ml,10,38.462,0.291,machine learning
+2017-Q1,gnn,1,3.846,0.029,equivariant neural network
+2017-Q1,mlip,0,0.0,0.0,
+2017-Q1,generative,0,0.0,0.0,
+2017-Q1,llm_foundation,1,3.846,0.029,Transformer
+2017-Q1,physics_informed_opt,0,0.0,0.0,
+2017-Q1,other_ai,24,92.308,0.7,machine learning; neural network; training; predictive modeling; AI
+2017-Q2,classic_ml,19,47.5,0.52,machine learning
+2017-Q2,gnn,1,2.5,0.027,equivariant neural network
+2017-Q2,mlip,1,2.5,0.027,MLIP
+2017-Q2,generative,0,0.0,0.0,
+2017-Q2,llm_foundation,0,0.0,0.0,
+2017-Q2,physics_informed_opt,1,2.5,0.027,closed-loop
+2017-Q2,other_ai,36,90.0,0.986,machine learning; neural network; training; AI; data-efficient learning
+2017-Q3,classic_ml,20,55.556,0.6,machine learning
+2017-Q3,gnn,0,0.0,0.0,
+2017-Q3,mlip,2,5.556,0.06,MLIP; MACE
+2017-Q3,generative,0,0.0,0.0,
+2017-Q3,llm_foundation,0,0.0,0.0,
+2017-Q3,physics_informed_opt,0,0.0,0.0,
+2017-Q3,other_ai,35,97.222,1.05,machine learning; neural network; training; predictive modeling
+2017-Q4,classic_ml,16,45.714,0.446,machine learning
+2017-Q4,gnn,1,2.857,0.028,equivariant neural network
+2017-Q4,mlip,1,2.857,0.028,MLIP
+2017-Q4,generative,0,0.0,0.0,
+2017-Q4,llm_foundation,0,0.0,0.0,
+2017-Q4,physics_informed_opt,1,2.857,0.028,closed-loop
+2017-Q4,other_ai,29,82.857,0.809,machine learning; neural network; training; AI
+2018-Q1,classic_ml,26,52.0,0.741,machine learning
+2018-Q1,gnn,1,2.0,0.028,equivariant neural network
+2018-Q1,mlip,2,4.0,0.057,MLIP
+2018-Q1,generative,0,0.0,0.0,
+2018-Q1,llm_foundation,0,0.0,0.0,
+2018-Q1,physics_informed_opt,1,2.0,0.028,inverse design
+2018-Q1,other_ai,45,90.0,1.282,machine learning; training; neural network; predictive modeling; ML framework
+2018-Q2,classic_ml,22,48.889,0.6,machine learning
+2018-Q2,gnn,0,0.0,0.0,
+2018-Q2,mlip,3,6.667,0.082,MLIP; near-DFT accuracy
+2018-Q2,generative,0,0.0,0.0,
+2018-Q2,llm_foundation,0,0.0,0.0,
+2018-Q2,physics_informed_opt,1,2.222,0.027,self-driving lab
+2018-Q2,other_ai,43,95.556,1.172,machine learning; training; neural network; AI; predictive modeling
+2018-Q3,classic_ml,28,53.846,0.797,machine learning
+2018-Q3,gnn,0,0.0,0.0,
+2018-Q3,mlip,0,0.0,0.0,
+2018-Q3,generative,0,0.0,0.0,
+2018-Q3,llm_foundation,0,0.0,0.0,
+2018-Q3,physics_informed_opt,0,0.0,0.0,
+2018-Q3,other_ai,51,98.077,1.451,machine learning; neural network; training; AI; AI-assisted
+2018-Q4,classic_ml,38,53.521,1.037,machine learning
+2018-Q4,gnn,1,1.408,0.027,equivariant neural network
+2018-Q4,mlip,0,0.0,0.0,
+2018-Q4,generative,0,0.0,0.0,
+2018-Q4,llm_foundation,0,0.0,0.0,
+2018-Q4,physics_informed_opt,1,1.408,0.027,closed-loop
+2018-Q4,other_ai,66,92.958,1.802,machine learning; neural network; training; AI; predictive modeling
+2019-Q1,classic_ml,40,50.633,1.098,machine learning
+2019-Q1,gnn,0,0.0,0.0,
+2019-Q1,mlip,3,3.797,0.082,MLIP; MACE
+2019-Q1,generative,0,0.0,0.0,
+2019-Q1,llm_foundation,0,0.0,0.0,
+2019-Q1,physics_informed_opt,1,1.266,0.027,physics-informed learning
+2019-Q1,other_ai,74,93.671,2.031,machine learning; neural network; training; predictive modeling; AI
+2019-Q2,classic_ml,31,46.97,0.846,machine learning
+2019-Q2,gnn,0,0.0,0.0,
+2019-Q2,mlip,2,3.03,0.055,MLIP
+2019-Q2,generative,0,0.0,0.0,
+2019-Q2,llm_foundation,2,3.03,0.055,multi-agent system; pretrained model
+2019-Q2,physics_informed_opt,2,3.03,0.055,closed-loop
+2019-Q2,other_ai,60,90.909,1.638,machine learning; training; neural network; ML framework; predictive modeling
+2019-Q3,classic_ml,33,51.562,0.89,machine learning
+2019-Q3,gnn,0,0.0,0.0,
+2019-Q3,mlip,2,3.125,0.054,MLIP
+2019-Q3,generative,0,0.0,0.0,
+2019-Q3,llm_foundation,0,0.0,0.0,
+2019-Q3,physics_informed_opt,0,0.0,0.0,
+2019-Q3,other_ai,60,93.75,1.619,machine learning; neural network; training; AI
+2019-Q4,classic_ml,34,50.746,0.904,machine learning
+2019-Q4,gnn,0,0.0,0.0,
+2019-Q4,mlip,1,1.493,0.027,MLIP
+2019-Q4,generative,0,0.0,0.0,
+2019-Q4,llm_foundation,0,0.0,0.0,
+2019-Q4,physics_informed_opt,3,4.478,0.08,closed-loop
+2019-Q4,other_ai,62,92.537,1.648,machine learning; neural network; training; predictive modeling; AI
+2020-Q1,classic_ml,48,50.526,1.35,machine learning
+2020-Q1,gnn,0,0.0,0.0,
+2020-Q1,mlip,2,2.105,0.056,near-DFT accuracy; MLIP
+2020-Q1,generative,0,0.0,0.0,
+2020-Q1,llm_foundation,0,0.0,0.0,
+2020-Q1,physics_informed_opt,3,3.158,0.084,closed-loop; self-driving lab; physics-informed ML
+2020-Q1,other_ai,93,97.895,2.616,machine learning; neural network; training; AI; ML framework
+2020-Q2,classic_ml,80,74.074,2.048,machine learning
+2020-Q2,gnn,0,0.0,0.0,
+2020-Q2,mlip,6,5.556,0.154,MLIP; surrogate model
+2020-Q2,generative,0,0.0,0.0,
+2020-Q2,llm_foundation,1,0.926,0.026,multi-agent system
+2020-Q2,physics_informed_opt,1,0.926,0.026,closed-loop
+2020-Q2,other_ai,101,93.519,2.586,machine learning; neural network; training; AI; ML framework
+2020-Q3,classic_ml,57,63.333,1.397,machine learning
+2020-Q3,gnn,2,2.222,0.049,equivariant neural network
+2020-Q3,mlip,1,1.111,0.025,MLIP
+2020-Q3,generative,0,0.0,0.0,
+2020-Q3,llm_foundation,1,1.111,0.025,pretrained model
+2020-Q3,physics_informed_opt,6,6.667,0.147,closed-loop; physics-informed ML; self-driving lab
+2020-Q3,other_ai,82,91.111,2.01,machine learning; neural network; training; ML framework; retraining
+2020-Q4,classic_ml,82,62.121,1.95,machine learning
+2020-Q4,gnn,2,1.515,0.048,equivariant neural network
+2020-Q4,mlip,3,2.273,0.071,MLIP; surrogate model
+2020-Q4,generative,0,0.0,0.0,
+2020-Q4,llm_foundation,0,0.0,0.0,
+2020-Q4,physics_informed_opt,1,0.758,0.024,active learning
+2020-Q4,other_ai,123,93.182,2.925,machine learning; neural network; training; AI; learnable
+2021-Q1,classic_ml,75,55.97,1.888,machine learning
+2021-Q1,gnn,1,0.746,0.025,equivariant neural network
+2021-Q1,mlip,7,5.224,0.176,MLIP; surrogate model
+2021-Q1,generative,0,0.0,0.0,
+2021-Q1,llm_foundation,0,0.0,0.0,
+2021-Q1,physics_informed_opt,5,3.731,0.126,closed-loop; physics-informed ML
+2021-Q1,other_ai,126,94.03,3.171,machine learning; neural network; training; AI; ML framework
+2021-Q2,classic_ml,69,46.939,1.764,machine learning
+2021-Q2,gnn,1,0.68,0.026,equivariant neural network
+2021-Q2,mlip,6,4.082,0.153,MLIP; surrogate model
+2021-Q2,generative,0,0.0,0.0,
+2021-Q2,llm_foundation,4,2.721,0.102,AI agents; pretrained model; multi-agent system; LLM
+2021-Q2,physics_informed_opt,3,2.041,0.077,closed-loop; active learning; self-driving lab
+2021-Q2,other_ai,135,91.837,3.451,machine learning; neural network; training; AI; predictive modeling
+2021-Q3,classic_ml,83,60.584,2.219,machine learning
+2021-Q3,gnn,0,0.0,0.0,
+2021-Q3,mlip,4,2.92,0.107,MLIP
+2021-Q3,generative,0,0.0,0.0,
+2021-Q3,llm_foundation,0,0.0,0.0,
+2021-Q3,physics_informed_opt,4,2.92,0.107,physics-informed ML; inverse design; closed-loop
+2021-Q3,other_ai,134,97.81,3.582,machine learning; training; neural network; AI; ML framework
+2021-Q4,classic_ml,89,57.419,2.19,machine learning
+2021-Q4,gnn,1,0.645,0.025,equivariant neural network
+2021-Q4,mlip,6,3.871,0.148,MLIP; surrogate model
+2021-Q4,generative,0,0.0,0.0,
+2021-Q4,llm_foundation,1,0.645,0.025,multi-agent system
+2021-Q4,physics_informed_opt,7,4.516,0.172,closed-loop; physics-informed ML; active learning; self-driving lab
+2021-Q4,other_ai,145,93.548,3.568,machine learning; neural network; training; AI; ML framework
+2022-Q1,classic_ml,98,57.647,2.506,machine learning
+2022-Q1,gnn,3,1.765,0.077,equivariant neural network
+2022-Q1,mlip,12,7.059,0.307,MLIP; MACE; surrogate model
+2022-Q1,generative,0,0.0,0.0,
+2022-Q1,llm_foundation,0,0.0,0.0,
+2022-Q1,physics_informed_opt,7,4.118,0.179,physics-informed ML; self-driving lab; closed-loop; active learning
+2022-Q1,other_ai,163,95.882,4.168,machine learning; neural network; training; AI; universal ML
+2022-Q2,classic_ml,76,52.055,2.057,machine learning
+2022-Q2,gnn,1,0.685,0.027,equivariant neural network
+2022-Q2,mlip,9,6.164,0.244,MLIP; MACE; surrogate model; ML-augmented molecular dynamics
+2022-Q2,generative,1,0.685,0.027,crystal structure generation
+2022-Q2,llm_foundation,0,0.0,0.0,
+2022-Q2,physics_informed_opt,7,4.795,0.189,physics-informed ML; closed-loop
+2022-Q2,other_ai,135,92.466,3.654,machine learning; neural network; training; AI; ML framework
+2022-Q3,classic_ml,98,59.756,2.639,machine learning
+2022-Q3,gnn,0,0.0,0.0,
+2022-Q3,mlip,11,6.707,0.296,MLIP; surrogate model; near-DFT accuracy
+2022-Q3,generative,0,0.0,0.0,
+2022-Q3,llm_foundation,5,3.049,0.135,pretrained model; zero-shot; Transformer; multi-agent system
+2022-Q3,physics_informed_opt,3,1.829,0.081,physics-informed ML; closed-loop
+2022-Q3,other_ai,157,95.732,4.228,machine learning; neural network; training; AI; ML framework
+2022-Q4,classic_ml,111,60.0,2.982,machine learning
+2022-Q4,gnn,2,1.081,0.054,equivariant neural network
+2022-Q4,mlip,10,5.405,0.269,MLIP; MACE
+2022-Q4,generative,0,0.0,0.0,
+2022-Q4,llm_foundation,1,0.541,0.027,Transformer
+2022-Q4,physics_informed_opt,6,3.243,0.161,physics-informed ML; closed-loop; inverse design
+2022-Q4,other_ai,175,94.595,4.702,machine learning; neural network; training; ML framework; AI
+2023-Q1,classic_ml,97,54.494,2.511,machine learning
+2023-Q1,gnn,3,1.685,0.078,equivariant neural network
+2023-Q1,mlip,8,4.494,0.207,MLIP; surrogate model; CHGNet
+2023-Q1,generative,0,0.0,0.0,
+2023-Q1,llm_foundation,3,1.685,0.078,pretrained model; Transformer
+2023-Q1,physics_informed_opt,8,4.494,0.207,physics-informed ML; closed-loop; inverse design; self-driving lab
+2023-Q1,other_ai,168,94.382,4.349,machine learning; neural network; training; ML framework; AI
+2023-Q2,classic_ml,127,58.525,3.228,machine learning
+2023-Q2,gnn,6,2.765,0.153,equivariant neural network
+2023-Q2,mlip,13,5.991,0.33,MLIP; ML-augmented molecular dynamics
+2023-Q2,generative,0,0.0,0.0,
+2023-Q2,llm_foundation,4,1.843,0.102,pretrained model
+2023-Q2,physics_informed_opt,10,4.608,0.254,closed-loop; physics-informed ML; self-driving lab
+2023-Q2,other_ai,202,93.088,5.135,machine learning; neural network; training; AI; ML framework
+2023-Q3,classic_ml,122,58.095,3.167,machine learning
+2023-Q3,gnn,4,1.905,0.104,equivariant neural network
+2023-Q3,mlip,15,7.143,0.389,MLIP; ML-augmented molecular dynamics; MACE; CHGNet; surrogate model
+2023-Q3,generative,2,0.952,0.052,crystal structure generation
+2023-Q3,llm_foundation,4,1.905,0.104,LLM; pretrained model
+2023-Q3,physics_informed_opt,7,3.333,0.182,physics-informed ML; closed-loop; active learning
+2023-Q3,other_ai,197,93.81,5.114,machine learning; training; neural network; AI; ML framework
+2023-Q4,classic_ml,147,59.514,3.483,machine learning
+2023-Q4,gnn,3,1.215,0.071,equivariant neural network
+2023-Q4,mlip,17,6.883,0.403,MLIP; ML-augmented molecular dynamics; surrogate model
+2023-Q4,generative,2,0.81,0.047,generative AI
+2023-Q4,llm_foundation,8,3.239,0.19,pretrained model; LLM; zero-shot
+2023-Q4,physics_informed_opt,3,1.215,0.071,inverse design; active learning; closed-loop
+2023-Q4,other_ai,230,93.117,5.449,machine learning; neural network; training; AI; ML framework
+2024-Q1,classic_ml,126,56.502,3.15,machine learning
+2024-Q1,gnn,9,4.036,0.225,equivariant neural network
+2024-Q1,mlip,18,8.072,0.45,MLIP; MACE; ML-augmented molecular dynamics; universal MLIP; CHGNet
+2024-Q1,generative,1,0.448,0.025,crystal structure generation
+2024-Q1,llm_foundation,6,2.691,0.15,LLM; zero-shot; AI agents; multi-agent system; agentic AI
+2024-Q1,physics_informed_opt,11,4.933,0.275,physics-informed ML; closed-loop; self-driving lab; inverse design
+2024-Q1,other_ai,205,91.928,5.125,machine learning; training; neural network; AI; universal ML
+2024-Q2,classic_ml,158,61.479,3.904,machine learning
+2024-Q2,gnn,9,3.502,0.222,equivariant neural network
+2024-Q2,mlip,19,7.393,0.469,MLIP; universal MLIP; MACE; CHGNet; surrogate model
+2024-Q2,generative,0,0.0,0.0,
+2024-Q2,llm_foundation,7,2.724,0.173,zero-shot; LLM; pretrained model; Transformer
+2024-Q2,physics_informed_opt,13,5.058,0.321,physics-informed ML; closed-loop; active learning; inverse design; physics-informed learning
+2024-Q2,other_ai,242,94.163,5.98,machine learning; training; neural network; ML framework; AI
+2024-Q3,classic_ml,163,62.214,3.949,machine learning
+2024-Q3,gnn,9,3.435,0.218,equivariant neural network
+2024-Q3,mlip,23,8.779,0.557,MLIP; MACE; CHGNet; universal MLIP
+2024-Q3,generative,3,1.145,0.073,crystal structure generation; generative AI
+2024-Q3,llm_foundation,8,3.053,0.194,LLM; pretrained model; Transformer
+2024-Q3,physics_informed_opt,15,5.725,0.363,physics-informed ML; closed-loop; self-driving lab
+2024-Q3,other_ai,233,88.931,5.644,machine learning; training; neural network; AI; ML framework
+2024-Q4,classic_ml,147,53.65,3.356,machine learning
+2024-Q4,gnn,9,3.285,0.205,equivariant neural network
+2024-Q4,mlip,36,13.139,0.822,MLIP; MACE; near-DFT accuracy; surrogate model; ML-augmented molecular dynamics
+2024-Q4,generative,2,0.73,0.046,generative AI
+2024-Q4,llm_foundation,13,4.745,0.297,LLM; pretrained model; multi-agent system; zero-shot; Transformer
+2024-Q4,physics_informed_opt,12,4.38,0.274,physics-informed ML; self-driving lab; closed-loop; inverse design
+2024-Q4,other_ai,249,90.876,5.685,machine learning; neural network; training; AI; retraining
+2025-Q1,classic_ml,181,58.387,4.009,machine learning
+2025-Q1,gnn,12,3.871,0.266,equivariant neural network
+2025-Q1,mlip,42,13.548,0.93,MLIP; MACE; CHGNet; surrogate model; ML-augmented molecular dynamics
+2025-Q1,generative,8,2.581,0.177,crystal structure generation; generative AI
+2025-Q1,llm_foundation,10,3.226,0.221,LLM; pretrained model; multi-agent system
+2025-Q1,physics_informed_opt,16,5.161,0.354,physics-informed ML; closed-loop; self-driving lab; physics-informed learning; active learning
+2025-Q1,other_ai,282,90.968,6.246,machine learning; training; neural network; AI; AI-driven
+2025-Q2,classic_ml,176,60.69,4.102,machine learning
+2025-Q2,gnn,11,3.793,0.256,equivariant neural network
+2025-Q2,mlip,46,15.862,1.072,MLIP; near-DFT accuracy; CHGNet; surrogate model; MACE
+2025-Q2,generative,1,0.345,0.023,generative AI
+2025-Q2,llm_foundation,18,6.207,0.419,Transformer; pretrained model; zero-shot; LLM; AI agents
+2025-Q2,physics_informed_opt,19,6.552,0.443,physics-informed ML; closed-loop; active learning
+2025-Q2,other_ai,268,92.414,6.246,machine learning; training; neural network; ML framework; AI
+2025-Q3,classic_ml,222,60.0,4.823,machine learning
+2025-Q3,gnn,20,5.405,0.434,equivariant neural network
+2025-Q3,mlip,79,21.351,1.716,MLIP; MACE; surrogate model; CHGNet; universal MLIP
+2025-Q3,generative,3,0.811,0.065,generative AI
+2025-Q3,llm_foundation,25,6.757,0.543,pretrained model; Transformer; multi-agent system; zero-shot; AI agents
+2025-Q3,physics_informed_opt,34,9.189,0.739,physics-informed ML; closed-loop; self-driving lab; inverse design
+2025-Q3,other_ai,328,88.649,7.126,machine learning; training; neural network; universal ML; ML framework
+2025-Q4,classic_ml,228,57.286,4.727,machine learning
+2025-Q4,gnn,17,4.271,0.352,equivariant neural network
+2025-Q4,mlip,80,20.101,1.659,MLIP; MACE; universal MLIP; surrogate model; CHGNet
+2025-Q4,generative,1,0.251,0.021,crystal structure generation
+2025-Q4,llm_foundation,21,5.276,0.435,LLM; agentic AI; multi-agent system; pretrained model; Transformer
+2025-Q4,physics_informed_opt,29,7.286,0.601,physics-informed ML; active learning; closed-loop; inverse design; self-driving lab
+2025-Q4,other_ai,346,86.935,7.174,machine learning; training; neural network; ML framework; AI
+2026-Q1,classic_ml,234,53.793,4.795,machine learning
+2026-Q1,gnn,12,2.759,0.246,equivariant neural network
+2026-Q1,mlip,84,19.31,1.721,MLIP; MACE; surrogate model; CHGNet; ML-augmented molecular dynamics
+2026-Q1,generative,9,2.069,0.184,generative AI; crystal structure generation
+2026-Q1,llm_foundation,42,9.655,0.861,LLM; agentic AI; Transformer; pretrained model; zero-shot
+2026-Q1,physics_informed_opt,50,11.494,1.025,physics-informed ML; closed-loop; self-driving lab; inverse design; active learning
+2026-Q1,other_ai,373,85.747,7.643,machine learning; training; neural network; AI; ML framework
+2026-Q2,classic_ml,238,53.363,4.61,machine learning
+2026-Q2,gnn,19,4.26,0.368,equivariant neural network
+2026-Q2,mlip,99,22.197,1.917,MLIP; MACE; surrogate model; ML-augmented molecular dynamics; near-DFT accuracy
+2026-Q2,generative,5,1.121,0.097,generative AI; crystal structure generation
+2026-Q2,llm_foundation,47,10.538,0.91,LLM; pretrained model; multi-agent system; agentic AI; zero-shot
+2026-Q2,physics_informed_opt,62,13.901,1.201,closed-loop; physics-informed ML; inverse design; active learning; self-driving lab
+2026-Q2,other_ai,371,83.184,7.186,machine learning; training; neural network; AI; ML framework
+2026-Q3,classic_ml,253,49.803,4.472,machine learning
+2026-Q3,gnn,23,4.528,0.407,equivariant neural network
+2026-Q3,mlip,112,22.047,1.98,MLIP; MACE; surrogate model; near-DFT accuracy; ML-augmented molecular dynamics
+2026-Q3,generative,10,1.969,0.177,crystal structure generation; generative AI
+2026-Q3,llm_foundation,48,9.449,0.849,agentic AI; LLM; pretrained model; zero-shot; AI agents
+2026-Q3,physics_informed_opt,74,14.567,1.308,physics-informed ML; closed-loop; self-driving lab; inverse design; active learning
+2026-Q3,other_ai,414,81.496,7.318,machine learning; training; neural network; AI; ML framework
+2026-Q4,classic_ml,254,49.706,5.161,machine learning
+2026-Q4,gnn,28,5.479,0.569,equivariant neural network
+2026-Q4,mlip,141,27.593,2.865,MLIP; MACE; surrogate model; ML-augmented molecular dynamics; universal MLIP
+2026-Q4,generative,4,0.783,0.081,crystal structure generation; generative AI
+2026-Q4,llm_foundation,71,13.894,1.443,pretrained model; agentic AI; LLM; AI agents; multi-agent system
+2026-Q4,physics_informed_opt,42,8.219,0.853,closed-loop; physics-informed ML; self-driving lab; active learning; inverse design
+2026-Q4,other_ai,392,76.712,7.964,training; machine learning; neural network; AI; universal ML

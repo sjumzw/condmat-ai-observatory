@@ -1,0 +1,51 @@
+canonical,total_df,recent_df,baseline_df,recent_rate_pct,baseline_rate_pct,surge_ratio,sample_terms
+momentum-dependent spin splitting,127,115,8,0.2874,0.0123,13.3347,momentum-dependent spin splitting
+momentum-dependent spin texture,162,134,20,0.3349,0.0308,8.462,momentum-dependent spin
+odd-parity spin,36,34,1,0.085,0.0015,8.2311,odd-parity spin
+odd-parity magnet,27,27,0,0.0675,0.0,7.7475,odd-parity magnets
+nonrelativistic spin splitting,124,105,19,0.2624,0.0292,6.9459,non-relativistic spin; nonrelativistic spin splitting
+wave magnetism,66,56,8,0.1399,0.0123,6.7234,wave magnet; wave magnetism
+symmetry framework,22,22,0,0.055,0.0,6.4979,symmetry framework
+nonrelativistic spin,88,73,13,0.1824,0.02,6.4163,nonrelativistic spin
+spin-split electronic structure,68,56,9,0.1399,0.0138,6.2898,spin-split electronic
+altermagnetism,1549,1235,314,3.0863,0.4829,6.2824,altermagnet; altermagnet am; altermagnet candidate; altermagnet mnte; altermagnetic
+real-space imaging,31,24,1,0.06,0.0015,6.0651,direct real-space
+bilayer nickelates,100,83,17,0.2074,0.0261,6.0157,bilayer nickelates
+magnon splitting,30,26,2,0.065,0.0031,5.734,magnon splitting
+antiparallel sublattices,23,22,1,0.055,0.0015,5.6319,opposite-spin sublattices
+compensated collinear magnetism,29,25,2,0.0625,0.0031,5.5429,compensated collinear
+defect-mediated,91,62,13,0.1549,0.02,5.4997,defect-mediated
+first-principles calculations,109,68,15,0.1699,0.0231,5.4416,combining first-principles calculations; employ first-principles calculations
+collective mode,28,21,1,0.0525,0.0015,5.4153,collective-mode
+wave magnets,52,44,8,0.11,0.0123,5.3788,wave magnets
+Ruddlesden-Popper nickelate,57,46,9,0.115,0.0138,5.2415,rp nickelates; ruddlesden-popper nickelate
+Rashba spin splitting,21,20,1,0.05,0.0015,5.1987,wave spin splitting
+electronic response,55,39,7,0.0975,0.0108,5.1754,electronic responses
+Ruddlesden-Popper nickelates,70,57,13,0.1424,0.02,5.0831,ruddlesden-popper nickelates; ruddlesden-popper rp nickelates
+quantitative probe,27,19,1,0.0475,0.0015,4.9821,quantitative probe
+g-wave pairing,41,34,6,0.085,0.0092,4.9394,g-wave
+Landau-Lifshitz-Gilbert equation,29,21,2,0.0525,0.0031,4.7784,landau lifshitz gilbert; lifshitz gilbert
+Berry curvature driven,24,21,2,0.0525,0.0031,4.7784,berry-curvature-driven
+thin-film synthesis,20,18,1,0.045,0.0015,4.7655,thin-film synthesis
+rhombohedral graphene,186,139,43,0.3474,0.0661,4.6946,rhombohedral graphene
+spin-split electronic bands,34,29,5,0.0725,0.0077,4.6624,spin-split electronic bands
+compensated magnetism,84,60,16,0.1499,0.0246,4.6221,compensated magnetic
+spin group symmetry,45,37,8,0.0925,0.0123,4.5944,spin-group
+defect energetics,31,20,2,0.05,0.0031,4.5873,defect energetics
+superconducting transport,65,45,11,0.1125,0.0169,4.5497,superconducting transport
+diode effect,21,17,1,0.0425,0.0015,4.5489,diode response
+symmetry-driven phenomena,59,44,11,0.11,0.0169,4.4569,symmetry-driven
+hybrid functional DFT,54,33,7,0.0825,0.0108,4.4532,hybrid-functional
+spin response,30,22,3,0.055,0.0046,4.4466,spin responses
+Ginzburg-Landau theory,85,49,13,0.1225,0.02,4.4164,ginzburg landau
+zero net magnetization,166,122,40,0.3049,0.0615,4.4033,zero net magnetization
+nonlinear spin wave,24,19,2,0.0475,0.0031,4.3962,nonlinear spin-wave
+electrically programmable,21,19,2,0.0475,0.0031,4.3962,electrically programmable
+unconventional magnetism,242,146,49,0.3649,0.0754,4.392,unconventional magnetic; unconventional magnetism; unconventional magnets
+Fermi surface topology,47,27,5,0.0675,0.0077,4.3799,fermi-surface topology
+oxygen stoichiometry,49,32,7,0.08,0.0108,4.3329,oxygen stoichiometry
+spin space groups,28,24,4,0.06,0.0062,4.3327,spin space groups
+electrical probe,20,16,1,0.04,0.0015,4.3323,electrical probe
+negative formation energy,21,16,1,0.04,0.0015,4.3323,negative formation energies
+Lieb lattice,20,16,1,0.04,0.0015,4.3323,lieb-lattice
+variational framework,50,34,8,0.085,0.0123,4.2582,variational framework

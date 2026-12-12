@@ -1,0 +1,548 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Part 2: Recent Pulse — Condensed Matter AI Observatory</title>
+<style>
+:root {
+  --bg: #f8fafc;
+  --card: #ffffff;
+  --ink: #0f172a;
+  --muted: #475569;
+  --subtle: #64748b;
+  --line: #e2e8f0;
+  --soft: #f1f5f9;
+  --accent: #2563eb;
+  --accent-soft: #eff6ff;
+  --warm: #dc2626;
+  --warm-soft: #fef2f2;
+  --green: #059669;
+  --green-soft: #ecfdf5;
+  --amber: #b45309;
+  --amber-soft: #fffbeb;
+  --violet: #7c3aed;
+  --violet-soft: #f5f3ff;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  background: var(--bg);
+  color: var(--ink);
+  line-height: 1.62;
+  font-size: 15px;
+}
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+code, pre {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+code {
+  background: var(--soft);
+  padding: 1px 5px;
+  border-radius: 4px;
+  font-size: 0.86em;
+}
+pre {
+  background: #0f172a;
+  color: #e2e8f0;
+  padding: 14px 16px;
+  border-radius: 10px;
+  overflow-x: auto;
+  font-size: 0.82rem;
+  line-height: 1.5;
+}
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--line);
+}
+.topbar-inner {
+  max-width: 1140px;
+  margin: 0 auto;
+  padding: 10px 20px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.brand {
+  font-weight: 700;
+  color: var(--ink);
+  font-size: 0.96rem;
+  letter-spacing: -0.01em;
+}
+.brand span { color: var(--accent); }
+nav.nav-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+nav.nav-links a {
+  color: var(--muted);
+  font-size: 0.84rem;
+  font-weight: 500;
+  padding: 5px 11px;
+  border-radius: 999px;
+  border: 1px solid transparent;
+}
+nav.nav-links a:hover {
+  background: var(--soft);
+  color: var(--ink);
+  text-decoration: none;
+}
+nav.nav-links a.active {
+  background: var(--ink);
+  color: #fff;
+}
+.wrap {
+  max-width: 1140px;
+  margin: 0 auto;
+  padding: 28px 20px 64px;
+}
+header.hero { margin-bottom: 24px; }
+.eyebrow {
+  display: inline-block;
+  font-size: 0.74rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--accent);
+  background: var(--accent-soft);
+  padding: 3px 10px;
+  border-radius: 999px;
+  margin-bottom: 10px;
+}
+h1 {
+  font-size: 1.8rem;
+  line-height: 1.25;
+  margin: 0 0 8px;
+  letter-spacing: -0.02em;
+}
+h2 {
+  font-size: 1.22rem;
+  margin: 0 0 8px;
+  letter-spacing: -0.01em;
+}
+h3 {
+  font-size: 1.02rem;
+  margin: 14px 0 6px;
+}
+.lead {
+  color: var(--muted);
+  font-size: 0.96rem;
+  margin: 0;
+  max-width: 900px;
+}
+.kpis {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(215px, 1fr));
+  gap: 12px;
+  margin: 22px 0 26px;
+}
+.kpi {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 15px 17px;
+}
+.kpi .k-label { font-size: 0.78rem; color: var(--muted); font-weight: 500; }
+.kpi .k-val {
+  font-size: 1.55rem;
+  font-weight: 800;
+  margin: 4px 0 3px;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.02em;
+}
+.kpi .k-sub { font-size: 0.78rem; color: var(--subtle); }
+section.card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 22px 24px;
+  margin-bottom: 22px;
+}
+.sec-desc {
+  font-size: 0.89rem;
+  color: var(--muted);
+  margin: 0 0 14px;
+}
+.grid-2 {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 16px;
+}
+.grid-3 {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 14px;
+}
+.subcard {
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 16px 18px;
+  background: #fff;
+}
+.subcard-muted {
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 15px 17px;
+  background: var(--bg);
+}
+.callout {
+  margin-top: 12px;
+  padding: 12px 15px;
+  border-radius: 9px;
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-left: 4px solid var(--accent);
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+.callout.warn {
+  background: var(--amber-soft);
+  border-color: #fde68a;
+  border-left-color: var(--amber);
+  color: #78350f;
+}
+.callout.good {
+  background: var(--green-soft);
+  border-color: #a7f3d0;
+  border-left-color: var(--green);
+  color: #065f46;
+}
+.badge {
+  display: inline-block;
+  font-size: 0.74rem;
+  font-weight: 600;
+  padding: 2px 8px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: var(--soft);
+  color: var(--ink);
+  white-space: nowrap;
+}
+.badge.green { background: var(--green-soft); color: #065f46; border-color: #a7f3d0; }
+.badge.blue { background: var(--accent-soft); color: #1e40af; border-color: #bfdbfe; }
+.badge.amber { background: var(--amber-soft); color: #92400e; border-color: #fde68a; }
+.badge.red { background: var(--warm-soft); color: #991b1b; border-color: #fecaca; }
+.badge.violet { background: var(--violet-soft); color: #5b21b6; border-color: #ddd6fe; }
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  margin-bottom: 12px;
+}
+.ctrl-sep { width: 1px; height: 20px; background: var(--line); margin: 0 4px; }
+.mode-btn {
+  border: 1px solid var(--line);
+  background: var(--soft);
+  color: var(--ink);
+  padding: 5px 12px;
+  border-radius: 999px;
+  font-size: 0.82rem;
+  font-weight: 500;
+  cursor: pointer;
+}
+.mode-btn:hover { background: #e2e8f0; }
+.mode-btn.active { background: var(--ink); color: #fff; border-color: var(--ink); }
+.search-input {
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 6px 14px;
+  font-size: 0.84rem;
+  min-width: 220px;
+  outline: none;
+}
+.search-input:focus { border-color: var(--accent); }
+.legend { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 10px; }
+.leg-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.79rem;
+  padding: 4px 10px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: #fff;
+  cursor: pointer;
+  user-select: none;
+}
+.leg-item.off { opacity: 0.4; background: var(--bg); }
+.swatch { width: 14px; height: 3px; border-radius: 2px; display: inline-block; }
+.swatch.dashed { border-top: 2px dashed; height: 0; background: transparent !important; }
+.chart-box { position: relative; width: 100%; overflow-x: auto; }
+svg.chart { width: 100%; height: auto; display: block; }
+.tooltip {
+  position: absolute;
+  pointer-events: none;
+  background: rgba(15, 23, 42, 0.95);
+  color: #fff;
+  padding: 9px 12px;
+  border-radius: 8px;
+  font-size: 0.78rem;
+  line-height: 1.48;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+  display: none;
+  z-index: 20;
+  min-width: 200px;
+}
+.table-wrap { width: 100%; overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; font-size: 0.85rem; }
+th, td {
+  padding: 8px 10px;
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+  vertical-align: top;
+}
+th {
+  font-size: 0.76rem;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--muted);
+  font-weight: 700;
+  background: var(--bg);
+}
+td.num, th.num {
+  text-align: right;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+.bar-wrap { display: flex; align-items: center; gap: 8px; min-width: 140px; }
+.bar { height: 8px; border-radius: 4px; background: var(--accent); flex-shrink: 0; }
+.bar-warm { background: var(--warm); }
+.bar-green { background: var(--green); }
+.bar-violet { background: var(--violet); }
+table.hm th { text-align: center; }
+table.hm th:first-child, table.hm td:first-child { text-align: left; white-space: nowrap; }
+table.hm td.hm-cell {
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+  border: 1px solid #fff;
+  padding: 9px 6px;
+  font-size: 0.82rem;
+}
+table.hm td.hm-meta {
+  text-align: right;
+  color: var(--muted);
+  font-size: 0.78rem;
+  white-space: nowrap;
+}
+.paper-card {
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 15px 17px;
+  margin-bottom: 12px;
+  background: #fff;
+}
+.paper-card:target {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.16);
+}
+.paper-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: center;
+  margin-bottom: 6px;
+}
+.paper-title { font-weight: 700; font-size: 0.97rem; margin: 0 0 8px; color: var(--ink); }
+.field-row { margin: 5px 0; font-size: 0.86rem; }
+.field-label { font-weight: 700; color: var(--ink); }
+.quote {
+  display: block;
+  margin: 3px 0 0 10px;
+  padding-left: 9px;
+  border-left: 2px solid var(--line);
+  color: var(--subtle);
+  font-style: italic;
+  font-size: 0.8rem;
+}
+.cta-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  margin-top: 10px;
+  font-weight: 600;
+  font-size: 0.86rem;
+}
+footer.site-footer {
+  margin-top: 40px;
+  padding-top: 18px;
+  border-top: 1px solid var(--line);
+  color: var(--subtle);
+  font-size: 0.8rem;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 10px;
+}
+</style>
+</head>
+<body>
+<div class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="index.html">Condensed Matter <span>AI Observatory</span></a>
+    <nav class="nav-links" aria-label="Primary navigation"><a href="index.html" class="">Overview</a><a href="part1-macro-map.html" class="">Part 1: 10-Year Map</a><a href="part2-recent-pulse.html" class="active">Part 2: Recent Pulse</a><a href="part3-fulltext-evidence.html" class="">Part 3: Full-Text Audit</a><a href="methodology-and-caveats.html" class="">Methodology & Caveats</a></nav>
+  </div>
+</div>
+<main class="wrap">
+
+<header class="hero">
+  <div class="eyebrow">Part 2 &middot; Recent Pulse (52 arXiv Announcement Days)</div>
+  <h1>4-Stage Research Workflow Map &amp; Full-Text Cross-Checked Picks</h1>
+  <p class="lead">
+    Structured abstract pulse across <strong>52 arXiv announcement days</strong> (<strong>Sept 17 – Dec 4, 2026</strong>; 79 calendar days; <strong>85,635</strong> unique preprints across all of arXiv).
+  </p>
+</header>
+
+<div class="kpis">
+  <div class="kpi">
+    <div class="k-label"><code>cond-mat &times; AI</code> Corpus (excl. <code>dis-nn</code>)</div>
+    <div class="k-val">645</div>
+    <div class="k-sub">394 primary <code>cond-mat</code> + 251 cross-listed (38.9%)</div>
+  </div>
+  <div class="kpi">
+    <div class="k-label">Most Crowded Stage (Simulation)</div>
+    <div class="k-val">59.7%</div>
+    <div class="k-sub">385 / 645 papers (138 mention MLIP)</div>
+  </div>
+  <div class="kpi">
+    <div class="k-label">Thinnest Stage (Synthesis / Process)</div>
+    <div class="k-val">12.6%</div>
+    <div class="k-sub">81 / 645 papers (highest sim-to-exp barrier)</div>
+  </div>
+  <div class="kpi">
+    <div class="k-label">Abstract-Level <code>experiment</code> Tag</div>
+    <div class="k-val">14.6%</div>
+    <div class="k-sub">94 / 645 papers (see Full-Text Drift Audit below)</div>
+  </div>
+</div>
+
+<div class="callout" style="margin-bottom:20px;">
+  <strong>Population Boundary Difference vs. Part 1:</strong> Whereas Part 1 tracks primary <code>cond-mat.*</code> papers only for 10-year continuity, Part 2 deliberately includes <strong>251 cross-listed AI papers</strong> whose primary category is outside <code>cond-mat</code> (e.g., <code>cs.LG</code>, <code>cs.CE</code>, <code>physics.chem-ph</code>) to capture CS-originated materials AI breakthroughs.
+</div>
+
+<section class="card">
+  <h2>1. Four-Stage Research Workflow Map (N = 645, Multi-Label)</h2>
+  <p class="sec-desc">Each paper may span multiple stages (total stage assignments = 1,007 across 645 papers; shares sum to 156.1%). Evidence columns reflect abstract-level heuristic classification and sum cleanly to each row's total.</p>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Research Workflow Stage</th>
+          <th class="num">Papers</th>
+          <th>Share of 645 AI Papers</th>
+          <th class="num">Exp.</th>
+          <th class="num">Sim.</th>
+          <th class="num">Theory</th>
+          <th class="num">Mixed / Data / Other</th>
+          <th class="num">MLIP</th>
+          <th class="num">LLM/Fnd.</th>
+          <th class="num">Phys-Opt</th>
+        </tr>
+      </thead>
+      <tbody><tr><td><strong>1. Discovery / Design</strong></td><td class='num'><strong>251</strong></td><td><div class='bar-wrap'><div class='bar' style='width:70px'></div><strong>38.9%</strong></div></td><td class='num'>45 (17.9%)</td><td class='num'>49</td><td class='num'>14</td><td class='num'>143</td><td class='num'>62</td><td class='num'>55</td><td class='num'>32</td></tr><tr><td><strong>2. Simulation / Calculation</strong></td><td class='num'><strong>385</strong></td><td><div class='bar-wrap'><div class='bar' style='width:107px'></div><strong>59.7%</strong></div></td><td class='num'>35 (9.1%)</td><td class='num'>149</td><td class='num'>23</td><td class='num'>178</td><td class='num'>138</td><td class='num'>44</td><td class='num'>21</td></tr><tr><td><strong>3. Measurement / Analysis</strong></td><td class='num'><strong>191</strong></td><td><div class='bar-wrap'><div class='bar' style='width:53px'></div><strong>29.6%</strong></div></td><td class='num'>33 (17.3%)</td><td class='num'>40</td><td class='num'>20</td><td class='num'>98</td><td class='num'>30</td><td class='num'>26</td><td class='num'>17</td></tr><tr><td><strong>4. Synthesis / Process</strong></td><td class='num'><strong>81</strong></td><td><div class='bar-wrap'><div class='bar' style='width:23px'></div><strong>12.6%</strong></div></td><td class='num'>15 (18.5%)</td><td class='num'>23</td><td class='num'>1</td><td class='num'>42</td><td class='num'>14</td><td class='num'>21</td><td class='num'>16</td></tr><tr><td><strong>Other / Theory / Unspecified</strong></td><td class='num'><strong>99</strong></td><td><div class='bar-wrap'><div class='bar' style='width:28px'></div><strong>15.3%</strong></div></td><td class='num'>15 (15.2%)</td><td class='num'>21</td><td class='num'>20</td><td class='num'>43</td><td class='num'>3</td><td class='num'>7</td><td class='num'>6</td></tr></tbody>
+    </table>
+  </div>
+</section>
+
+<section class="card">
+  <h2>2. Abstract-Level Heuristic Evidence Distribution (N = 645)</h2>
+  <p class="sec-desc">Distribution of single-label abstract-level evidence tags across all 645 recent <code>cond-mat &times; AI</code> preprints.</p>
+  <div class="table-wrap" style="max-width:620px;">
+    <table>
+      <thead><tr><th>Abstract Evidence Tag</th><th class="num">Papers</th><th>Share</th></tr></thead>
+      <tbody><tr><td><code>mixed</code></td><td class='num'>259</td><td><div class='bar-wrap'><div class='bar bar-violet' style='width:96px'></div>40.2%</div></td></tr><tr><td><code>simulation</code></td><td class='num'>190</td><td><div class='bar-wrap'><div class='bar bar-violet' style='width:71px'></div>29.5%</div></td></tr><tr><td><code>experiment</code></td><td class='num'>94</td><td><div class='bar-wrap'><div class='bar bar-violet' style='width:35px'></div>14.6%</div></td></tr><tr><td><code>theory</code></td><td class='num'>61</td><td><div class='bar-wrap'><div class='bar bar-violet' style='width:23px'></div>9.5%</div></td></tr><tr><td><code>none</code></td><td class='num'>26</td><td><div class='bar-wrap'><div class='bar bar-violet' style='width:10px'></div>4.0%</div></td></tr><tr><td><code>data</code></td><td class='num'>15</td><td><div class='bar-wrap'><div class='bar bar-violet' style='width:6px'></div>2.3%</div></td></tr></tbody>
+    </table>
+  </div>
+  <div class="callout warn">
+    <strong>Critical Audit Finding — Abstract-Level Over-Optimism:</strong> In abstract-only classification, <code>mixed</code> frequently denotes <em>simulation + existing benchmark datasets</em> rather than wet-lab experiments, and even <code>experiment</code> occasionally triggers on computational benchmark wording. Cross-checking 16 shortlisted papers via full-text Methods/Results in <a href="part3-fulltext-evidence.html">Part 3</a> revealed that <strong>2611.33538</strong> (<em>ILMlip</em>) and <strong>2611.34547</strong> were computational DFT benchmarks despite carrying <code>experiment</code> abstract tags. All 16 audited cards below display their <strong>Full-Text Audited Validation Badge</strong> alongside the abstract tag.
+  </div>
+</section>
+
+<section class="card">
+  <h2>3. Curated 4-Slot Frontier Picks (20 Candidates; 16 Full-Text Audited)</h2>
+  <p class="sec-desc">Filter by editorial slot or isolate papers that underwent full-text Stage 5 auditing (linked directly to their 7-field evidence cards in Part 3).</p>
+  <div class="controls" id="p2-controls">
+    <button class="mode-btn active" onclick="setP2Filter('all', this)">All Candidates (20)</button>
+    <button class="mode-btn" onclick="setP2Filter('audited', this)">Full-Text Audited Only (16)</button>
+    <span class="ctrl-sep"></span>
+    <button class="mode-btn" onclick="setP2Filter('slot1_mainstream_frontier', this)">Slot 1: Mainstream</button>
+    <button class="mode-btn" onclick="setP2Filter('slot2_underserved_entry', this)">Slot 2: Underserved</button>
+    <button class="mode-btn" onclick="setP2Filter('slot3_sim_to_exp_bridge', this)">Slot 3: Sim-to-Exp</button>
+    <button class="mode-btn" onclick="setP2Filter('slot4_reality_check', this)">Slot 4: Reality Check</button>
+  </div>
+  <div id="p2-cards"></div>
+</section>
+
+<footer class="site-footer">
+  <div><strong>Condensed Matter AI Observatory</strong> (`cond-mat × AI`, 2016–2026) &middot; Code: MIT &middot; Derived Data &amp; Reports: CC BY 4.0</div>
+  <div>Thank you to arXiv for use of its open access interoperability.</div>
+</footer>
+</main>
+<script>
+const P2_CARDS = [{"slot_key": "slot1_mainstream_frontier", "slot_label": "Slot 1: Mainstream Frontier", "arxiv_id": "2611.33538", "day": "2026-11-24", "primary_category": "cond-mat.mtrl-sci", "is_primary_condmat": true, "title": "ILMlip: fast and universal machine-learning interatomic potentials", "one_line": "ILMlip is a fast machine-learning interatomic potential that runs molecular dynamics up to about 1000 times faster than MACE while keeping high accuracy.", "claim": "big_jump", "abstract_evidence": "experiment", "workflows": ["discovery_design", "simulation_calculation"], "spec_groups": ["gnn", "llm_foundation", "mlip"], "s5_audited": true, "s5_validation": "dft_or_ab_initio_benchmark", "drift": true}, {"slot_key": "slot1_mainstream_frontier", "slot_label": "Slot 1: Mainstream Frontier", "arxiv_id": "2610.35653", "day": "2026-10-26", "primary_category": "cond-mat.mtrl-sci", "is_primary_condmat": true, "title": "Retention-constrained fine-tuning of a pre-trained aluminium MACE potential for non-equilibrium defect dynamics and plasticity", "one_line": "A fine-tuning protocol for an aluminium machine-learning potential improved defect accuracy while preserving bulk mechanical response.", "claim": "new_method", "abstract_evidence": "mixed", "workflows": ["discovery_design", "simulation_calculation"], "spec_groups": ["mlip", "physics_informed_opt"], "s5_audited": true, "s5_validation": "simulation_only", "drift": true}, {"slot_key": "slot1_mainstream_frontier", "slot_label": "Slot 1: Mainstream Frontier", "arxiv_id": "2609.31895", "day": "2026-09-25", "primary_category": "cond-mat.mtrl-sci", "is_primary_condmat": true, "title": "The Young-E(3) Tensor Product Decomposition for Rotation and Permutation Equivariant Cluster Expansions", "one_line": "A new tensor product basis for cluster expansions handles rotation and permutation symmetries together, improving speed and accuracy.", "claim": "new_method", "abstract_evidence": "theory", "workflows": ["simulation_calculation"], "spec_groups": ["gnn", "mlip"], "s5_audited": false, "s5_validation": null, "drift": false}, {"slot_key": "slot1_mainstream_frontier", "slot_label": "Slot 1: Mainstream Frontier", "arxiv_id": "2610.02671", "day": "2026-10-02", "primary_category": "cond-mat.mtrl-sci", "is_primary_condmat": true, "title": "LATHE: LAnguage-driven Toolkit for Hypothesis-based crystal Editing", "one_line": "LATHE, a toolkit that turns seven crystallographic properties into differentiable objectives, enables fine-grained geometric editing of crystal structures.", "claim": "new_method", "abstract_evidence": "mixed", "workflows": ["discovery_design"], "spec_groups": ["llm_foundation", "physics_informed_opt"], "s5_audited": true, "s5_validation": "simulation_only", "drift": true}, {"slot_key": "slot1_mainstream_frontier", "slot_label": "Slot 1: Mainstream Frontier", "arxiv_id": "2611.32739", "day": "2026-11-24", "primary_category": "cond-mat.mtrl-sci", "is_primary_condmat": true, "title": "Neutron Spectroscopy Transformed: Deuterated ZIF-8 and Machine-Learned Potentials Catch Nitrogen Threading Its Gates", "one_line": "Machine-learned potentials plus deuterated ZIF-8 revealed a new neutron-scattering band showing nitrogen molecules threading through the framework's windows.", "claim": "first", "abstract_evidence": "mixed", "workflows": ["measurement_analysis", "simulation_calculation"], "spec_groups": ["mlip"], "s5_audited": true, "s5_validation": "mixed_exp_and_sim", "drift": false}, {"slot_key": "slot2_underserved_entry", "slot_label": "Slot 2: Underserved Stages & Quantum Matter", "arxiv_id": "2610.19404", "day": "2026-10-14", "primary_category": "cond-mat.mtrl-sci", "is_primary_condmat": true, "title": "ActMOF: Mapping Reticular Synthesis through Active Learning", "one_line": "ActMOF, a benchmark for AI-guided metal-organic framework synthesis, showed Gaussian-process policies performed best and produced crystals in all six tests.", "claim": "resource", "abstract_evidence": "mixed", "workflows": ["synthesis_process", "measurement_analysis", "discovery_design"], "spec_groups": ["llm_foundation", "physics_informed_opt"], "s5_audited": true, "s5_validation": "experiment_verified", "drift": false}, {"slot_key": "slot2_underserved_entry", "slot_label": "Slot 2: Underserved Stages & Quantum Matter", "arxiv_id": "2610.29362", "day": "2026-10-21", "primary_category": "cs.LG", "is_primary_condmat": false, "title": "Compositional neural networks for multimodal X-ray and neutron scattering inversion", "one_line": "A modular framework combines separately trained models for X-ray and neutron scattering data, enabling flexible multimodal structural analysis.", "claim": "new_method", "abstract_evidence": "experiment", "workflows": ["measurement_analysis"], "spec_groups": ["llm_foundation"], "s5_audited": true, "s5_validation": "mixed_exp_and_sim", "drift": false}, {"slot_key": "slot2_underserved_entry", "slot_label": "Slot 2: Underserved Stages & Quantum Matter", "arxiv_id": "2609.37058", "day": "2026-09-29", "primary_category": "cond-mat.mtrl-sci", "is_primary_condmat": true, "title": "Linear-Scaling Quantum Transport from Machine-Learning Density Functional Theory Hamiltonians", "one_line": "A graph-neural-network method predicts quantum transport in devices of over 10,000 atoms, over 1000 times faster than standard approaches.", "claim": "big_jump", "abstract_evidence": "mixed", "workflows": ["measurement_analysis", "simulation_calculation"], "spec_groups": ["gnn"], "s5_audited": true, "s5_validation": "dft_or_ab_initio_benchmark", "drift": true}, {"slot_key": "slot2_underserved_entry", "slot_label": "Slot 2: Underserved Stages & Quantum Matter", "arxiv_id": "2610.35934", "day": "2026-10-20", "primary_category": "cond-mat.str-el", "is_primary_condmat": true, "title": "Agentic Swarms Discover Enhanchment of Fractional Chern Insulator Gaps Beyond Ideal Quantum Geometry", "one_line": "AI agents found that departing from ideal quantum geometry can make fractional Chern insulator gaps more than ten times larger.", "claim": "big_jump", "abstract_evidence": "theory", "workflows": ["discovery_design", "simulation_calculation"], "spec_groups": ["llm_foundation"], "s5_audited": true, "s5_validation": "simulation_only", "drift": false}, {"slot_key": "slot2_underserved_entry", "slot_label": "Slot 2: Underserved Stages & Quantum Matter", "arxiv_id": "2609.27405", "day": "2026-09-23", "primary_category": "cond-mat.mtrl-sci", "is_primary_condmat": true, "title": "Physics-guided inverse design of Co-based superalloys using machine learning and multi-objective optimization for enhanced $\\gamma'$ solvus temperature", "one_line": "A physics-informed machine learning framework identified new Co-based superalloy compositions with predicted high-temperature stability.", "claim": "new_method", "abstract_evidence": "mixed", "workflows": ["measurement_analysis", "discovery_design"], "spec_groups": ["physics_informed_opt"], "s5_audited": false, "s5_validation": null, "drift": false}, {"slot_key": "slot3_sim_to_exp_bridge", "slot_label": "Slot 3: Computation-to-Experiment Bridges", "arxiv_id": "2609.25293", "day": "2026-09-21", "primary_category": "physics.flu-dyn", "is_primary_condmat": false, "title": "Silk-templated Nanostrips as Superprotonic Fibre Sensors", "one_line": "Silk fibres coated with metal-organic framework nanostrips became proton-conducting sensors with conductivity two orders of magnitude above the state of the art.", "claim": "big_jump", "abstract_evidence": "experiment", "workflows": ["simulation_calculation"], "spec_groups": [], "s5_audited": false, "s5_validation": null, "drift": false}, {"slot_key": "slot3_sim_to_exp_bridge", "slot_label": "Slot 3: Computation-to-Experiment Bridges", "arxiv_id": "2611.34547", "day": "2026-11-25", "primary_category": "cs.CE", "is_primary_condmat": false, "title": "SCO-Hyper-Meta-Double-GroupNN: A Double-Group SU(2) Hyper-/Meta-Graph Neural Network for Cooperative Spin-Crossover Potential Energy Surfaces", "one_line": "A new graph neural network predicts potential energy surfaces for magnetic materials, cutting energy error by 37–44% versus a baseline.", "claim": "new_method", "abstract_evidence": "experiment", "workflows": ["simulation_calculation"], "spec_groups": ["gnn", "llm_foundation", "mlip"], "s5_audited": true, "s5_validation": "dft_or_ab_initio_benchmark", "drift": true}, {"slot_key": "slot3_sim_to_exp_bridge", "slot_label": "Slot 3: Computation-to-Experiment Bridges", "arxiv_id": "2609.30133", "day": "2026-09-24", "primary_category": "cond-mat.mtrl-sci", "is_primary_condmat": true, "title": "AI-guided high-throughput discovery of iridium- and ruthenium-free palladium-oxide catalysts for durable acidic oxygen evolution", "one_line": "An AI-guided platform discovered iridium- and ruthenium-free palladium-oxide catalysts that kept low overpotential for over 1,000 hours.", "claim": "new_method", "abstract_evidence": "experiment", "workflows": ["synthesis_process", "discovery_design"], "spec_groups": ["physics_informed_opt"], "s5_audited": true, "s5_validation": "experiment_verified", "drift": false}, {"slot_key": "slot3_sim_to_exp_bridge", "slot_label": "Slot 3: Computation-to-Experiment Bridges", "arxiv_id": "2611.40689", "day": "2026-11-30", "primary_category": "cond-mat.mtrl-sci", "is_primary_condmat": true, "title": "Closed-loop discovery of fluorinated electrolyte additives for high-voltage lithium-metal batteries with expert-guided large language models", "one_line": "An expert-guided loop using large language models found two electrolyte additives that greatly improved lithium-metal battery capacity retention.", "claim": "new_method", "abstract_evidence": "experiment", "workflows": ["discovery_design"], "spec_groups": ["physics_informed_opt"], "s5_audited": true, "s5_validation": "experiment_verified", "drift": false}, {"slot_key": "slot3_sim_to_exp_bridge", "slot_label": "Slot 3: Computation-to-Experiment Bridges", "arxiv_id": "2609.29344", "day": "2026-09-24", "primary_category": "cond-mat.mtrl-sci", "is_primary_condmat": true, "title": "Combining physical models with dynamically acquired experimental information for the optimization of multicomponent NASICON fast ionic conductors in a self-driving laboratory", "one_line": "A cost-guided autonomous synthesis framework found 18 promising NASICON electrolyte compositions in 78 robotic trials, two with high ionic conductivity.", "claim": "new_method", "abstract_evidence": "experiment", "workflows": ["synthesis_process", "discovery_design"], "spec_groups": ["physics_informed_opt"], "s5_audited": true, "s5_validation": "experiment_verified", "drift": false}, {"slot_key": "slot4_reality_check", "slot_label": "Slot 4: Reality Checks & Benchmarking Harnesses", "arxiv_id": "2611.40407", "day": "2026-11-30", "primary_category": "cond-mat.mtrl-sci", "is_primary_condmat": true, "title": "MatCalc: A Workflow Harness for Materials Property Calculation and Benchmarking", "one_line": "MatCalc is an open-source framework for materials property calculations that ships a benchmark and tests ten foundation potentials.", "claim": "resource", "abstract_evidence": "mixed", "workflows": ["simulation_calculation"], "spec_groups": ["llm_foundation", "mlip"], "s5_audited": true, "s5_validation": "mixed_exp_and_sim", "drift": false}, {"slot_key": "slot4_reality_check", "slot_label": "Slot 4: Reality Checks & Benchmarking Harnesses", "arxiv_id": "2611.13898", "day": "2026-11-10", "primary_category": "cond-mat.mtrl-sci", "is_primary_condmat": true, "title": "Orchestr.AI: A Unified Workflow for Training and Benchmarking of Machine-Learned Interatomic Potentials", "one_line": "Orchestr.AI is a unified workflow that coordinates five machine-learning interatomic potential frameworks and reproduces expected benchmark trends.", "claim": "new_method", "abstract_evidence": "mixed", "workflows": ["discovery_design", "simulation_calculation"], "spec_groups": ["mlip", "physics_informed_opt"], "s5_audited": true, "s5_validation": "dft_or_ab_initio_benchmark", "drift": true}, {"slot_key": "slot4_reality_check", "slot_label": "Slot 4: Reality Checks & Benchmarking Harnesses", "arxiv_id": "2609.24293", "day": "2026-09-21", "primary_category": "cond-mat.mtrl-sci", "is_primary_condmat": true, "title": "Small-supercell and Small-dataset Training Strategy of Machine Learning Interatomic Potentials for Point Defects", "one_line": "A training scheme using small supercells and only four DFT relaxations predicts defect formation energies in larger cells with errors mostly under 0.3 eV.", "claim": "new_method", "abstract_evidence": "simulation", "workflows": ["simulation_calculation"], "spec_groups": ["mlip"], "s5_audited": true, "s5_validation": "dft_or_ab_initio_benchmark", "drift": false}, {"slot_key": "slot4_reality_check", "slot_label": "Slot 4: Reality Checks & Benchmarking Harnesses", "arxiv_id": "2611.23760", "day": "2026-11-18", "primary_category": "cond-mat.mtrl-sci", "is_primary_condmat": true, "title": "Physics-Guided Crystal Structure Elucidation from Powder X-Ray Diffraction with Universal Machine-Learning Interatomic Potentials", "one_line": "XCAPE, a new framework combining powder X-ray diffraction data with machine-learning potentials, recovered 92% of benchmark crystal structures.", "claim": "new_method", "abstract_evidence": "mixed", "workflows": ["measurement_analysis", "discovery_design", "simulation_calculation"], "spec_groups": ["mlip"], "s5_audited": true, "s5_validation": "mixed_exp_and_sim", "drift": false}, {"slot_key": "slot4_reality_check", "slot_label": "Slot 4: Reality Checks & Benchmarking Harnesses", "arxiv_id": "2609.35346", "day": "2026-09-28", "primary_category": "cond-mat.mtrl-sci", "is_primary_condmat": true, "title": "Machine-learning-guided exploration of domain walls in the hybrid improper ferroelectric Ca3Ti2O7", "one_line": "Machine-learned interatomic potentials mapped domain walls in Ca3Ti2O7, cutting formation-energy errors by 70% and revealing a low-energy switching pathway.", "claim": "new_method", "abstract_evidence": "simulation", "workflows": ["simulation_calculation"], "spec_groups": ["mlip"], "s5_audited": false, "s5_validation": null, "drift": false}];
+const VAL_META = {"experiment_verified": ["Experiment Verified", "green"], "mixed_exp_and_sim": ["Mixed Exp. + Sim.", "blue"], "dft_or_ab_initio_benchmark": ["DFT / ab initio Only", "amber"], "simulation_only": ["Simulation Only", "amber"], "theory_only": ["Theory Only", "violet"], "not_stated": ["Review / Not Stated", ""]};
+let p2Filter = 'all';
+
+function setP2Filter(f, btn) {
+  p2Filter = f;
+  document.querySelectorAll('#p2-controls .mode-btn').forEach(b => b.classList.remove('active'));
+  if (btn) btn.classList.add('active');
+  renderP2Cards();
+}
+
+function escHtml(s) {
+  return String(s || '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+}
+
+function renderP2Cards() {
+  const items = P2_CARDS.filter(c => {
+    if (p2Filter === 'all') return true;
+    if (p2Filter === 'audited') return c.s5_audited;
+    return c.slot_key === p2Filter;
+  });
+  const el = document.getElementById('p2-cards');
+  el.innerHTML = items.map(c => {
+    let auditBadge = '<span class="badge">Not in Stage 5 shortlist</span>';
+    if (c.s5_audited) {
+      const [vlText, vlCol] = VAL_META[c.s5_validation] || [c.s5_validation, ''];
+      auditBadge = `<a href="part3-fulltext-evidence.html#paper-${c.arxiv_id}" class="badge ${vlCol}" style="text-decoration:none;">Full-Text Audited: ${vlText} &rarr;</a>`;
+    }
+    const driftTag = c.drift ? '<span class="badge red">Abstract &rarr; Full-Text Drift</span>' : '';
+    const crossTag = c.is_primary_condmat ? '' : '<span class="badge violet">Cross-Listed Primary</span>';
+    const methods = (c.spec_groups || []).map(g => `<span class="badge">${escHtml(g)}</span>`).join(' ');
+    return `<div class="paper-card">
+      <div class="paper-meta">
+        <a href="https://arxiv.org/abs/${c.arxiv_id}" target="_blank" rel="noopener"><strong>arXiv:${c.arxiv_id}</strong></a>
+        <span class="badge">${escHtml(c.primary_category)}</span>
+        <span class="badge blue">${escHtml(c.slot_label)}</span>
+        ${crossTag}
+        <span class="badge">Abstract tag: ${escHtml(c.abstract_evidence)}</span>
+        ${auditBadge}
+        ${driftTag}
+        <span style="margin-left:auto;font-size:0.78rem;color:var(--subtle);">${escHtml(c.day)}</span>
+      </div>
+      <div class="paper-title">${escHtml(c.title)}</div>
+      <div style="font-size:0.87rem;color:var(--muted);margin-bottom:8px;">${escHtml(c.one_line)}</div>
+      <div style="display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:0.78rem;color:var(--subtle);">
+        <span>Workflows: <code>${escHtml((c.workflows || []).join(', '))}</code></span>
+        <span>&middot;</span>
+        <span>Claim: <code>${escHtml(c.claim)}</code></span>
+        ${methods ? '<span>&middot;</span>' + methods : ''}
+      </div>
+    </div>`;
+  }).join('');
+}
+renderP2Cards();
+</script>
+</body>
+</html>

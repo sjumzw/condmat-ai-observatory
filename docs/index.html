@@ -1,0 +1,699 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Overview — Condensed Matter AI Observatory</title>
+<style>
+:root {
+  --bg: #f8fafc;
+  --card: #ffffff;
+  --ink: #0f172a;
+  --muted: #475569;
+  --subtle: #64748b;
+  --line: #e2e8f0;
+  --soft: #f1f5f9;
+  --accent: #2563eb;
+  --accent-soft: #eff6ff;
+  --warm: #dc2626;
+  --warm-soft: #fef2f2;
+  --green: #059669;
+  --green-soft: #ecfdf5;
+  --amber: #b45309;
+  --amber-soft: #fffbeb;
+  --violet: #7c3aed;
+  --violet-soft: #f5f3ff;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  background: var(--bg);
+  color: var(--ink);
+  line-height: 1.62;
+  font-size: 15px;
+}
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+code, pre {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+code {
+  background: var(--soft);
+  padding: 1px 5px;
+  border-radius: 4px;
+  font-size: 0.86em;
+}
+pre {
+  background: #0f172a;
+  color: #e2e8f0;
+  padding: 14px 16px;
+  border-radius: 10px;
+  overflow-x: auto;
+  font-size: 0.82rem;
+  line-height: 1.5;
+}
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--line);
+}
+.topbar-inner {
+  max-width: 1140px;
+  margin: 0 auto;
+  padding: 10px 20px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.brand {
+  font-weight: 700;
+  color: var(--ink);
+  font-size: 0.96rem;
+  letter-spacing: -0.01em;
+}
+.brand span { color: var(--accent); }
+nav.nav-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+nav.nav-links a {
+  color: var(--muted);
+  font-size: 0.84rem;
+  font-weight: 500;
+  padding: 5px 11px;
+  border-radius: 999px;
+  border: 1px solid transparent;
+}
+nav.nav-links a:hover {
+  background: var(--soft);
+  color: var(--ink);
+  text-decoration: none;
+}
+nav.nav-links a.active {
+  background: var(--ink);
+  color: #fff;
+}
+.wrap {
+  max-width: 1140px;
+  margin: 0 auto;
+  padding: 28px 20px 64px;
+}
+header.hero { margin-bottom: 24px; }
+.eyebrow {
+  display: inline-block;
+  font-size: 0.74rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--accent);
+  background: var(--accent-soft);
+  padding: 3px 10px;
+  border-radius: 999px;
+  margin-bottom: 10px;
+}
+h1 {
+  font-size: 1.8rem;
+  line-height: 1.25;
+  margin: 0 0 8px;
+  letter-spacing: -0.02em;
+}
+h2 {
+  font-size: 1.22rem;
+  margin: 0 0 8px;
+  letter-spacing: -0.01em;
+}
+h3 {
+  font-size: 1.02rem;
+  margin: 14px 0 6px;
+}
+.lead {
+  color: var(--muted);
+  font-size: 0.96rem;
+  margin: 0;
+  max-width: 900px;
+}
+.kpis {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(215px, 1fr));
+  gap: 12px;
+  margin: 22px 0 26px;
+}
+.kpi {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 15px 17px;
+}
+.kpi .k-label { font-size: 0.78rem; color: var(--muted); font-weight: 500; }
+.kpi .k-val {
+  font-size: 1.55rem;
+  font-weight: 800;
+  margin: 4px 0 3px;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.02em;
+}
+.kpi .k-sub { font-size: 0.78rem; color: var(--subtle); }
+section.card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 22px 24px;
+  margin-bottom: 22px;
+}
+.sec-desc {
+  font-size: 0.89rem;
+  color: var(--muted);
+  margin: 0 0 14px;
+}
+.grid-2 {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 16px;
+}
+.grid-3 {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 14px;
+}
+.subcard {
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 16px 18px;
+  background: #fff;
+}
+.subcard-muted {
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 15px 17px;
+  background: var(--bg);
+}
+.callout {
+  margin-top: 12px;
+  padding: 12px 15px;
+  border-radius: 9px;
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-left: 4px solid var(--accent);
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+.callout.warn {
+  background: var(--amber-soft);
+  border-color: #fde68a;
+  border-left-color: var(--amber);
+  color: #78350f;
+}
+.callout.good {
+  background: var(--green-soft);
+  border-color: #a7f3d0;
+  border-left-color: var(--green);
+  color: #065f46;
+}
+.badge {
+  display: inline-block;
+  font-size: 0.74rem;
+  font-weight: 600;
+  padding: 2px 8px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: var(--soft);
+  color: var(--ink);
+  white-space: nowrap;
+}
+.badge.green { background: var(--green-soft); color: #065f46; border-color: #a7f3d0; }
+.badge.blue { background: var(--accent-soft); color: #1e40af; border-color: #bfdbfe; }
+.badge.amber { background: var(--amber-soft); color: #92400e; border-color: #fde68a; }
+.badge.red { background: var(--warm-soft); color: #991b1b; border-color: #fecaca; }
+.badge.violet { background: var(--violet-soft); color: #5b21b6; border-color: #ddd6fe; }
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  margin-bottom: 12px;
+}
+.ctrl-sep { width: 1px; height: 20px; background: var(--line); margin: 0 4px; }
+.mode-btn {
+  border: 1px solid var(--line);
+  background: var(--soft);
+  color: var(--ink);
+  padding: 5px 12px;
+  border-radius: 999px;
+  font-size: 0.82rem;
+  font-weight: 500;
+  cursor: pointer;
+}
+.mode-btn:hover { background: #e2e8f0; }
+.mode-btn.active { background: var(--ink); color: #fff; border-color: var(--ink); }
+.search-input {
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 6px 14px;
+  font-size: 0.84rem;
+  min-width: 220px;
+  outline: none;
+}
+.search-input:focus { border-color: var(--accent); }
+.legend { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 10px; }
+.leg-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.79rem;
+  padding: 4px 10px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: #fff;
+  cursor: pointer;
+  user-select: none;
+}
+.leg-item.off { opacity: 0.4; background: var(--bg); }
+.swatch { width: 14px; height: 3px; border-radius: 2px; display: inline-block; }
+.swatch.dashed { border-top: 2px dashed; height: 0; background: transparent !important; }
+.chart-box { position: relative; width: 100%; overflow-x: auto; }
+svg.chart { width: 100%; height: auto; display: block; }
+.tooltip {
+  position: absolute;
+  pointer-events: none;
+  background: rgba(15, 23, 42, 0.95);
+  color: #fff;
+  padding: 9px 12px;
+  border-radius: 8px;
+  font-size: 0.78rem;
+  line-height: 1.48;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+  display: none;
+  z-index: 20;
+  min-width: 200px;
+}
+.table-wrap { width: 100%; overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; font-size: 0.85rem; }
+th, td {
+  padding: 8px 10px;
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+  vertical-align: top;
+}
+th {
+  font-size: 0.76rem;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--muted);
+  font-weight: 700;
+  background: var(--bg);
+}
+td.num, th.num {
+  text-align: right;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+.bar-wrap { display: flex; align-items: center; gap: 8px; min-width: 140px; }
+.bar { height: 8px; border-radius: 4px; background: var(--accent); flex-shrink: 0; }
+.bar-warm { background: var(--warm); }
+.bar-green { background: var(--green); }
+.bar-violet { background: var(--violet); }
+table.hm th { text-align: center; }
+table.hm th:first-child, table.hm td:first-child { text-align: left; white-space: nowrap; }
+table.hm td.hm-cell {
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+  border: 1px solid #fff;
+  padding: 9px 6px;
+  font-size: 0.82rem;
+}
+table.hm td.hm-meta {
+  text-align: right;
+  color: var(--muted);
+  font-size: 0.78rem;
+  white-space: nowrap;
+}
+.paper-card {
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 15px 17px;
+  margin-bottom: 12px;
+  background: #fff;
+}
+.paper-card:target {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.16);
+}
+.paper-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: center;
+  margin-bottom: 6px;
+}
+.paper-title { font-weight: 700; font-size: 0.97rem; margin: 0 0 8px; color: var(--ink); }
+.field-row { margin: 5px 0; font-size: 0.86rem; }
+.field-label { font-weight: 700; color: var(--ink); }
+.quote {
+  display: block;
+  margin: 3px 0 0 10px;
+  padding-left: 9px;
+  border-left: 2px solid var(--line);
+  color: var(--subtle);
+  font-style: italic;
+  font-size: 0.8rem;
+}
+.cta-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  margin-top: 10px;
+  font-weight: 600;
+  font-size: 0.86rem;
+}
+footer.site-footer {
+  margin-top: 40px;
+  padding-top: 18px;
+  border-top: 1px solid var(--line);
+  color: var(--subtle);
+  font-size: 0.8rem;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 10px;
+}
+</style>
+</head>
+<body>
+<div class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="index.html">Condensed Matter <span>AI Observatory</span></a>
+    <nav class="nav-links" aria-label="Primary navigation"><a href="index.html" class="active">Overview</a><a href="part1-macro-map.html" class="">Part 1: 10-Year Map</a><a href="part2-recent-pulse.html" class="">Part 2: Recent Pulse</a><a href="part3-fulltext-evidence.html" class="">Part 3: Full-Text Audit</a><a href="methodology-and-caveats.html" class="">Methodology & Caveats</a></nav>
+  </div>
+</div>
+<main class="wrap">
+
+<header class="hero">
+  <div class="eyebrow">Pilot Observatory Report &middot; 2016–2026</div>
+  <h1>AI Adoption &amp; Methodological Shift in Condensed Matter Physics</h1>
+  <p class="lead">
+    A three-part quantitative audit of AI/ML across arXiv <code>cond-mat</code>: 10 years of quarterly metadata (180,241 primary preprints),
+    a recent 52-announcement-day research-workflow pulse (645 AI papers including cross-lists), and a grounded full-text evidence audit of 24 frontier studies.
+  </p>
+</header>
+
+<div class="kpis">
+  <div class="kpi">
+    <div class="k-label">Overall AI Penetration (excl. <code>dis-nn</code>, 2026-Q4*)</div>
+    <div class="k-val">10.38%</div>
+    <div class="k-sub">511 / 4,922 papers (22.9&times; vs. 0.45% in 2016-Q1)</div>
+  </div>
+  <div class="kpi">
+    <div class="k-label">Materials Science Lead (<code>cond-mat.mtrl-sci</code>)</div>
+    <div class="k-val">23.10%</div>
+    <div class="k-sub">361 / 1,563 papers in 2026-Q4* (#1 across subfields)</div>
+  </div>
+  <div class="kpi">
+    <div class="k-label">Thinnest Workflow Stage (Synthesis / Process)</div>
+    <div class="k-val">12.6%</div>
+    <div class="k-sub">81 / 645 recent AI papers vs. 59.7% in Simulation</div>
+  </div>
+  <div class="kpi">
+    <div class="k-label">Full-Text Audited Frontier Shortlist</div>
+    <div class="k-val">24 / 24</div>
+    <div class="k-sub">9 (37.5%) exp.-validated &middot; 15 (62.5%) open code/data</div>
+  </div>
+</div>
+
+<section class="card">
+  <h2>Executive Summary &amp; Report Structure</h2>
+  <p class="sec-desc">Explore each stage of the observatory via the self-contained interactive reports below.</p>
+  <div class="grid-3">
+    <div class="subcard">
+      <div class="badge blue">Part 1 &middot; 10-Year Macro Map</div>
+      <h3>Subfields, Method Generations &amp; Physics Cross-Tab</h3>
+      <p style="font-size:0.86rem;color:var(--muted);margin:6px 0;">
+        Across 44 quarters (<code>2016-Q1</code>–<code>2026-Q4*</code>), AI adoption bifurcates sharply: <code>mtrl-sci</code> reaches 23.1%, while quantum matter (<code>supr-con</code>, <code>quant-gas</code>, <code>mes-hall</code>) remains at 2.5%–3.0%. Within AI papers, <strong>MLIPs (27.6%)</strong> and <strong>LLMs / agentic workflows (13.9%)</strong> drive the 2024–2026 surge.
+      </p>
+      <a class="cta-link" href="part1-macro-map.html">Open Part 1 Interactive Report &rarr;</a>
+    </div>
+    <div class="subcard">
+      <div class="badge violet">Part 2 &middot; Recent 52-Day Pulse</div>
+      <h3>4-Stage Workflow Map &amp; Curated 4-Slot Picks</h3>
+      <p style="font-size:0.86rem;color:var(--muted);margin:6px 0;">
+        Across 52 arXiv announcement days (Sept 17 – Dec 4, 2026), integrating 251 cross-listed papers alongside 394 primary <code>cond-mat</code> AI papers (645 total) reveals heavy clustering in Simulation (59.7%) and Discovery (38.9%), versus only 12.6% in Synthesis / Process.
+      </p>
+      <a class="cta-link" href="part2-recent-pulse.html">Open Part 2 Interactive Report &rarr;</a>
+    </div>
+    <div class="subcard">
+      <div class="badge green">Part 3 &middot; Full-Text Evidence Audit</div>
+      <h3>24 Papers Audited Beyond the Abstract</h3>
+      <p style="font-size:0.86rem;color:var(--muted);margin:6px 0;">
+        Direct full-text extraction (17 HTML + 7 PDF) exposes abstract-level over-optimism: 14/24 papers remain DFT/simulation-only, while author-stated limitations cluster around benchmark fragmentation (58%), DFT cost/softening (58%), and the sim-to-exp gap (54%).
+      </p>
+      <a class="cta-link" href="part3-fulltext-evidence.html">Open Part 3 Evidence Explorer &rarr;</a>
+    </div>
+  </div>
+</section>
+
+<section class="card">
+  <h2>Pipeline Overview (3 Lines) &amp; Simplified Output Example</h2>
+  <ol style="margin:6px 0 14px;padding-left:20px;font-size:0.9rem;color:var(--ink);">
+    <li><strong>Harvest &amp; Extract:</strong> Politely harvest <code>physics:cond-mat</code> metadata via arXiv OAI-PMH (&ge;4 s interval, one request at a time) and compute document-level boolean 1–3-gram counts across 44 quarters.</li>
+    <li><strong>Normalize &amp; Aggregate:</strong> Classify 4,473 candidate n-grams into <code>ai_method</code> (7 parent groups), <code>physics_target</code>, or <code>noise</code> using a local open-weight LLM plus 314-term human review, generating Figs. 1–4.</li>
+    <li><strong>Selective Full-Text Audit:</strong> Fetch arXiv HTML/PDF full text for 24 curated inflection &amp; frontier papers, split into 3 bounded blocks (Intro / Methods / Results &amp; Limitations), and extract 7 structured fields anchored by short verbatim quotes (detailed system prompts are kept external).</li>
+  </ol>
+  <pre>{
+  "arxiv_id": "2609.29344",
+  "primary_category": "cond-mat.mtrl-sci",
+  "source_type": "arxiv_pdf",
+  "validation_level": {
+    "level": "experiment_verified",
+    "details": "78 autonomous solid-state synthesis trials in A-Lab with XRD, EIS, and SEM-EDS",
+    "quote": "Claims are validated through autonomous robotic solid-state synthesis in the A-Lab"
+  },
+  "code_and_data_availability": {
+    "status": "open_code_and_data",
+    "urls": ["https://github.com/CederGroupHub/cass"]
+  },
+  "part3_bottleneck_tags": ["synthesis_process_bottleneck", "sim_to_exp_gap", "data_scarcity_or_dft_cost"]
+}</pre>
+</section>
+
+<section class="card">
+  <h2>Population &amp; Denominator Boundary Matrix</h2>
+  <p class="sec-desc">Each section uses an explicitly scoped denominator so primary-only macro baselines and cross-listed recent pulses are never conflated.</p>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Section</th>
+          <th>Time Window</th>
+          <th>Population Scope (Denominator)</th>
+          <th><code>cond-mat.dis-nn</code></th>
+          <th class="num">Papers</th>
+          <th>Multi-Label?</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Part 1 (Figs. 1–3)</strong></td>
+          <td><code>2016-Q1</code>–<code>2026-Q4*</code> (44 quarters)</td>
+          <td>Primary <code>cond-mat.*</code> only (from 228,790 OAI records)</td>
+          <td>Excluded in baseline <code>ALL_EXCL_DIS_NN</code>; plotted dashed</td>
+          <td class="num">180,241<br><span style="color:var(--subtle);font-size:0.76rem;">(175,137 excl. dis-nn)</span></td>
+          <td>Fig. 1: No<br>Figs. 2–3: Yes</td>
+        </tr>
+        <tr>
+          <td><strong>Part 1 (Fig. 4 &amp; Surge)</strong></td>
+          <td>Recent 2y (<code>2025-Q1</code>–<code>2026-Q4*</code>) vs. <code>2021–2024</code></td>
+          <td>All primary <code>cond-mat.*</code> matching target physics term</td>
+          <td>Included (minimal impact on magnetism/superconductivity)</td>
+          <td class="num">180,241</td>
+          <td>Topic-wise rate</td>
+        </tr>
+        <tr>
+          <td><strong>Part 2 (Recent Pulse)</strong></td>
+          <td>52 arXiv announcement days (Sept 17 – Dec 4, 2026)</td>
+          <td>AI papers across primary <code>cond-mat</code> (394) + cross-listed from <code>cs.*</code>/<code>physics.*</code> (251)</td>
+          <td>Excluded (683 &rarr; 645)</td>
+          <td class="num">645<br><span style="color:var(--subtle);font-size:0.76rem;">(out of 85,635 all-arXiv)</span></td>
+          <td>Yes (workflow sum = 156.1%)</td>
+        </tr>
+        <tr>
+          <td><strong>Part 3 (Stage 5 Audit)</strong></td>
+          <td>Inflection points (2020–2026) + Part 2 picks</td>
+          <td>Purposive shortlist (8 Part 1 + 16 Part 2; 20/24 <code>mtrl-sci</code>)</td>
+          <td>Excluded</td>
+          <td class="num">24</td>
+          <td>Validation: No<br>Tags: Yes (&le;3)</td>
+        </tr>
+        <tr>
+          <td><strong>Deep-Dive A &amp; B</strong></td>
+          <td><code>2016-Q1</code>–<code>2026-Q4*</code> (10 years)</td>
+          <td>Full OAI archive (228,790 incl. inbound <code>cs.*</code> &rarr; <code>cond-mat</code>)</td>
+          <td>Excluded in main flow &amp; SDL counts</td>
+          <td class="num">Track A: 171&rarr;134<br>Track B: 3,806 flow</td>
+          <td>Track A: No<br>Track B: Yes</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="callout">
+    <strong>Partial-Quarter Note (<code>2026-Q4*</code>):</strong> Harvested through Dec 12, 2026 (~73% of a full quarter). Penetration percentages and method shares are robust, while absolute counts in <code>2026-Q4*</code> are lower bounds that already exceed full-quarter <code>2026-Q3</code>.
+  </div>
+</section>
+
+<section class="card" id="ongoing-deepdives">
+  <div class="eyebrow" style="background:var(--violet-soft);color:var(--violet);">What's Next / Ongoing Deep-Dives (Wave 1 Early Results)</div>
+  <h2>Parallel Deep-Dive Tracks Already Underway</h2>
+  <p class="sec-desc">
+    To test the two largest blind spots identified in our pilot audit—the 12.6% Synthesis/Process bottleneck and the cross-disciplinary <code>cs.*</code> boundary—Wave 1 deep-dive analyses have already produced preliminary 10-year quantitative measurements.
+  </p>
+
+  <div class="grid-2">
+    <div class="subcard">
+      <div class="badge green">Track A2 &middot; SDL &amp; Closed-Loop Synthesis Triage</div>
+      <h3>Real Wet-Lab Loops vs. In-Silico Replay Benchmarks</h3>
+      <p style="font-size:0.86rem;color:var(--muted);margin:6px 0 10px;">
+        Scanning all 228,790 papers (2016–2026, excl. <code>dis-nn</code>) retrieved <strong>171</strong> closed-loop / self-driving synthesis candidates. LLM abstract triage removed 37 non-synthesis false positives, leaving <strong>134 synthesis-relevant papers</strong>:
+      </p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Triage Class (N=134 relevant)</th><th class="num">Papers</th><th class="num">Share</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Real wet-lab executed</strong> (53 robotic/autonomous SDL + 29 human-in-loop BO)</td><td class="num"><strong>82</strong></td><td class="num"><strong>61.2%</strong></td></tr>
+            <tr><td>In-silico dataset replay / simulated loop (no wet-lab executed)</td><td class="num">25</td><td class="num">18.7%</td></tr>
+            <tr><td>Review / perspective / roadmap</td><td class="num">27</td><td class="num">20.1%</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="chart-box" style="margin-top:12px;">
+        <svg id="chart-sdl" class="chart" viewBox="0 0 520 190"></svg>
+      </div>
+      <p style="font-size:0.78rem;color:var(--subtle);margin:6px 0 0;">
+        Next step (Track A3/A4): full-text audit of 12–15 recent wet-lab SDL papers on trial budgets, characterization loops, phase-purity failures, and negative-data openness.
+      </p>
+    </div>
+
+    <div class="subcard">
+      <div class="badge blue">Track B1 &middot; Bidirectional <code>cs.* &harr; cond-mat</code> &amp; AI Whitespace</div>
+      <h3>Cross-Disciplinary Inflow &amp; Unpenetrated Quantum Matter</h3>
+      <p style="font-size:0.86rem;color:var(--muted);margin:6px 0 10px;">
+        Across 10 years (excl. <code>dis-nn</code>), <strong>1,693</strong> papers flowed inbound from primary <code>cs.*</code> into <code>cond-mat</code> alongside <strong>2,113</strong> outbound <code>cond-mat &rarr; cs.*</code> papers. In the recent 2 years alone, inbound <code>cs.*</code> contributed <strong>828</strong> papers (157 LLM/foundation, 23 generative—confirming generative crystal models enter disproportionately from CS).
+      </p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Physics Frontier (2025–2026)</th><th class="num">Papers</th><th class="num">AI Rate</th><th class="num"><code>cs.*</code> Cross-List</th></tr></thead>
+          <tbody>
+            <tr><td><strong>altermagnetism</strong> (surging quantum matter)</td><td class="num">1,235</td><td class="num">2.19%</td><td class="num"><strong>0.16%</strong> (2)</td></tr>
+            <tr><td><strong>bilayer nickelates</strong> (surging superconductivity)</td><td class="num">83</td><td class="num">2.41%</td><td class="num">0.00% (0)</td></tr>
+            <tr><td><strong>batteries</strong> (applied materials benchmark)</td><td class="num">292</td><td class="num"><strong>32.53%</strong></td><td class="num">7.19% (21)</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="chart-box" style="margin-top:12px;">
+        <svg id="chart-csflow" class="chart" viewBox="0 0 520 190"></svg>
+      </div>
+      <p style="font-size:0.78rem;color:var(--subtle);margin:6px 0 0;">
+        Next step (Track B2): selective full-text audit of 6 rare intersection papers (<code>altermagnetism &times; AI</code> and inbound <code>cs.LG</code> crystal generation).
+      </p>
+    </div>
+  </div>
+</section>
+
+<section class="card">
+  <h2>Six Key Methodological Caveats (Read Before Citing)</h2>
+  <div class="grid-3">
+    <div class="subcard-muted"><strong>1. Asymmetric Lexical Lower Bounds</strong><br><span style="font-size:0.83rem;color:var(--muted);"><code>gnn</code> (1 term) and <code>generative</code> (2 terms) in Fig. 2/3 are strict lower bounds; Fig. 1 overall penetration captures broader terms.</span></div>
+    <div class="subcard-muted"><strong>2. Primary-Category Boundary</strong><br><span style="font-size:0.83rem;color:var(--muted);">Part 1 excludes primary <code>cs.*</code> cross-lists; Part 2 (38.9% cross-listed) and Deep-Dive B explicitly re-integrate them.</span></div>
+    <div class="subcard-muted"><strong>3. Mention &ne; Core Contribution</strong><br><span style="font-size:0.83rem;color:var(--muted);">Document-level boolean matching counts reviews, benchmark comparisons, and novel methods equally as 1 paper.</span></div>
+    <div class="subcard-muted"><strong>4. <code>cond-mat.dis-nn</code> Trade-Off</strong><br><span style="font-size:0.83rem;color:var(--muted);">Excluding <code>dis-nn</code> removes classical spin-glass neural nets, but also separates modern ML-for-disorder papers (shown dashed in Fig. 1).</span></div>
+    <div class="subcard-muted"><strong>5. Purposive Shortlist (N=24)</strong><br><span style="font-size:0.83rem;color:var(--muted);">Part 3's 37.5% experimental rate reflects a frontier shortlist enriched for sim-to-exp bridges, not the field-wide baseline.</span></div>
+    <div class="subcard-muted"><strong>6. 19.5k-Char Extraction Window</strong><br><span style="font-size:0.83rem;color:var(--muted);">Long 45–80p preprints can clip appendices; author code URLs were additionally reconciled against full-text link extraction.</span></div>
+  </div>
+  <a class="cta-link" href="methodology-and-caveats.html">Read Full Methodology, Schema &amp; Caveats &rarr;</a>
+</section>
+
+<footer class="site-footer">
+  <div><strong>Condensed Matter AI Observatory</strong> (`cond-mat × AI`, 2016–2026) &middot; Code: MIT &middot; Derived Data &amp; Reports: CC BY 4.0</div>
+  <div>Thank you to arXiv for use of its open access interoperability.</div>
+</footer>
+</main>
+<script>
+const SDL_Q = [{"quarter": "2018-Q3", "insilico_replay_or_simulated_loop": 0, "not_synthesis_loop": 1, "review_or_perspective": 0, "wetlab_autonomous_or_robotic_sdl": 0, "wetlab_human_in_loop_bo": 0}, {"quarter": "2019-Q2", "insilico_replay_or_simulated_loop": 0, "not_synthesis_loop": 0, "review_or_perspective": 0, "wetlab_autonomous_or_robotic_sdl": 1, "wetlab_human_in_loop_bo": 0}, {"quarter": "2019-Q3", "insilico_replay_or_simulated_loop": 0, "not_synthesis_loop": 0, "review_or_perspective": 0, "wetlab_autonomous_or_robotic_sdl": 0, "wetlab_human_in_loop_bo": 1}, {"quarter": "2019-Q4", "insilico_replay_or_simulated_loop": 0, "not_synthesis_loop": 1, "review_or_perspective": 0, "wetlab_autonomous_or_robotic_sdl": 0, "wetlab_human_in_loop_bo": 0}, {"quarter": "2020-Q2", "insilico_replay_or_simulated_loop": 0, "not_synthesis_loop": 0, "review_or_perspective": 0, "wetlab_autonomous_or_robotic_sdl": 1, "wetlab_human_in_loop_bo": 0}, {"quarter": "2020-Q3", "insilico_replay_or_simulated_loop": 1, "not_synthesis_loop": 1, "review_or_perspective": 0, "wetlab_autonomous_or_robotic_sdl": 0, "wetlab_human_in_loop_bo": 0}, {"quarter": "2021-Q1", "insilico_replay_or_simulated_loop": 0, "not_synthesis_loop": 1, "review_or_perspective": 0, "wetlab_autonomous_or_robotic_sdl": 1, "wetlab_human_in_loop_bo": 0}, {"quarter": "2021-Q2", "insilico_replay_or_simulated_loop": 0, "not_synthesis_loop": 0, "review_or_perspective": 0, "wetlab_autonomous_or_robotic_sdl": 2, "wetlab_human_in_loop_bo": 0}, {"quarter": "2021-Q4", "insilico_replay_or_simulated_loop": 1, "not_synthesis_loop": 0, "review_or_perspective": 0, "wetlab_autonomous_or_robotic_sdl": 1, "wetlab_human_in_loop_bo": 0}, {"quarter": "2022-Q1", "insilico_replay_or_simulated_loop": 1, "not_synthesis_loop": 2, "review_or_perspective": 0, "wetlab_autonomous_or_robotic_sdl": 0, "wetlab_human_in_loop_bo": 0}, {"quarter": "2022-Q2", "insilico_replay_or_simulated_loop": 0, "not_synthesis_loop": 0, "review_or_perspective": 1, "wetlab_autonomous_or_robotic_sdl": 2, "wetlab_human_in_loop_bo": 0}, {"quarter": "2022-Q4", "insilico_replay_or_simulated_loop": 0, "not_synthesis_loop": 2, "review_or_perspective": 0, "wetlab_autonomous_or_robotic_sdl": 0, "wetlab_human_in_loop_bo": 1}, {"quarter": "2023-Q1", "insilico_replay_or_simulated_loop": 1, "not_synthesis_loop": 0, "review_or_perspective": 0, "wetlab_autonomous_or_robotic_sdl": 0, "wetlab_human_in_loop_bo": 1}, {"quarter": "2023-Q2", "insilico_replay_or_simulated_loop": 0, "not_synthesis_loop": 0, "review_or_perspective": 1, "wetlab_autonomous_or_robotic_sdl": 2, "wetlab_human_in_loop_bo": 1}, {"quarter": "2023-Q3", "insilico_replay_or_simulated_loop": 0, "not_synthesis_loop": 1, "review_or_perspective": 0, "wetlab_autonomous_or_robotic_sdl": 2, "wetlab_human_in_loop_bo": 0}, {"quarter": "2023-Q4", "insilico_replay_or_simulated_loop": 0, "not_synthesis_loop": 1, "review_or_perspective": 0, "wetlab_autonomous_or_robotic_sdl": 2, "wetlab_human_in_loop_bo": 0}, {"quarter": "2024-Q1", "insilico_replay_or_simulated_loop": 2, "not_synthesis_loop": 0, "review_or_perspective": 0, "wetlab_autonomous_or_robotic_sdl": 0, "wetlab_human_in_loop_bo": 0}, {"quarter": "2024-Q2", "insilico_replay_or_simulated_loop": 2, "not_synthesis_loop": 0, "review_or_perspective": 1, "wetlab_autonomous_or_robotic_sdl": 3, "wetlab_human_in_loop_bo": 1}, {"quarter": "2024-Q3", "insilico_replay_or_simulated_loop": 0, "not_synthesis_loop": 2, "review_or_perspective": 0, "wetlab_autonomous_or_robotic_sdl": 3, "wetlab_human_in_loop_bo": 0}, {"quarter": "2024-Q4", "insilico_replay_or_simulated_loop": 1, "not_synthesis_loop": 0, "review_or_perspective": 0, "wetlab_autonomous_or_robotic_sdl": 3, "wetlab_human_in_loop_bo": 0}, {"quarter": "2025-Q1", "insilico_replay_or_simulated_loop": 0, "not_synthesis_loop": 0, "review_or_perspective": 1, "wetlab_autonomous_or_robotic_sdl": 0, "wetlab_human_in_loop_bo": 1}, {"quarter": "2025-Q2", "insilico_replay_or_simulated_loop": 1, "not_synthesis_loop": 2, "review_or_perspective": 1, "wetlab_autonomous_or_robotic_sdl": 3, "wetlab_human_in_loop_bo": 3}, {"quarter": "2025-Q3", "insilico_replay_or_simulated_loop": 2, "not_synthesis_loop": 1, "review_or_perspective": 0, "wetlab_autonomous_or_robotic_sdl": 4, "wetlab_human_in_loop_bo": 4}, {"quarter": "2025-Q4", "insilico_replay_or_simulated_loop": 3, "not_synthesis_loop": 2, "review_or_perspective": 0, "wetlab_autonomous_or_robotic_sdl": 2, "wetlab_human_in_loop_bo": 2}, {"quarter": "2026-Q1", "insilico_replay_or_simulated_loop": 4, "not_synthesis_loop": 5, "review_or_perspective": 9, "wetlab_autonomous_or_robotic_sdl": 4, "wetlab_human_in_loop_bo": 7}, {"quarter": "2026-Q2", "insilico_replay_or_simulated_loop": 0, "not_synthesis_loop": 7, "review_or_perspective": 4, "wetlab_autonomous_or_robotic_sdl": 4, "wetlab_human_in_loop_bo": 3}, {"quarter": "2026-Q3", "insilico_replay_or_simulated_loop": 3, "not_synthesis_loop": 2, "review_or_perspective": 9, "wetlab_autonomous_or_robotic_sdl": 9, "wetlab_human_in_loop_bo": 2}, {"quarter": "2026-Q4", "insilico_replay_or_simulated_loop": 3, "not_synthesis_loop": 6, "review_or_perspective": 0, "wetlab_autonomous_or_robotic_sdl": 4, "wetlab_human_in_loop_bo": 2}];
+const CS_FLOW = [{"q": "2016-Q1", "in": 9, "out": 9}, {"q": "2016-Q2", "in": 5, "out": 9}, {"q": "2016-Q3", "in": 7, "out": 7}, {"q": "2016-Q4", "in": 17, "out": 20}, {"q": "2017-Q1", "in": 7, "out": 5}, {"q": "2017-Q2", "in": 9, "out": 6}, {"q": "2017-Q3", "in": 8, "out": 17}, {"q": "2017-Q4", "in": 10, "out": 5}, {"q": "2018-Q1", "in": 15, "out": 7}, {"q": "2018-Q2", "in": 8, "out": 9}, {"q": "2018-Q3", "in": 6, "out": 10}, {"q": "2018-Q4", "in": 12, "out": 16}, {"q": "2019-Q1", "in": 13, "out": 17}, {"q": "2019-Q2", "in": 22, "out": 18}, {"q": "2019-Q3", "in": 20, "out": 22}, {"q": "2019-Q4", "in": 19, "out": 24}, {"q": "2020-Q1", "in": 24, "out": 30}, {"q": "2020-Q2", "in": 19, "out": 21}, {"q": "2020-Q3", "in": 22, "out": 19}, {"q": "2020-Q4", "in": 23, "out": 45}, {"q": "2021-Q1", "in": 25, "out": 42}, {"q": "2021-Q2", "in": 25, "out": 40}, {"q": "2021-Q3", "in": 23, "out": 57}, {"q": "2021-Q4", "in": 31, "out": 46}, {"q": "2022-Q1", "in": 28, "out": 42}, {"q": "2022-Q2", "in": 31, "out": 61}, {"q": "2022-Q3", "in": 26, "out": 42}, {"q": "2022-Q4", "in": 32, "out": 65}, {"q": "2023-Q1", "in": 37, "out": 56}, {"q": "2023-Q2", "in": 37, "out": 62}, {"q": "2023-Q3", "in": 40, "out": 65}, {"q": "2023-Q4", "in": 40, "out": 81}, {"q": "2024-Q1", "in": 53, "out": 59}, {"q": "2024-Q2", "in": 50, "out": 66}, {"q": "2024-Q3", "in": 48, "out": 68}, {"q": "2024-Q4", "in": 64, "out": 90}, {"q": "2025-Q1", "in": 81, "out": 92}, {"q": "2025-Q2", "in": 77, "out": 87}, {"q": "2025-Q3", "in": 96, "out": 101}, {"q": "2025-Q4", "in": 105, "out": 86}, {"q": "2026-Q1", "in": 93, "out": 116}, {"q": "2026-Q2", "in": 129, "out": 137}, {"q": "2026-Q3", "in": 111, "out": 123}, {"q": "2026-Q4", "in": 136, "out": 113}];
+
+(function drawSDL() {
+  const svg = document.getElementById('chart-sdl');
+  if (!svg || !SDL_Q.length) return;
+  const W = 520, H = 190, m = {t: 22, r: 12, b: 32, l: 30};
+  const pw = W - m.l - m.r, ph = H - m.t - m.b;
+  const rows = SDL_Q.map(r => ({
+    q: r.quarter,
+    wet: (+r.wetlab_autonomous_or_robotic_sdl || 0) + (+r.wetlab_human_in_loop_bo || 0),
+    sim: +r.insilico_replay_or_simulated_loop || 0,
+    rev: +r.review_or_perspective || 0
+  }));
+  const maxY = Math.max(10, ...rows.map(r => r.wet + r.sim + r.rev));
+  const bw = pw / rows.length;
+  let out = '';
+  for (let i = 0; i <= 4; i++) {
+    const v = Math.round(maxY * i / 4);
+    const y = m.t + ph - (ph * v / maxY);
+    out += `<line x1="${m.l}" y1="${y}" x2="${W-m.r}" y2="${y}" stroke="#e2e8f0"/>`;
+    out += `<text x="${m.l-5}" y="${y+3}" text-anchor="end" font-size="9" fill="#64748b">${v}</text>`;
+  }
+  rows.forEach((r, idx) => {
+    const x = m.l + idx * bw + 1;
+    const w = Math.max(3, bw - 2);
+    let curY = m.t + ph;
+    const segs = [[r.wet, '#059669'], [r.sim, '#dc2626'], [r.rev, '#94a3b8']];
+    segs.forEach(([val, col]) => {
+      if (!val) return;
+      const h = ph * val / maxY;
+      curY -= h;
+      out += `<rect x="${x.toFixed(1)}" y="${curY.toFixed(1)}" width="${w.toFixed(1)}" height="${h.toFixed(1)}" fill="${col}" rx="1"><title>${r.q}: wet-lab=${r.wet}, in-silico=${r.sim}, review=${r.rev}</title></rect>`;
+    });
+    if (idx === 0 || idx === rows.length - 1 || r.q.endsWith('-Q1')) {
+      out += `<text x="${(x+w/2).toFixed(1)}" y="${H-10}" text-anchor="middle" font-size="8.5" fill="#64748b">${r.q.slice(0,4)}</text>`;
+    }
+  });
+  out += `<rect x="${m.l}" y="5" width="9" height="9" fill="#059669" rx="2"/><text x="${m.l+13}" y="13" font-size="9.5" fill="#334155">Wet-Lab (82)</text>`;
+  out += `<rect x="${m.l+95}" y="5" width="9" height="9" fill="#dc2626" rx="2"/><text x="${m.l+108}" y="13" font-size="9.5" fill="#334155">In-Silico Replay (25)</text>`;
+  out += `<rect x="${m.l+225}" y="5" width="9" height="9" fill="#94a3b8" rx="2"/><text x="${m.l+238}" y="13" font-size="9.5" fill="#334155">Review (27)</text>`;
+  svg.innerHTML = out;
+})();
+
+(function drawCSFlow() {
+  const svg = document.getElementById('chart-csflow');
+  if (!svg || !CS_FLOW.length) return;
+  const W = 520, H = 190, m = {t: 22, r: 12, b: 32, l: 34};
+  const pw = W - m.l - m.r, ph = H - m.t - m.b;
+  const maxY = Math.max(10, ...CS_FLOW.map(r => Math.max(r.in, r.out)));
+  const xPos = i => m.l + (pw * i / Math.max(1, CS_FLOW.length - 1));
+  const yPos = v => m.t + ph - (ph * v / maxY);
+  let out = '';
+  for (let i = 0; i <= 4; i++) {
+    const v = Math.round(maxY * i / 4);
+    const y = yPos(v);
+    out += `<line x1="${m.l}" y1="${y}" x2="${W-m.r}" y2="${y}" stroke="#e2e8f0"/>`;
+    out += `<text x="${m.l-5}" y="${y+3}" text-anchor="end" font-size="9" fill="#64748b">${v}</text>`;
+  }
+  const pathOf = key => CS_FLOW.map((r, i) => `${i===0?'M':'L'}${xPos(i).toFixed(1)},${yPos(r[key]).toFixed(1)}`).join(' ');
+  out += `<path d="${pathOf('out')}" fill="none" stroke="#2563eb" stroke-width="2"/>`;
+  out += `<path d="${pathOf('in')}" fill="none" stroke="#7c3aed" stroke-width="2"/>`;
+  CS_FLOW.forEach((r, i) => {
+    if (r.q.endsWith('-Q1') && (+r.q.slice(0,4)) % 2 === 0) {
+      out += `<text x="${xPos(i).toFixed(1)}" y="${H-10}" text-anchor="middle" font-size="8.5" fill="#64748b">${r.q.slice(0,4)}</text>`;
+    }
+  });
+  out += `<line x1="${m.l}" y1="9" x2="${m.l+14}" y2="9" stroke="#2563eb" stroke-width="2.5"/><text x="${m.l+18}" y="13" font-size="9.5" fill="#334155">Outbound cond-mat→cs.* (2,113)</text>`;
+  out += `<line x1="${m.l+195}" y1="9" x2="${m.l+209}" y2="9" stroke="#7c3aed" stroke-width="2.5"/><text x="${m.l+213}" y="13" font-size="9.5" fill="#334155">Inbound cs.*→cond-mat (1,693)</text>`;
+  svg.innerHTML = out;
+})();
+</script>
+</body>
+</html>

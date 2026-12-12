@@ -1,0 +1,3455 @@
+{
+  "population": "ALL_EXCL_DIS_NN",
+  "overall_top_quarters": [
+    {
+      "quarter": "2026-Q4",
+      "ai_penetration_pct": 10.382,
+      "qoq_delta_pct_pt": 1.402,
+      "ai_papers": 511,
+      "representative_papers": [
+        {
+          "arxiv_id": "2610.12151",
+          "created_ym": "2026-10",
+          "primary_category": "cond-mat.mtrl-sci",
+          "title": "Specialized machine learning force fields for materials dynamics",
+          "matched_groups": [
+            "classic_ml",
+            "gnn",
+            "llm_foundation",
+            "mlip",
+            "other_ai"
+          ],
+          "matched_terms": [
+            "equivariant",
+            "interatomic potentials mlips",
+            "learning",
+            "learning interatomic",
+            "learning interatomic potentials",
+            "machine learning",
+            "machine learning interatomic",
+            "mlip",
+            "mlips",
+            "neural",
+            "neural networks",
+            "potentials mlips",
+            "pretrained",
+            "zero-shot"
+          ],
+          "score": 14
+        },
+        {
+          "arxiv_id": "2610.23643",
+          "created_ym": "2026-10",
+          "primary_category": "cond-mat.mtrl-sci",
+          "title": "Scalable long-range machine learning interatomic potentials with electrical response for atomistic material modeling",
+          "matched_groups": [
+            "classic_ml",
+            "gnn",
+            "mlip",
+            "other_ai"
+          ],
+          "matched_terms": [
+            "equivariant",
+            "interatomic potentials mlips",
+            "learning",
+            "learning interatomic",
+            "learning interatomic potentials",
+            "machine learning",
+            "machine learning interatomic",
+            "machine-learning",
+            "machine-learning interatomic",
+            "machine-learning interatomic potentials",
+            "mlips",
+            "potentials mlips",
+            "trained"
+          ],
+          "score": 14
+        },
+        {
+          "arxiv_id": "2611.19793",
+          "created_ym": "2026-11",
+          "primary_category": "cond-mat.mtrl-sci",
+          "title": "IANN: A Unified Framework for Equivariant InterAtomic Neural Networks with User-Friendly Implementation",
+          "matched_groups": [
+            "classic_ml",
+            "gnn",
+            "mlip",
+            "other_ai"
+          ],
+          "matched_terms": [
+            "equivariant",
+            "interatomic potentials mlips",
+            "mace",
+            "machine-learning",
+            "machine-learning interatomic",
+            "machine-learning interatomic potentials",
+            "mlips",
+            "neural",
+            "neural network",
+            "neural networks",
+            "potentials mlips",
+            "trained",
+            "training"
+          ],
+          "score": 14
+        },
+        {
+          "arxiv_id": "2611.39533",
+          "created_ym": "2026-11",
+          "primary_category": "cond-mat.mtrl-sci",
+          "title": "Are universal machine learning interatomic potentials (uMLIPs) a real alternative to classical interatomic potentials for the allotropes of 2D materials?",
+          "matched_groups": [
+            "classic_ml",
+            "mlip",
+            "other_ai"
+          ],
+          "matched_terms": [
+            "interatomic potentials umlips",
+            "learning",
+            "learning interatomic",
+            "learning interatomic potentials",
+            "machine learning",
+            "machine learning interatomic",
+            "machine-learning",
+            "machine-learning interatomic",
+            "machine-learning interatomic potentials",
+            "potentials umlips",
+            "umlips",
+            "universal machine learning",
+            "universal machine-learning",
+            "universal machine-learning interatomic"
+          ],
+          "score": 14
+        },
+        {
+          "arxiv_id": "2612.05566",
+          "created_ym": "2026-12",
+          "primary_category": "cond-mat.mtrl-sci",
+          "title": "Fine-tuning universal machine-learning interatomic potentials for adsorption isotherms",
+          "matched_groups": [
+            "classic_ml",
+            "llm_foundation",
+            "mlip",
+            "other_ai"
+          ],
+          "matched_terms": [
+            "interatomic potentials mlips",
+            "learning",
+            "machine learning",
+            "machine-learning",
+            "machine-learning interatomic",
+            "machine-learning interatomic potentials",
+            "mlips",
+            "potentials mlips",
+            "pretrained",
+            "trained",
+            "training",
+            "universal machine-learning",
+            "universal machine-learning interatomic",
+            "universal mlips"
+          ],
+          "score": 14
+        }
+      ]
+    },
+    {
+      "quarter": "2025-Q3",
+      "ai_penetration_pct": 8.038,
+      "qoq_delta_pct_pt": 1.28,
+      "ai_papers": 370,
+      "representative_papers": [
+        {
+          "arxiv_id": "2509.21647",
+          "created_ym": "2025-09",
+          "primary_category": "cond-mat.mtrl-sci",
+          "title": "Automated Machine Learning Pipeline: Large Language Models-Assisted Automated Dataset Generation for Training Machine-Learned Interatomic Potentials",
+          "matched_groups": [
+            "classic_ml",
+            "mlip",
+            "other_ai"
+          ],
+          "matched_terms": [
+            "interatomic potentials mlips",
+            "learning",
+            "learning interatomic",
+            "learning interatomic potentials",
+            "mace",
+            "machine learning",
+            "machine learning interatomic",
+            "machine-learned",
+            "machine-learned interatomic",
+            "machine-learned interatomic potentials",
+            "mlip",
+            "mlips",
+            "potentials mlips",
+            "training"
+          ],
+          "score": 15
+        },
+        {
+          "arxiv_id": "2508.21663",
+          "created_ym": "2025-08",
+          "primary_category": "cond-mat.mtrl-sci",
+          "title": "Surface Stability Modeling with Universal Machine Learning Interatomic Potentials: A Comprehensive Cleavage Energy Benchmarking Study",
+          "matched_groups": [
+            "classic_ml",
+            "mlip",
+            "other_ai"
+          ],
+          "matched_terms": [
+            "interatomic potentials mlips",
+            "learning",
+            "learning interatomic",
+            "learning interatomic potentials",
+            "machine learning",
+            "machine learning interatomic",
+            "mlips",
+            "potentials mlips",
+            "trained",
+            "training",
+            "umlips",
+            "universal machine learning",
+            "universal mlips"
+          ],
+          "score": 14
+        },
+        {
+          "arxiv_id": "2508.06311",
+          "created_ym": "2025-08",
+          "primary_category": "cond-mat.mtrl-sci",
+          "title": "On-the-Fly Machine Learning of Interatomic Potentials for Elastic Property Modeling in Al-Mg-Zr Solid Solutions",
+          "matched_groups": [
+            "classic_ml",
+            "gnn",
+            "mlip",
+            "other_ai"
+          ],
+          "matched_terms": [
+            "equivariant",
+            "interatomic potentials mlips",
+            "learning",
+            "mace",
+            "machine learning",
+            "machine-learned",
+            "machine-learned interatomic",
+            "machine-learned interatomic potentials",
+            "ml",
+            "mlips",
+            "neural",
+            "neural network",
+            "potentials mlips"
+          ],
+          "score": 13
+        },
+        {
+          "arxiv_id": "2507.02334",
+          "created_ym": "2025-07",
+          "primary_category": "cond-mat.mtrl-sci",
+          "title": "High-Throughput NEB for Li-Ion Conductor Discovery via Fine-Tuned CHGNet Potential",
+          "matched_groups": [
+            "classic_ml",
+            "llm_foundation",
+            "mlip",
+            "other_ai"
+          ],
+          "matched_terms": [
+            "chgnet",
+            "interatomic potentials umlips",
+            "learning",
+            "learning interatomic",
+            "learning interatomic potentials",
+            "machine learning",
+            "machine learning interatomic",
+            "potentials umlips",
+            "pretrained",
+            "training",
+            "umlips",
+            "universal machine learning"
+          ],
+          "score": 12
+        },
+        {
+          "arxiv_id": "2507.21297",
+          "created_ym": "2025-07",
+          "primary_category": "cond-mat.mtrl-sci",
+          "title": "Heterogeneous Ensemble Enables a Universal Uncertainty Metric for Atomistic Foundation Models",
+          "matched_groups": [
+            "classic_ml",
+            "llm_foundation",
+            "mlip",
+            "other_ai"
+          ],
+          "matched_terms": [
+            "interatomic potentials umlips",
+            "learning",
+            "learning interatomic",
+            "learning interatomic potentials",
+            "machine learning",
+            "machine learning interatomic",
+            "potentials umlips",
+            "pretrained",
+            "training",
+            "umlips",
+            "uncertainty-aware",
+            "universal machine learning"
+          ],
+          "score": 12
+        }
+      ]
+    },
+    {
+      "quarter": "2020-Q4",
+      "ai_penetration_pct": 3.139,
+      "qoq_delta_pct_pt": 0.933,
+      "ai_papers": 132,
+      "representative_papers": [
+        {
+          "arxiv_id": "2010.03675",
+          "created_ym": "2020-10",
+          "primary_category": "cond-mat.mtrl-sci",
+          "title": "Predicting Mechanical Properties from Microstructure Images in Fiber-reinforced Polymers using Convolutional Neural Networks",
+          "matched_groups": [
+            "classic_ml",
+            "other_ai"
+          ],
+          "matched_terms": [
+            "learning",
+            "machine learning",
+            "ml",
+            "neural",
+            "neural network",
+            "neural networks",
+            "trained"
+          ],
+          "score": 8
+        },
+        {
+          "arxiv_id": "2010.04905",
+          "created_ym": "2020-10",
+          "primary_category": "cond-mat.mtrl-sci",
+          "title": "Accelerating Finite-temperature Kohn-Sham Density Functional Theory with Deep Neural Networks",
+          "matched_groups": [
+            "classic_ml",
+            "other_ai"
+          ],
+          "matched_terms": [
+            "learning",
+            "machine learning",
+            "machine-learning",
+            "ml",
+            "neural",
+            "neural networks"
+          ],
+          "score": 7
+        },
+        {
+          "arxiv_id": "2011.10883",
+          "created_ym": "2020-11",
+          "primary_category": "cond-mat.mtrl-sci",
+          "title": "Supervised deep learning prediction of the formation enthalpy of the full set of configurations in complex phases: the $σ-$phase as an example",
+          "matched_groups": [
+            "classic_ml",
+            "other_ai"
+          ],
+          "matched_terms": [
+            "learning",
+            "machine learning",
+            "ml",
+            "neural",
+            "neural network",
+            "training"
+          ],
+          "score": 7
+        },
+        {
+          "arxiv_id": "2012.01478",
+          "created_ym": "2020-12",
+          "primary_category": "cond-mat.mtrl-sci",
+          "title": "Leveraging Uncertainty from Deep Learning for Trustworthy Materials Discovery Workflows",
+          "matched_groups": [
+            "classic_ml",
+            "other_ai"
+          ],
+          "matched_terms": [
+            "learning",
+            "machine learning",
+            "neural",
+            "neural networks",
+            "training",
+            "uncertainty-aware"
+          ],
+          "score": 7
+        },
+        {
+          "arxiv_id": "2012.07578",
+          "created_ym": "2020-12",
+          "primary_category": "cond-mat.mtrl-sci",
+          "title": "Thermal conductivity of h-BN monolayers using machine learning interatomic potential",
+          "matched_groups": [
+            "classic_ml",
+            "mlip",
+            "other_ai"
+          ],
+          "matched_terms": [
+            "interatomic potential mlip",
+            "learning",
+            "learning interatomic",
+            "machine learning",
+            "machine learning interatomic",
+            "mlip",
+            "potential mlip"
+          ],
+          "score": 7
+        }
+      ]
+    },
+    {
+      "quarter": "2023-Q2",
+      "ai_penetration_pct": 5.516,
+      "qoq_delta_pct_pt": 0.908,
+      "ai_papers": 217,
+      "representative_papers": [
+        {
+          "arxiv_id": "2304.01650",
+          "created_ym": "2023-04",
+          "primary_category": "cond-mat.mtrl-sci",
+          "title": "Constructing and evaluating machine-learned interatomic potentials for Li-based disordered rocksalts",
+          "matched_groups": [
+            "classic_ml",
+            "mlip",
+            "other_ai"
+          ],
+          "matched_terms": [
+            "interatomic potentials mlips",
+            "machine-learned",
+            "machine-learned interatomic",
+            "machine-learned interatomic potentials",
+            "mlips",
+            "neural",
+            "neural network",
+            "potentials mlips",
+            "training"
+          ],
+          "score": 9
+        },
+        {
+          "arxiv_id": "2305.07251",
+          "created_ym": "2023-05",
+          "primary_category": "cond-mat.mtrl-sci",
+          "title": "Machine-learning-accelerated simulations to enable automatic surface reconstruction",
+          "matched_groups": [
+            "classic_ml",
+            "mlip",
+            "other_ai",
+            "physics_informed_opt"
+          ],
+          "matched_terms": [
+            "closed-loop",
+            "data-efficient",
+            "learning",
+            "learning interatomic",
+            "learning interatomic potentials",
+            "machine learning",
+            "machine learning interatomic",
+            "trained"
+          ],
+          "score": 9
+        },
+        {
+          "arxiv_id": "2306.10766",
+          "created_ym": "2023-06",
+          "primary_category": "cond-mat.mtrl-sci",
+          "title": "Substitutional Alloying Using Crystal Graph Neural Networks",
+          "matched_groups": [
+            "classic_ml",
+            "other_ai"
+          ],
+          "matched_terms": [
+            "learning",
+            "machine learning",
+            "ml",
+            "neural",
+            "neural networks",
+            "trained",
+            "training"
+          ],
+          "score": 8
+        },
+        {
+          "arxiv_id": "2306.11853",
+          "created_ym": "2023-06",
+          "primary_category": "cond-mat.mtrl-sci",
+          "title": "Generalization Across Experimental Parameters in Machine Learning Analysis of High Resolution Transmission Electron Microscopy Datasets",
+          "matched_groups": [
+            "classic_ml",
+            "other_ai"
+          ],
+          "matched_terms": [
+            "learning",
+            "machine learning",
+            "neural",
+            "neural network",
+            "neural networks",
+            "trained",
+            "training"
+          ],
+          "score": 8
+        },
+        {
+          "arxiv_id": "2304.01314",
+          "created_ym": "2023-04",
+          "primary_category": "cond-mat.mtrl-sci",
+          "title": "Accelerating Training of MLIPs Through Small-Cell Training",
+          "matched_groups": [
+            "classic_ml",
+            "mlip",
+            "other_ai"
+          ],
+          "matched_terms": [
+            "learning",
+            "machine-learned",
+            "machine-learned interatomic",
+            "machine-learned interatomic potentials",
+            "mlips",
+            "trained",
+            "training"
+          ],
+          "score": 7
+        }
+      ]
+    },
+    {
+      "quarter": "2020-Q1",
+      "ai_penetration_pct": 2.672,
+      "qoq_delta_pct_pt": 0.892,
+      "ai_papers": 95,
+      "representative_papers": [
+        {
+          "arxiv_id": "2001.03006",
+          "created_ym": "2020-01",
+          "primary_category": "cond-mat.mes-hall",
+          "title": "Unsupervised feature recognition in single molecule break junction data",
+          "matched_groups": [
+            "classic_ml",
+            "other_ai"
+          ],
+          "matched_terms": [
+            "learning",
+            "machine learning",
+            "neural",
+            "neural network",
+            "neural networks",
+            "training"
+          ],
+          "score": 6
+        },
+        {
+          "arxiv_id": "2003.13425",
+          "created_ym": "2020-03",
+          "primary_category": "cond-mat.mtrl-sci",
+          "title": "Predicting Elastic Properties of Materials from Electronic Charge Density Using 3D Deep Convolutional Neural Networks",
+          "matched_groups": [
+            "classic_ml",
+            "other_ai"
+          ],
+          "matched_terms": [
+            "learning",
+            "machine learning",
+            "neural",
+            "neural networks",
+            "training"
+          ],
+          "score": 6
+        },
+        {
+          "arxiv_id": "2001.02539",
+          "created_ym": "2020-01",
+          "primary_category": "cond-mat.stat-mech",
+          "title": "Deep learning reveals hidden interactions in complex systems",
+          "matched_groups": [
+            "other_ai"
+          ],
+          "matched_terms": [
+            "learning",
+            "neural",
+            "neural networks",
+            "training"
+          ],
+          "score": 5
+        },
+        {
+          "arxiv_id": "2001.03623",
+          "created_ym": "2020-01",
+          "primary_category": "cond-mat.stat-mech",
+          "title": "Quantifying many-body learning far from equilibrium with representation learning",
+          "matched_groups": [
+            "classic_ml",
+            "other_ai"
+          ],
+          "matched_terms": [
+            "learning",
+            "machine learning",
+            "neural",
+            "neural network",
+            "neural networks"
+          ],
+          "score": 5
+        },
+        {
+          "arxiv_id": "2001.06728",
+          "created_ym": "2020-01",
+          "primary_category": "cond-mat.mtrl-sci",
+          "title": "Big-Data Science in Porous Materials: Materials Genomics and Machine Learning",
+          "matched_groups": [
+            "classic_ml",
+            "other_ai"
+          ],
+          "matched_terms": [
+            "learning",
+            "machine learning",
+            "ml",
+            "training"
+          ],
+          "score": 5
+        }
+      ]
+    },
+    {
+      "quarter": "2024-Q2",
+      "ai_penetration_pct": 6.35,
+      "qoq_delta_pct_pt": 0.775,
+      "ai_papers": 257,
+      "representative_papers": [
+        {
+          "arxiv_id": "2405.07105",
+          "created_ym": "2024-05",
+          "primary_category": "cond-mat.mtrl-sci",
+          "title": "Overcoming systematic softening in universal machine learning interatomic potentials by fine-tuning",
+          "matched_groups": [
+            "classic_ml",
+            "mlip",
+            "other_ai"
+          ],
+          "matched_terms": [
+            "chgnet",
+            "data-efficient",
+            "interatomic potentials mlips",
+            "learning",
+            "learning interatomic",
+            "learning interatomic potentials",
+            "machine learning",
+            "machine learning interatomic",
+            "mlips",
+            "potentials mlips",
+            "umlips",
+            "universal machine learning",
+            "universal mlips"
+          ],
+          "score": 14
+        },
+        {
+          "arxiv_id": "2404.10746",
+          "created_ym": "2024-04",
+          "primary_category": "cond-mat.mtrl-sci",
+          "title": "Interpolation and differentiation of alchemical degrees of freedom in machine learning interatomic potentials",
+          "matched_groups": [
+            "classic_ml",
+            "mlip",
+            "other_ai"
+          ],
+          "matched_terms": [
+            "interatomic potentials mlips",
+            "learning",
+            "learning interatomic",
+            "learning interatomic potentials",
+            "machine learning",
+            "machine learning interatomic",
+            "mlips",
+            "neural",
+            "neural network",
+            "potentials mlips",
+            "universal mlips"
+          ],
+          "score": 12
+        },
+        {
+          "arxiv_id": "2405.14960",
+          "created_ym": "2024-05",
+          "primary_category": "cond-mat.mtrl-sci",
+          "title": "Studies of Ni-Cr complexation in FLiBe molten salt using machine learning interatomic potentials",
+          "matched_groups": [
+            "classic_ml",
+            "mlip",
+            "other_ai"
+          ],
+          "matched_terms": [
+            "interatomic potential mlip",
+            "learning",
+            "learning interatomic",
+            "learning interatomic potentials",
+            "machine learning",
+            "machine learning interatomic",
+            "mlip",
+            "mlips",
+            "potential mlip",
+            "training"
+          ],
+          "score": 10
+        },
+        {
+          "arxiv_id": "2406.15491",
+          "created_ym": "2024-06",
+          "primary_category": "cond-mat.mtrl-sci",
+          "title": "Vibrational Entropy and Free Energy of Solid Lithium using Covariance of Atomic Displacements Enabled by Machine Learning",
+          "matched_groups": [
+            "classic_ml",
+            "mlip",
+            "other_ai"
+          ],
+          "matched_terms": [
+            "interatomic potentials mlips",
+            "learning",
+            "learning interatomic",
+            "learning interatomic potentials",
+            "machine learning",
+            "machine learning interatomic",
+            "mlip",
+            "mlips",
+            "potentials mlips"
+          ],
+          "score": 9
+        },
+        {
+          "arxiv_id": "2406.13163",
+          "created_ym": "2024-06",
+          "primary_category": "cond-mat.mtrl-sci",
+          "title": "LLMatDesign: Autonomous Materials Discovery with Large Language Models",
+          "matched_groups": [
+            "classic_ml",
+            "llm_foundation",
+            "other_ai",
+            "physics_informed_opt"
+          ],
+          "matched_terms": [
+            "learning",
+            "llm",
+            "machine learning",
+            "self-driving",
+            "self-driving laboratories",
+            "training",
+            "zero-shot"
+          ],
+          "score": 8
+        }
+      ]
+    }
+  ],
+  "by_parent_group": {
+    "classic_ml": [
+      {
+        "quarter": "2025-Q3",
+        "matched_papers": 222,
+        "qoq_delta_papers": 46,
+        "representative_papers": [
+          {
+            "arxiv_id": "2509.21647",
+            "created_ym": "2025-09",
+            "primary_category": "cond-mat.mtrl-sci",
+            "title": "Automated Machine Learning Pipeline: Large Language Models-Assisted Automated Dataset Generation for Training Machine-Learned Interatomic Potentials",
+            "matched_groups": [
+              "classic_ml",
+              "mlip",
+              "other_ai"
+            ],
+            "matched_terms": [
+              "interatomic potentials mlips",
+              "learning",
+              "learning interatomic",
+              "learning interatomic potentials",
+              "mace",
+              "machine learning",
+              "machine learning interatomic",
+              "machine-learned",
+              "machine-learned interatomic",
+              "machine-learned interatomic potentials",
+              "mlip",
+              "mlips",
+              "potentials mlips",
+              "training"
+            ],
+            "score": 15
+          },
+          {
+            "arxiv_id": "2508.21663",
+            "created_ym": "2025-08",
+            "primary_category": "cond-mat.mtrl-sci",
+            "title": "Surface Stability Modeling with Universal Machine Learning Interatomic Potentials: A Comprehensive Cleavage Energy Benchmarking Study",
+            "matched_groups": [
+              "classic_ml",
+              "mlip",
+              "other_ai"
+            ],
+            "matched_terms": [
+              "interatomic potentials mlips",
+              "learning",
+              "learning interatomic",
+              "learning interatomic potentials",
+              "machine learning",
+              "machine learning interatomic",
+              "mlips",
+              "potentials mlips",
+              "trained",
+              "training",
+              "umlips",
+              "universal machine learning",
+              "universal mlips"
+            ],
+            "score": 14
+          },
+          {
+            "arxiv_id": "2508.06311",
+            "created_ym": "2025-08",
+            "primary_category": "cond-mat.mtrl-sci",
+            "title": "On-the-Fly Machine Learning of Interatomic Potentials for Elastic Property Modeling in Al-Mg-Zr Solid Solutions",
+            "matched_groups": [
+              "classic_ml",
+              "gnn",
+              "mlip",
+              "other_ai"
+            ],
+            "matched_terms": [
+              "equivariant",
+              "interatomic potentials mlips",
+              "learning",
+              "mace",
+              "machine learning",
+              "machine-learned",
+              "machine-learned interatomic",
+              "machine-learned interatomic potentials",
+              "ml",
+              "mlips",
+              "neural",
+              "neural network",
+              "potentials mlips"
+            ],
+            "score": 13
+          },
+          {
+            "arxiv_id": "2507.02334",
+            "created_ym": "2025-07",
+            "primary_category": "cond-mat.mtrl-sci",
+            "title": "High-Throughput NEB for Li-Ion Conductor Discovery via Fine-Tuned CHGNet Potential",
+            "matched_groups": [
+              "classic_ml",
+              "llm_foundation",
+              "mlip",
+              "other_ai"
+            ],
+            "matched_terms": [
+              "chgnet",
+              "interatomic potentials umlips",
+              "learning",
+              "learning interatomic",
+              "learning interatomic potentials",
+              "machine learning",
+              "machine learning interatomic",
+              "potentials umlips",
+              "pretrained",
+              "training",
+              "umlips",
+              "universal machine learning"
+            ],
+            "score": 12
+          },
+          {
+            "arxiv_id": "2507.21297",
+            "created_ym": "2025-07",
+            "primary_category": "cond-mat.mtrl-sci",
+            "title": "Heterogeneous Ensemble Enables a Universal Uncertainty Metric for Atomistic Foundation Models",
+            "matched_groups": [
+              "classic_ml",
+              "llm_foundation",
+              "mlip",
+              "other_ai"
+            ],
+            "matched_terms": [
+              "interatomic potentials umlips",
+              "learning",
+              "learning interatomic",
+              "learning interatomic potentials",
+              "machine learning",
+              "machine learning interatomic",
+              "potentials umlips",
+              "pretrained",
+              "training",
+              "umlips",
+              "uncertainty-aware",
+              "universal machine learning"
+            ],
+            "score": 12
+          }
+        ]
+      },
+      {
+        "quarter": "2025-Q1",
+        "matched_papers": 181,
+        "qoq_delta_papers": 34,
+        "representative_papers": [
+          {
+            "arxiv_id": "2501.05211",
+            "created_ym": "2025-01",
+            "primary_category": "cond-mat.mtrl-sci",
+            "title": "Application of pretrained universal machine-learning interatomic potential for physicochemical simulation of liquid electrolytes in Li-ion battery",
+            "matched_groups": [
+              "classic_ml",
+              "gnn",
+              "llm_foundation",
+              "mlip",
+              "other_ai"
+            ],
+            "matched_terms": [
+              "equivariant",
+              "interatomic potentials mlips",
+              "machine-learning",
+              "machine-learning interatomic",
+              "machine-learning interatomic potential",
+              "machine-learning interatomic potentials",
+              "mlip",
+              "mlips",
+              "potentials mlips",
+              "pretrained",
+              "trained",
+              "training",
+              "universal machine-learning",
+              "universal machine-learning interatomic"
+            ],
+            "score": 14
+          },
+          {
+            "arxiv_id": "2502.09970",
+            "created_ym": "2025-02",
+            "primary_category": "cond-mat.mtrl-sci",
+            "title": "Universal Machine Learning Interatomic Potentials are Ready for Solid Ion Conductors",
+            "matched_groups": [
+              "classic_ml",
+              "mlip",
+              "other_ai"
+            ],
+            "matched_terms": [
+              "chgnet",
+              "interatomic potentials umlips",
+              "learning",
+              "learning interatomic",
+              "learning interatomic potentials",
+              "mace",
+              "machine learning",
+              "machine learning interatomic",
+              "potentials umlips",
+              "training",
+              "umlips",
+              "universal machine learning"
+            ],
+            "score": 13
+          },
+          {
+            "arxiv_id": "2503.20412",
+            "created_ym": "2025-03",
+            "primary_category": "cond-mat.mtrl-sci",
+            "title": "Active Learning of a Neural Network Potential for Large-Scale Atomistic Simulations of Polymer Electrolyte Membranes",
+            "matched_groups": [
+              "classic_ml",
+              "mlip",
+              "other_ai",
+              "physics_informed_opt"
+            ],
+            "matched_terms": [
+              "active-learning",
+              "interatomic potentials mlips",
+              "learning",
+              "learning interatomic",
+              "learning interatomic potentials",
+              "machine learning",
+              "machine learning interatomic",
+              "mlips",
+              "neural",
+              "neural network",
+              "potentials mlips",
+              "trained",
+              "training"
+            ],
+            "score": 13
+          },
+          {
+            "arxiv_id": "2501.14039",
+            "created_ym": "2025-01",
+            "primary_category": "cond-mat.mtrl-sci",
+            "title": "AtomProNet: Data flow to and from machine learning interatomic potentials in materials science",
+            "matched_groups": [
+              "classic_ml",
+              "mlip",
+              "other_ai"
+            ],
+            "matched_terms": [
+              "interatomic potential mlip",
+              "learning",
+              "learning interatomic",
+              "learning interatomic potentials",
+              "machine learning",
+              "machine learning interatomic",
+              "mlip",
+              "mlips",
+              "neural",
+              "neural network",
+              "potential mlip",
+              "training"
+            ],
+            "score": 12
+          },
+          {
+            "arxiv_id": "2502.07293",
+            "created_ym": "2025-02",
+            "primary_category": "cond-mat.mtrl-sci",
+            "title": "Global Universal Scaling and Ultra-Small Parameterization in Machine Learning Interatomic Potentials with Super-Linearity",
+            "matched_groups": [
+              "classic_ml",
+              "mlip",
+              "other_ai",
+              "physics_informed_opt"
+            ],
+            "matched_terms": [
+              "interatomic potential mlip",
+              "learning",
+              "learning interatomic",
+              "learning interatomic potentials",
+              "machine learning",
+              "machine learning interatomic",
+              "ml",
+              "mlip",
+              "physics-informed",
+              "potential mlip",
+              "training"
+            ],
+            "score": 12
+          }
+        ]
+      },
+      {
+        "quarter": "2020-Q2",
+        "matched_papers": 80,
+        "qoq_delta_papers": 32,
+        "representative_papers": [
+          {
+            "arxiv_id": "2005.04913",
+            "created_ym": "2020-05",
+            "primary_category": "cond-mat.mtrl-sci",
+            "title": "Exploring Phononic Properties of Two-Dimensional Materials using Machine Learning Interatomic Potentials",
+            "matched_groups": [
+              "classic_ml",
+              "mlip",
+              "other_ai"
+            ],
+            "matched_terms": [
+              "learning",
+              "learning interatomic",
+              "learning interatomic potentials",
+              "machine learning",
+              "machine learning interatomic",
+              "machine-learning",
+              "machine-learning interatomic",
+              "machine-learning interatomic potentials",
+              "trained"
+            ],
+            "score": 9
+          },
+          {
+            "arxiv_id": "2006.14142",
+            "created_ym": "2020-06",
+            "primary_category": "cond-mat.quant-gas",
+            "title": "Heuristic machinery for thermodynamic studies of SU(N) fermions with neural networks",
+            "matched_groups": [
+              "classic_ml",
+              "other_ai"
+            ],
+            "matched_terms": [
+              "learning",
+              "learning framework",
+              "machine learning",
+              "machine learning framework",
+              "ml",
+              "neural",
+              "neural network",
+              "neural networks",
+              "trained"
+            ],
+            "score": 9
+          },
+          {
+            "arxiv_id": "2005.05831",
+            "created_ym": "2020-05",
+            "primary_category": "cond-mat.mtrl-sci",
+            "title": "Modelling the dielectric constants of crystals using machine learning",
+            "matched_groups": [
+              "classic_ml",
+              "other_ai"
+            ],
+            "matched_terms": [
+              "learning",
+              "machine learning",
+              "ml",
+              "neural",
+              "neural networks",
+              "shap",
+              "trained"
+            ],
+            "score": 7
+          },
+          {
+            "arxiv_id": "2006.04205",
+            "created_ym": "2020-06",
+            "primary_category": "cond-mat.str-el",
+            "title": "Machine learning dynamics of phase separation in correlated electron magnets",
+            "matched_groups": [
+              "classic_ml",
+              "other_ai"
+            ],
+            "matched_terms": [
+              "learning",
+              "machine learning",
+              "machine-learning",
+              "neural",
+              "neural networks",
+              "trained"
+            ],
+            "score": 7
+          },
+          {
+            "arxiv_id": "2006.06794",
+            "created_ym": "2020-06",
+            "primary_category": "cond-mat.mtrl-sci",
+            "title": "Machine-Learning Interatomic Potentials Enable First-Principles Multiscale Modeling of Lattice Thermal Conductivity in Graphene/Borophene Heterostructures",
+            "matched_groups": [
+              "classic_ml",
+              "mlip",
+              "other_ai"
+            ],
+            "matched_terms": [
+              "interatomic potentials mlips",
+              "machine-learning",
+              "machine-learning interatomic",
+              "machine-learning interatomic potentials",
+              "mlips",
+              "potentials mlips",
+              "trained"
+            ],
+            "score": 7
+          }
+        ]
+      }
+    ],
+    "gnn": [
+      {
+        "quarter": "2025-Q3",
+        "matched_papers": 20,
+        "qoq_delta_papers": 9,
+        "representative_papers": [
+          {
+            "arxiv_id": "2508.06311",
+            "created_ym": "2025-08",
+            "primary_category": "cond-mat.mtrl-sci",
+            "title": "On-the-Fly Machine Learning of Interatomic Potentials for Elastic Property Modeling in Al-Mg-Zr Solid Solutions",
+            "matched_groups": [
+              "classic_ml",
+              "gnn",
+              "mlip",
+              "other_ai"
+            ],
+            "matched_terms": [
+              "equivariant",
+              "interatomic potentials mlips",
+              "learning",
+              "mace",
+              "machine learning",
+              "machine-learned",
+              "machine-learned interatomic",
+              "machine-learned interatomic potentials",
+              "ml",
+              "mlips",
+              "neural",
+              "neural network",
+              "potentials mlips"
+            ],
+            "score": 13
+          },
+          {
+            "arxiv_id": "2508.16012",
+            "created_ym": "2025-08",
+            "primary_category": "cond-mat.mtrl-sci",
+            "title": "FIRE-GNN: Force-informed, Relaxed Equivariance Graph Neural Network for Rapid and Accurate Prediction of Surface Properties",
+            "matched_groups": [
+              "classic_ml",
+              "gnn",
+              "mlip",
+              "other_ai"
+            ],
+            "matched_terms": [
+              "equivariant",
+              "interatomic potential mlip",
+              "learning",
+              "learning interatomic",
+              "machine learning",
+              "machine learning interatomic",
+              "mlip",
+              "neural",
+              "neural network",
+              "potential mlip"
+            ],
+            "score": 11
+          },
+          {
+            "arxiv_id": "2508.13790",
+            "created_ym": "2025-08",
+            "primary_category": "cond-mat.mtrl-sci",
+            "title": "Large-scale cooperative sulfur vacancy dynamics in two-dimensional MoS2 from machine learning interatomic potentials",
+            "matched_groups": [
+              "classic_ml",
+              "gnn",
+              "mlip",
+              "other_ai"
+            ],
+            "matched_terms": [
+              "equivariant",
+              "interatomic potentials mlips",
+              "learning",
+              "learning interatomic",
+              "learning interatomic potentials",
+              "machine learning",
+              "machine learning interatomic",
+              "mlip",
+              "mlips",
+              "potentials mlips"
+            ],
+            "score": 10
+          },
+          {
+            "arxiv_id": "2509.03547",
+            "created_ym": "2025-09",
+            "primary_category": "cond-mat.mtrl-sci",
+            "title": "Combining feature-based approaches with graph neural networks and symbolic regression for synergistic performance and interpretability",
+            "matched_groups": [
+              "classic_ml",
+              "gnn",
+              "llm_foundation",
+              "other_ai"
+            ],
+            "matched_terms": [
+              "ai",
+              "equivariant",
+              "learning",
+              "machine learning",
+              "neural",
+              "neural network",
+              "neural networks",
+              "pretrained"
+            ],
+            "score": 9
+          },
+          {
+            "arxiv_id": "2509.08418",
+            "created_ym": "2025-09",
+            "primary_category": "cond-mat.mtrl-sci",
+            "title": "Facet: highly efficient E(3)-equivariant networks for interatomic potentials",
+            "matched_groups": [
+              "classic_ml",
+              "gnn",
+              "mlip",
+              "other_ai"
+            ],
+            "matched_terms": [
+              "equivariant",
+              "learning",
+              "mace",
+              "machine learning",
+              "ml",
+              "neural",
+              "neural networks",
+              "training"
+            ],
+            "score": 9
+          }
+        ]
+      },
+      {
+        "quarter": "2026-Q2",
+        "matched_papers": 19,
+        "qoq_delta_papers": 7,
+        "representative_papers": [
+          {
+            "arxiv_id": "2605.29969",
+            "created_ym": "2026-05",
+            "primary_category": "cond-mat.mtrl-sci",
+            "title": "Prototype-Guided Latent Alignment for Data-Efficient Fine-Tuning of Molecular Foundation Models",
+            "matched_groups": [
+              "classic_ml",
+              "gnn",
+              "llm_foundation",
+              "mlip",
+              "other_ai"
+            ],
+            "matched_terms": [
+              "data-efficient",
+              "equivariant",
+              "interatomic potentials mlips",
+              "learning",
+              "learning interatomic",
+              "learning interatomic potentials",
+              "mace",
+              "machine learning",
+              "machine learning interatomic",
+              "mlips",
+              "neural",
+              "neural networks",
+              "potentials mlips",
+              "pretrained"
+            ],
+            "score": 14
+          },
+          {
+            "arxiv_id": "2605.05746",
+            "created_ym": "2026-05",
+            "primary_category": "cond-mat.mtrl-sci",
+            "title": "Polarizable atomic multipoles for learning long-range electrostatics",
+            "matched_groups": [
+              "classic_ml",
+              "gnn",
+              "mlip",
+              "other_ai"
+            ],
+            "matched_terms": [
+              "equivariant",
+              "interatomic potentials mlips",
+              "learning",
+              "learning interatomic",
+              "learning interatomic potentials",
+              "machine learning",
+              "machine learning interatomic",
+              "mlip",
+              "mlips",
+              "potentials mlips",
+              "trained"
+            ],
+            "score": 12
+          },
+          {
+            "arxiv_id": "2605.22601",
+            "created_ym": "2026-05",
+            "primary_category": "cond-mat.mtrl-sci",
+            "title": "Upscaling DFT-trained machine-learning interatomic potential toward Quantum Monte Carlo accuracy: Sulfur-vacancy migration in monolayer MoS$_2$ as a testbed",
+            "matched_groups": [
+              "classic_ml",
+              "gnn",
+              "mlip",
+              "other_ai"
+            ],
+            "matched_terms": [
+              "equivariant",
+              "interatomic potential mlip",
+              "learning",
+              "learning interatomic",
+              "mace",
+              "machine learning",
+              "machine learning interatomic",
+              "machine-learning",
+              "machine-learning interatomic",
+              "machine-learning interatomic potential",
+              "mlip",
+              "potential mlip"
+            ],
+            "score": 12
+          },
+          {
+            "arxiv_id": "2604.15985",
+            "created_ym": "2026-04",
+            "primary_category": "cond-mat.mes-hall",
+            "title": "Machine Learning and Deep Learning in Quantum Materials: Symmetry, Topology, and the Rise of Altermagnets",
+            "matched_groups": [
+              "classic_ml",
+              "gnn",
+              "other_ai",
+              "physics_informed_opt"
+            ],
+            "matched_terms": [
+              "active-learning",
+              "ai",
+              "equivariant",
+              "learning",
+              "machine learning",
+              "ml",
+              "neural",
+              "neural networks",
+              "symmetry-aware"
+            ],
+            "score": 9
+          },
+          {
+            "arxiv_id": "2604.20797",
+            "created_ym": "2026-04",
+            "primary_category": "cond-mat.str-el",
+            "title": "Gauge-Equivariant Graph Neural Networks for Lattice Gauge Theories",
+            "matched_groups": [
+              "classic_ml",
+              "gnn",
+              "other_ai"
+            ],
+            "matched_terms": [
+              "equivariant",
+              "learning",
+              "machine-learning",
+              "neural",
+              "neural network",
+              "neural networks"
+            ],
+            "score": 7
+          }
+        ]
+      },
+      {
+        "quarter": "2024-Q1",
+        "matched_papers": 9,
+        "qoq_delta_papers": 6,
+        "representative_papers": [
+          {
+            "arxiv_id": "2403.04217",
+            "created_ym": "2024-03",
+            "primary_category": "cond-mat.mtrl-sci",
+            "title": "Performance Assessment of Universal Machine Learning Interatomic Potentials: Challenges and Directions for Materials' Surfaces",
+            "matched_groups": [
+              "classic_ml",
+              "gnn",
+              "mlip",
+              "other_ai"
+            ],
+            "matched_terms": [
+              "chgnet",
+              "equivariant",
+              "interatomic potentials mlips",
+              "learning",
+              "learning interatomic",
+              "learning interatomic potentials",
+              "mace",
+              "machine learning",
+              "machine learning interatomic",
+              "mlips",
+              "neural",
+              "neural networks",
+              "potentials mlips",
+              "trained",
+              "training",
+              "universal machine learning",
+              "universal mlips"
+            ],
+            "score": 17
+          },
+          {
+            "arxiv_id": "2401.16611",
+            "created_ym": "2024-01",
+            "primary_category": "cond-mat.supr-con",
+            "title": "Accelerating superconductor discovery through tempered deep learning of the electron-phonon spectral function",
+            "matched_groups": [
+              "gnn",
+              "other_ai"
+            ],
+            "matched_terms": [
+              "equivariant",
+              "learning",
+              "ml",
+              "neural",
+              "neural networks",
+              "training"
+            ],
+            "score": 7
+          },
+          {
+            "arxiv_id": "2401.02866",
+            "created_ym": "2024-01",
+            "primary_category": "cond-mat.str-el",
+            "title": "Spin-1/2 kagome Heisenberg antiferromagnet: Machine learning discovery of the spinon pair density wave ground state",
+            "matched_groups": [
+              "classic_ml",
+              "gnn",
+              "other_ai"
+            ],
+            "matched_terms": [
+              "equivariant",
+              "learning",
+              "machine learning",
+              "neural",
+              "neural network",
+              "neural networks"
+            ],
+            "score": 6
+          },
+          {
+            "arxiv_id": "2403.20138",
+            "created_ym": "2024-03",
+            "primary_category": "cond-mat.mtrl-sci",
+            "title": "Na Vacancy Driven Phase Transformation and Fast Ion Conduction in W-doped Na$_3$SbS$_4$ from Machine Learning Force Fields",
+            "matched_groups": [
+              "classic_ml",
+              "gnn",
+              "other_ai"
+            ],
+            "matched_terms": [
+              "equivariant",
+              "learning",
+              "machine learning",
+              "neural",
+              "neural network",
+              "trained"
+            ],
+            "score": 6
+          },
+          {
+            "arxiv_id": "2402.03789",
+            "created_ym": "2024-02",
+            "primary_category": "cond-mat.mtrl-sci",
+            "title": "Scalable Parallel Algorithm for Graph Neural Network Interatomic Potentials in Molecular Dynamics Simulations",
+            "matched_groups": [
+              "classic_ml",
+              "gnn",
+              "other_ai"
+            ],
+            "matched_terms": [
+              "equivariant",
+              "learning",
+              "machine learning",
+              "neural",
+              "neural network"
+            ],
+            "score": 5
+          }
+        ]
+      }
+    ],
+    "mlip": [
+      {
+        "quarter": "2025-Q3",
+        "matched_papers": 79,
+        "qoq_delta_papers": 33,
+        "representative_papers": [
+          {
+            "arxiv_id": "2509.21647",
+            "created_ym": "2025-09",
+            "primary_category": "cond-mat.mtrl-sci",
+            "title": "Automated Machine Learning Pipeline: Large Language Models-Assisted Automated Dataset Generation for Training Machine-Learned Interatomic Potentials",
+            "matched_groups": [
+              "classic_ml",
+              "mlip",
+              "other_ai"
+            ],
+            "matched_terms": [
+              "interatomic potentials mlips",
+              "learning",
+              "learning interatomic",
+              "learning interatomic potentials",
+              "mace",
+              "machine learning",
+              "machine learning interatomic",
+              "machine-learned",
+              "machine-learned interatomic",
+              "machine-learned interatomic potentials",
+              "mlip",
+              "mlips",
+              "potentials mlips",
+              "training"
+            ],
+            "score": 15
+          },
+          {
+            "arxiv_id": "2508.21663",
+            "created_ym": "2025-08",
+            "primary_category": "cond-mat.mtrl-sci",
+            "title": "Surface Stability Modeling with Universal Machine Learning Interatomic Potentials: A Comprehensive Cleavage Energy Benchmarking Study",
+            "matched_groups": [
+              "classic_ml",
+              "mlip",
+              "other_ai"
+            ],
+            "matched_terms": [
+              "interatomic potentials mlips",
+              "learning",
+              "learning interatomic",
+              "learning interatomic potentials",
+              "machine learning",
+              "machine learning interatomic",
+              "mlips",
+              "potentials mlips",
+              "trained",
+              "training",
+              "umlips",
+              "universal machine learning",
+              "universal mlips"
+            ],
+            "score": 14
+          },
+          {
+            "arxiv_id": "2508.06311",
+            "created_ym": "2025-08",
+            "primary_category": "cond-mat.mtrl-sci",
+            "title": "On-the-Fly Machine Learning of Interatomic Potentials for Elastic Property Modeling in Al-Mg-Zr Solid Solutions",
+            "matched_groups": [
+              "classic_ml",
+              "gnn",
+              "mlip",
+              "other_ai"
+            ],
+            "matched_terms": [
+              "equivariant",
+              "interatomic potentials mlips",
+              "learning",
+              "mace",
+              "machine learning",
+              "machine-learned",
+              "machine-learned interatomic",
+              "machine-learned interatomic potentials",
+              "ml",
+              "mlips",
+              "neural",
+              "neural network",
+              "potentials mlips"
+            ],
+            "score": 13
+          },
+          {
+            "arxiv_id": "2507.02334",
+            "created_ym": "2025-07",
+            "primary_category": "cond-mat.mtrl-sci",
+            "title": "High-Throughput NEB for Li-Ion Conductor Discovery via Fine-Tuned CHGNet Potential",
+            "matched_groups": [
+              "classic_ml",
+              "llm_foundation",
+              "mlip",
+              "other_ai"
+            ],
+            "matched_terms": [
+              "chgnet",
+              "interatomic potentials umlips",
+              "learning",
+              "learning interatomic",
+              "learning interatomic potentials",
+              "machine learning",
+              "machine learning interatomic",
+              "potentials umlips",
+              "pretrained",
+              "training",
+              "umlips",
+              "universal machine learning"
+            ],
+            "score": 12
+          },
+          {
+            "arxiv_id": "2507.21297",
+            "created_ym": "2025-07",
+            "primary_category": "cond-mat.mtrl-sci",
+            "title": "Heterogeneous Ensemble Enables a Universal Uncertainty Metric for Atomistic Foundation Models",
+            "matched_groups": [
+              "classic_ml",
+              "llm_foundation",
+              "mlip",
+              "other_ai"
+            ],
+            "matched_terms": [
+              "interatomic potentials umlips",
+              "learning",
+              "learning interatomic",
+              "learning interatomic potentials",
+              "machine learning",
+              "machine learning interatomic",
+              "potentials umlips",
+              "pretrained",
+              "training",
+              "umlips",
+              "uncertainty-aware",
+              "universal machine learning"
+            ],
+            "score": 12
+          }
+        ]
+      },
+      {
+        "quarter": "2026-Q4",
+        "matched_papers": 141,
+        "qoq_delta_papers": 29,
+        "representative_papers": [
+          {
+            "arxiv_id": "2610.12151",
+            "created_ym": "2026-10",
+            "primary_category": "cond-mat.mtrl-sci",
+            "title": "Specialized machine learning force fields for materials dynamics",
+            "matched_groups": [
+              "classic_ml",
+              "gnn",
+              "llm_foundation",
+              "mlip",
+              "other_ai"
+            ],
+            "matched_terms": [
+              "equivariant",
+              "interatomic potentials mlips",
+              "learning",
+              "learning interatomic",
+              "learning interatomic potentials",
+              "machine learning",
+              "machine learning interatomic",
+              "mlip",
+              "mlips",
+              "neural",
+              "neural networks",
+              "potentials mlips",
+              "pretrained",
+              "zero-shot"
+            ],
+            "score": 14
+          },
+          {
+            "arxiv_id": "2610.23643",
+            "created_ym": "2026-10",
+            "primary_category": "cond-mat.mtrl-sci",
+            "title": "Scalable long-range machine learning interatomic potentials with electrical response for atomistic material modeling",
+            "matched_groups": [
+              "classic_ml",
+              "gnn",
+              "mlip",
+              "other_ai"
+            ],
+            "matched_terms": [
+              "equivariant",
+              "interatomic potentials mlips",
+              "learning",
+              "learning interatomic",
+              "learning interatomic potentials",
+              "machine learning",
+              "machine learning interatomic",
+              "machine-learning",
+              "machine-learning interatomic",
+              "machine-learning interatomic potentials",
+              "mlips",
+              "potentials mlips",
+              "trained"
+            ],
+            "score": 14
+          },
+          {
+            "arxiv_id": "2611.19793",
+            "created_ym": "2026-11",
+            "primary_category": "cond-mat.mtrl-sci",
+            "title": "IANN: A Unified Framework for Equivariant InterAtomic Neural Networks with User-Friendly Implementation",
+            "matched_groups": [
+              "classic_ml",
+              "gnn",
+              "mlip",
+              "other_ai"
+            ],
+            "matched_terms": [
+              "equivariant",
+              "interatomic potentials mlips",
+              "mace",
+              "machine-learning",
+              "machine-learning interatomic",
+              "machine-learning interatomic potentials",
+              "mlips",
+              "neural",
+              "neural network",
+              "neural networks",
+              "potentials mlips",
+              "trained",
+              "training"
+            ],
+            "score": 14
+          },
+          {
+            "arxiv_id": "2611.39533",
+            "created_ym": "2026-11",
+            "primary_category": "cond-mat.mtrl-sci",
+            "title": "Are universal machine learning interatomic potentials (uMLIPs) a real alternative to classical interatomic potentials for the allotropes of 2D materials?",
+            "matched_groups": [
+              "classic_ml",
+              "mlip",
+              "other_ai"
+            ],
+            "matched_terms": [
+              "interatomic potentials umlips",
+              "learning",
+              "learning interatomic",
+              "learning interatomic potentials",
+              "machine learning",
+              "machine learning interatomic",
+              "machine-learning",
+              "machine-learning interatomic",
+              "machine-learning interatomic potentials",
+              "potentials umlips",
+              "umlips",
+              "universal machine learning",
+              "universal machine-learning",
+              "universal machine-learning interatomic"
+            ],
+            "score": 14
+          },
+          {
+            "arxiv_id": "2612.05566",
+            "created_ym": "2026-12",
+            "primary_category": "cond-mat.mtrl-sci",
+            "title": "Fine-tuning universal machine-learning interatomic potentials for adsorption isotherms",
+            "matched_groups": [
+              "classic_ml",
+              "llm_foundation",
+              "mlip",
+              "other_ai"
+            ],
+            "matched_terms": [
+              "interatomic potentials mlips",
+              "learning",
+              "machine learning",
+              "machine-learning",
+              "machine-learning interatomic",
+              "machine-learning interatomic potentials",
+              "mlips",
+              "potentials mlips",
+              "pretrained",
+              "trained",
+              "training",
+              "universal machine-learning",
+              "universal machine-learning interatomic",
+              "universal mlips"
+            ],
+            "score": 14
+          }
+        ]
+      },
+      {
+        "quarter": "2026-Q2",
+        "matched_papers": 99,
+        "qoq_delta_papers": 15,
+        "representative_papers": [
+          {
+            "arxiv_id": "2604.01642",
+            "created_ym": "2026-04",
+            "primary_category": "cond-mat.mtrl-sci",
+            "title": "Benchmarking Chemically Scalable Machine-Learning Interatomic Potentials for Large-Scale Simulations of Multicomponent Alloys",
+            "matched_groups": [
+              "classic_ml",
+              "mlip",
+              "other_ai"
+            ],
+            "matched_terms": [
+              "interatomic potentials mlips",
+              "learning",
+              "learning interatomic",
+              "learning interatomic potentials",
+              "machine learning",
+              "machine learning interatomic",
+              "machine-learning",
+              "machine-learning interatomic",
+              "machine-learning interatomic potentials",
+              "mlip",
+              "mlips",
+              "potentials mlips",
+              "training",
+              "uncertainty-aware"
+            ],
+            "score": 14
+          },
+          {
+            "arxiv_id": "2605.08960",
+            "created_ym": "2026-05",
+            "primary_category": "cond-mat.mtrl-sci",
+            "title": "CrystalREPA: Transferring Physical Priors from Universal MLIPs to Crystal Generative Models",
+            "matched_groups": [
+              "classic_ml",
+              "llm_foundation",
+              "mlip",
+              "other_ai"
+            ],
+            "matched_terms": [
+              "interatomic potentials mlips",
+              "learning",
+              "learning interatomic",
+              "learning interatomic potentials",
+              "machine learning",
+              "machine learning interatomic",
+              "mlip",
+              "mlips",
+              "potentials mlips",
+              "pretrained",
+              "training",
+              "universal machine learning",
+              "universal mlips"
+            ],
+            "score": 14
+          },
+          {
+            "arxiv_id": "2605.11610",
+            "created_ym": "2026-05",
+            "primary_category": "cond-mat.mtrl-sci",
+            "title": "Fast and Accurate Prediction of Lattice Thermal Conductivity via Machine Learning Surrogates",
+            "matched_groups": [
+              "classic_ml",
+              "mlip",
+              "other_ai"
+            ],
+            "matched_terms": [
+              "interatomic potentials mlips",
+              "learning",
+              "learning interatomic",
+              "learning interatomic potentials",
+              "machine learning",
+              "machine learning interatomic",
+              "ml",
+              "mlips",
+              "neural",
+              "neural network",
+              "neural networks",
+              "potentials mlips",
+              "surrogates",
+              "training"
+            ],
+            "score": 14
+          },
+          {
+            "arxiv_id": "2605.29969",
+            "created_ym": "2026-05",
+            "primary_category": "cond-mat.mtrl-sci",
+            "title": "Prototype-Guided Latent Alignment for Data-Efficient Fine-Tuning of Molecular Foundation Models",
+            "matched_groups": [
+              "classic_ml",
+              "gnn",
+              "llm_foundation",
+              "mlip",
+              "other_ai"
+            ],
+            "matched_terms": [
+              "data-efficient",
+              "equivariant",
+              "interatomic potentials mlips",
+              "learning",
+              "learning interatomic",
+              "learning interatomic potentials",
+              "mace",
+              "machine learning",
+              "machine learning interatomic",
+              "mlips",
+              "neural",
+              "neural networks",
+              "potentials mlips",
+              "pretrained"
+            ],
+            "score": 14
+          },
+          {
+            "arxiv_id": "2606.01305",
+            "created_ym": "2026-06",
+            "primary_category": "cond-mat.mtrl-sci",
+            "title": "How Can Machine Learning Accelerate CALPHAD Free Energy Modeling?",
+            "matched_groups": [
+              "classic_ml",
+              "llm_foundation",
+              "mlip",
+              "other_ai"
+            ],
+            "matched_terms": [
+              "data-efficient",
+              "interatomic potential mlip",
+              "learning",
+              "machine learning",
+              "machine-learning",
+              "machine-learning interatomic",
+              "machine-learning interatomic potential",
+              "ml",
+              "mlip",
+              "potential mlip",
+              "training",
+              "universal machine-learning",
+              "universal machine-learning interatomic",
+              "zero-shot"
+            ],
+            "score": 14
+          }
+        ]
+      }
+    ],
+    "generative": [
+      {
+        "quarter": "2026-Q1",
+        "matched_papers": 9,
+        "qoq_delta_papers": 8,
+        "representative_papers": [
+          {
+            "arxiv_id": "2601.10382",
+            "created_ym": "2026-01",
+            "primary_category": "cond-mat.soft",
+            "title": "Advanced Manufacturing with Renewable and Bio-based Materials: AI/ML workflows and Process Optimization",
+            "matched_groups": [
+              "classic_ml",
+              "generative",
+              "llm_foundation",
+              "other_ai",
+              "physics_informed_opt"
+            ],
+            "matched_terms": [
+              "agentic",
+              "ai",
+              "generative ai",
+              "learning",
+              "machine learning",
+              "ml",
+              "neural",
+              "neural networks",
+              "self-driving",
+              "training"
+            ],
+            "score": 10
+          },
+          {
+            "arxiv_id": "2601.22009",
+            "created_ym": "2026-01",
+            "primary_category": "cond-mat.mtrl-sci",
+            "title": "MEIDNet: Multimodal generative AI framework for inverse materials design",
+            "matched_groups": [
+              "generative",
+              "gnn",
+              "other_ai"
+            ],
+            "matched_terms": [
+              "ai",
+              "equivariant",
+              "generative ai",
+              "learning",
+              "neural",
+              "neural network",
+              "training"
+            ],
+            "score": 8
+          },
+          {
+            "arxiv_id": "2602.01215",
+            "created_ym": "2026-02",
+            "primary_category": "cond-mat.mtrl-sci",
+            "title": "AI Meets Plasticity: A Comprehensive Survey",
+            "matched_groups": [
+              "classic_ml",
+              "generative",
+              "other_ai",
+              "physics_informed_opt"
+            ],
+            "matched_terms": [
+              "ai",
+              "ai-driven",
+              "generative ai",
+              "learning",
+              "machine learning",
+              "ml",
+              "physics-informed"
+            ],
+            "score": 8
+          },
+          {
+            "arxiv_id": "2602.22706",
+            "created_ym": "2026-02",
+            "primary_category": "cond-mat.mtrl-sci",
+            "title": "LLM-driven discovery for carbon allotropes with bond-network entropy",
+            "matched_groups": [
+              "classic_ml",
+              "generative",
+              "llm_foundation",
+              "other_ai",
+              "physics_informed_opt"
+            ],
+            "matched_terms": [
+              "ai",
+              "closed-loop",
+              "generative ai",
+              "language model llm",
+              "learning",
+              "llm",
+              "machine learning"
+            ],
+            "score": 7
+          },
+          {
+            "arxiv_id": "2601.12554",
+            "created_ym": "2026-01",
+            "primary_category": "cond-mat.mtrl-sci",
+            "title": "Artificial Intelligence in Materials Science and Engineering: Current Landscape, Key Challenges, and Future Trajectorie",
+            "matched_groups": [
+              "classic_ml",
+              "generative",
+              "other_ai"
+            ],
+            "matched_terms": [
+              "ai",
+              "generative ai",
+              "learning",
+              "machine learning"
+            ],
+            "score": 5
+          }
+        ]
+      },
+      {
+        "quarter": "2025-Q1",
+        "matched_papers": 8,
+        "qoq_delta_papers": 6,
+        "representative_papers": [
+          {
+            "arxiv_id": "2502.16984",
+            "created_ym": "2025-02",
+            "primary_category": "cond-mat.mtrl-sci",
+            "title": "Active Learning for Conditional Inverse Design with Crystal Generation and Foundation Atomic Models",
+            "matched_groups": [
+              "generative",
+              "other_ai"
+            ],
+            "matched_terms": [
+              "ai",
+              "ai-driven",
+              "crystal generation",
+              "learning",
+              "learning framework"
+            ],
+            "score": 6
+          },
+          {
+            "arxiv_id": "2502.18127",
+            "created_ym": "2025-02",
+            "primary_category": "cond-mat.mtrl-sci",
+            "title": "Inverse Materials Design by Large Language Model-Assisted Generative Framework",
+            "matched_groups": [
+              "generative",
+              "llm_foundation",
+              "other_ai",
+              "physics_informed_opt"
+            ],
+            "matched_terms": [
+              "ai",
+              "closed-loop",
+              "generative ai",
+              "language model llm",
+              "llm"
+            ],
+            "score": 6
+          },
+          {
+            "arxiv_id": "2503.19889",
+            "created_ym": "2025-03",
+            "primary_category": "cond-mat.mtrl-sci",
+            "title": "A Multi-Agent Framework Integrating Large Language Models and Generative AI for Accelerated Metamaterial Design",
+            "matched_groups": [
+              "generative",
+              "llm_foundation",
+              "other_ai"
+            ],
+            "matched_terms": [
+              "ai",
+              "ai-driven",
+              "generative ai",
+              "multi-agent",
+              "shap"
+            ],
+            "score": 6
+          },
+          {
+            "arxiv_id": "2502.06485",
+            "created_ym": "2025-02",
+            "primary_category": "cond-mat.mtrl-sci",
+            "title": "WyckoffDiff -- A Generative Diffusion Model for Crystal Symmetry",
+            "matched_groups": [
+              "generative",
+              "other_ai"
+            ],
+            "matched_terms": [
+              "crystal generation",
+              "neural",
+              "neural network"
+            ],
+            "score": 4
+          },
+          {
+            "arxiv_id": "2503.15080",
+            "created_ym": "2025-03",
+            "primary_category": "cond-mat.stat-mech",
+            "title": "Exponentially Tilted Thermodynamic Maps (expTM): Predicting Phase Transitions Across Temperature, Pressure, and Chemical Potential",
+            "matched_groups": [
+              "generative",
+              "other_ai"
+            ],
+            "matched_terms": [
+              "ai",
+              "generative ai",
+              "trained"
+            ],
+            "score": 3
+          }
+        ]
+      },
+      {
+        "quarter": "2026-Q3",
+        "matched_papers": 10,
+        "qoq_delta_papers": 5,
+        "representative_papers": [
+          {
+            "arxiv_id": "2607.21849",
+            "created_ym": "2026-07",
+            "primary_category": "cond-mat.mtrl-sci",
+            "title": "Property-Guided Diffusion for Inverse Design of Crystalline Materials",
+            "matched_groups": [
+              "classic_ml",
+              "generative",
+              "mlip",
+              "physics_informed_opt"
+            ],
+            "matched_terms": [
+              "crystal generation",
+              "interatomic potential mlip",
+              "inverse-design",
+              "machine-learning",
+              "machine-learning interatomic",
+              "machine-learning interatomic potential",
+              "mlip",
+              "potential mlip"
+            ],
+            "score": 8
+          },
+          {
+            "arxiv_id": "2608.02858",
+            "created_ym": "2026-08",
+            "primary_category": "cond-mat.mtrl-sci",
+            "title": "Physics-Informed and Knowledge-Driven Generative AI for Autonomous Discovery of Porous Oxide Energy Materials: Opportunities and Challenges",
+            "matched_groups": [
+              "generative",
+              "other_ai",
+              "physics_informed_opt"
+            ],
+            "matched_terms": [
+              "ai",
+              "closed-loop",
+              "crystal generation",
+              "generative ai",
+              "inverse-design",
+              "physics-informed"
+            ],
+            "score": 6
+          },
+          {
+            "arxiv_id": "2609.33407",
+            "created_ym": "2026-09",
+            "primary_category": "cond-mat.mtrl-sci",
+            "title": "Let CSP Be Your ANCHOR: Adaptive Crystal Search over Frozen Structure Priors",
+            "matched_groups": [
+              "generative",
+              "llm_foundation",
+              "other_ai"
+            ],
+            "matched_terms": [
+              "crystal generation",
+              "pretrained",
+              "retraining",
+              "trained",
+              "training"
+            ],
+            "score": 6
+          },
+          {
+            "arxiv_id": "2609.17646",
+            "created_ym": "2026-09",
+            "primary_category": "cond-mat.mtrl-sci",
+            "title": "Robust and Efficient AI Frameworks for Scalable Material Design and Property Prediction",
+            "matched_groups": [
+              "generative",
+              "other_ai"
+            ],
+            "matched_terms": [
+              "ai",
+              "crystal generation",
+              "data-efficient",
+              "learning"
+            ],
+            "score": 5
+          },
+          {
+            "arxiv_id": "2608.07401",
+            "created_ym": "2026-08",
+            "primary_category": "cond-mat.mtrl-sci",
+            "title": "DynaCrys: Crystal Generation with Dynamic Space-Group Diffusion",
+            "matched_groups": [
+              "generative",
+              "other_ai",
+              "physics_informed_opt"
+            ],
+            "matched_terms": [
+              "crystal generation",
+              "physics-informed",
+              "symmetry-aware"
+            ],
+            "score": 4
+          }
+        ]
+      }
+    ],
+    "llm_foundation": [
+      {
+        "quarter": "2026-Q4",
+        "matched_papers": 71,
+        "qoq_delta_papers": 23,
+        "representative_papers": [
+          {
+            "arxiv_id": "2610.12151",
+            "created_ym": "2026-10",
+            "primary_category": "cond-mat.mtrl-sci",
+            "title": "Specialized machine learning force fields for materials dynamics",
+            "matched_groups": [
+              "classic_ml",
+              "gnn",
+              "llm_foundation",
+              "mlip",
+              "other_ai"
+            ],
+            "matched_terms": [
+              "equivariant",
+              "interatomic potentials mlips",
+              "learning",
+              "learning interatomic",
+              "learning interatomic potentials",
+              "machine learning",
+              "machine learning interatomic",
+              "mlip",
+              "mlips",
+              "neural",
+              "neural networks",
+              "potentials mlips",
+              "pretrained",
+              "zero-shot"
+            ],
+            "score": 14
+          },
+          {
+            "arxiv_id": "2612.05566",
+            "created_ym": "2026-12",
+            "primary_category": "cond-mat.mtrl-sci",
+            "title": "Fine-tuning universal machine-learning interatomic potentials for adsorption isotherms",
+            "matched_groups": [
+              "classic_ml",
+              "llm_foundation",
+              "mlip",
+              "other_ai"
+            ],
+            "matched_terms": [
+              "interatomic potentials mlips",
+              "learning",
+              "machine learning",
+              "machine-learning",
+              "machine-learning interatomic",
+              "machine-learning interatomic potentials",
+              "mlips",
+              "potentials mlips",
+              "pretrained",
+              "trained",
+              "training",
+              "universal machine-learning",
+              "universal machine-learning interatomic",
+              "universal mlips"
+            ],
+            "score": 14
+          },
+          {
+            "arxiv_id": "2612.10687",
+            "created_ym": "2026-12",
+            "primary_category": "cond-mat.mtrl-sci",
+            "title": "Frozen foundation interatomic potentials enable fast and data-efficient electron density prediction",
+            "matched_groups": [
+              "classic_ml",
+              "llm_foundation",
+              "mlip",
+              "other_ai"
+            ],
+            "matched_terms": [
+              "data-efficient",
+              "interatomic potential mlip",
+              "machine-learned",
+              "machine-learned interatomic",
+              "machine-learned interatomic potential",
+              "machine-learning",
+              "mlip",
+              "mlips",
+              "potential mlip",
+              "pretrained",
+              "trained",
+              "training"
+            ],
+            "score": 13
+          },
+          {
+            "arxiv_id": "2611.31865",
+            "created_ym": "2026-11",
+            "primary_category": "cond-mat.mtrl-sci",
+            "title": "Accelerating Equivariant Interatomic Potentials for Molecular Dynamics through Radial tabulation and Kernel Fusion",
+            "matched_groups": [
+              "classic_ml",
+              "gnn",
+              "llm_foundation",
+              "mlip",
+              "other_ai"
+            ],
+            "matched_terms": [
+              "equivariant",
+              "interatomic potentials mlips",
+              "mace",
+              "machine-learned",
+              "machine-learned interatomic",
+              "machine-learned interatomic potentials",
+              "mlip",
+              "mlips",
+              "potentials mlips",
+              "pretrained",
+              "retraining"
+            ],
+            "score": 12
+          },
+          {
+            "arxiv_id": "2611.33538",
+            "created_ym": "2026-11",
+            "primary_category": "cond-mat.mtrl-sci",
+            "title": "ILMlip: fast and universal machine-learning interatomic potentials",
+            "matched_groups": [
+              "classic_ml",
+              "gnn",
+              "llm_foundation",
+              "mlip",
+              "other_ai"
+            ],
+            "matched_terms": [
+              "equivariant",
+              "mace",
+              "machine-learned",
+              "machine-learned interatomic",
+              "machine-learned interatomic potentials",
+              "machine-learning",
+              "machine-learning interatomic",
+              "machine-learning interatomic potentials",
+              "pretrained",
+              "universal machine-learning",
+              "universal machine-learning interatomic",
+              "zero-shot"
+            ],
+            "score": 12
+          }
+        ]
+      },
+      {
+        "quarter": "2026-Q1",
+        "matched_papers": 42,
+        "qoq_delta_papers": 21,
+        "representative_papers": [
+          {
+            "arxiv_id": "2601.10938",
+            "created_ym": "2026-01",
+            "primary_category": "cond-mat.mtrl-sci",
+            "title": "Are Universal Potentials Ready for Alkali-Ion Battery Kinetics?",
+            "matched_groups": [
+              "classic_ml",
+              "llm_foundation",
+              "mlip",
+              "other_ai"
+            ],
+            "matched_terms": [
+              "chgnet",
+              "interatomic potentials umlips",
+              "learning",
+              "learning interatomic",
+              "learning interatomic potentials",
+              "mace",
+              "machine learning",
+              "machine learning interatomic",
+              "potentials umlips",
+              "surrogates",
+              "trained",
+              "training",
+              "umlips",
+              "universal machine learning",
+              "zero-shot"
+            ],
+            "score": 15
+          },
+          {
+            "arxiv_id": "2601.10382",
+            "created_ym": "2026-01",
+            "primary_category": "cond-mat.soft",
+            "title": "Advanced Manufacturing with Renewable and Bio-based Materials: AI/ML workflows and Process Optimization",
+            "matched_groups": [
+              "classic_ml",
+              "generative",
+              "llm_foundation",
+              "other_ai",
+              "physics_informed_opt"
+            ],
+            "matched_terms": [
+              "agentic",
+              "ai",
+              "generative ai",
+              "learning",
+              "machine learning",
+              "ml",
+              "neural",
+              "neural networks",
+              "self-driving",
+              "training"
+            ],
+            "score": 10
+          },
+          {
+            "arxiv_id": "2602.19592",
+            "created_ym": "2026-02",
+            "primary_category": "cond-mat.mtrl-sci",
+            "title": "Improving Reliability of Machine Learned Interatomic Potentials With Physics-Informed Pretraining",
+            "matched_groups": [
+              "llm_foundation",
+              "mlip",
+              "other_ai",
+              "physics_informed_opt"
+            ],
+            "matched_terms": [
+              "interatomic potentials mlips",
+              "mlip",
+              "mlips",
+              "physics-informed",
+              "potentials mlips",
+              "pretrained",
+              "training"
+            ],
+            "score": 7
+          },
+          {
+            "arxiv_id": "2602.22706",
+            "created_ym": "2026-02",
+            "primary_category": "cond-mat.mtrl-sci",
+            "title": "LLM-driven discovery for carbon allotropes with bond-network entropy",
+            "matched_groups": [
+              "classic_ml",
+              "generative",
+              "llm_foundation",
+              "other_ai",
+              "physics_informed_opt"
+            ],
+            "matched_terms": [
+              "ai",
+              "closed-loop",
+              "generative ai",
+              "language model llm",
+              "learning",
+              "llm",
+              "machine learning"
+            ],
+            "score": 7
+          },
+          {
+            "arxiv_id": "2603.12567",
+            "created_ym": "2026-03",
+            "primary_category": "cond-mat.mtrl-sci",
+            "title": "Foundation-Model Surrogates Enable Data-Efficient Active Learning for Materials Discovery",
+            "matched_groups": [
+              "llm_foundation",
+              "mlip",
+              "other_ai"
+            ],
+            "matched_terms": [
+              "data-efficient",
+              "learning",
+              "retraining",
+              "surrogates",
+              "trained",
+              "transformer-based"
+            ],
+            "score": 7
+          }
+        ]
+      },
+      {
+        "quarter": "2025-Q2",
+        "matched_papers": 18,
+        "qoq_delta_papers": 8,
+        "representative_papers": [
+          {
+            "arxiv_id": "2506.15223",
+            "created_ym": "2025-06",
+            "primary_category": "cond-mat.mtrl-sci",
+            "title": "An efficient forgetting-aware fine-tuning framework for pretrained universal machine-learning interatomic potentials",
+            "matched_groups": [
+              "classic_ml",
+              "llm_foundation",
+              "mlip",
+              "other_ai"
+            ],
+            "matched_terms": [
+              "interatomic potentials mlips",
+              "learning",
+              "machine-learning",
+              "machine-learning interatomic",
+              "machine-learning interatomic potentials",
+              "mlip",
+              "mlips",
+              "potentials mlips",
+              "pretrained",
+              "universal machine-learning",
+              "universal machine-learning interatomic"
+            ],
+            "score": 11
+          },
+          {
+            "arxiv_id": "2506.18497",
+            "created_ym": "2025-06",
+            "primary_category": "cond-mat.mtrl-sci",
+            "title": "Leveraging neural network interatomic potentials for a foundation model of chemistry",
+            "matched_groups": [
+              "classic_ml",
+              "llm_foundation",
+              "other_ai"
+            ],
+            "matched_terms": [
+              "learning",
+              "machine learning",
+              "ml",
+              "neural",
+              "neural network",
+              "neural networks",
+              "predictive modeling",
+              "pretrained"
+            ],
+            "score": 9
+          },
+          {
+            "arxiv_id": "2506.07043",
+            "created_ym": "2025-06",
+            "primary_category": "cond-mat.mtrl-sci",
+            "title": "Uni2D: A Universal Machine Learning Interatomic Potential for Two-Dimensional Materials",
+            "matched_groups": [
+              "classic_ml",
+              "llm_foundation",
+              "mlip",
+              "other_ai"
+            ],
+            "matched_terms": [
+              "language model llm",
+              "learning",
+              "learning interatomic",
+              "llm",
+              "machine learning",
+              "machine learning interatomic",
+              "trained",
+              "universal machine learning"
+            ],
+            "score": 8
+          },
+          {
+            "arxiv_id": "2506.16925",
+            "created_ym": "2025-06",
+            "primary_category": "cond-mat.quant-gas",
+            "title": "Thermometry of simulated Bose--Einstein condensates using machine learning",
+            "matched_groups": [
+              "classic_ml",
+              "llm_foundation",
+              "other_ai"
+            ],
+            "matched_terms": [
+              "learning",
+              "machine learning",
+              "neural",
+              "neural network",
+              "trained",
+              "training",
+              "zero-shot"
+            ],
+            "score": 8
+          },
+          {
+            "arxiv_id": "2506.17345",
+            "created_ym": "2025-06",
+            "primary_category": "cond-mat.mtrl-sci",
+            "title": "CLOUD: A Scalable and Physics-Informed Foundation Model for Crystal Representation Learning",
+            "matched_groups": [
+              "classic_ml",
+              "llm_foundation",
+              "other_ai",
+              "physics_informed_opt"
+            ],
+            "matched_terms": [
+              "learning",
+              "machine learning",
+              "ml",
+              "physics-informed",
+              "trained",
+              "transformer-based"
+            ],
+            "score": 7
+          }
+        ]
+      }
+    ],
+    "physics_informed_opt": [
+      {
+        "quarter": "2026-Q1",
+        "matched_papers": 50,
+        "qoq_delta_papers": 21,
+        "representative_papers": [
+          {
+            "arxiv_id": "2601.10382",
+            "created_ym": "2026-01",
+            "primary_category": "cond-mat.soft",
+            "title": "Advanced Manufacturing with Renewable and Bio-based Materials: AI/ML workflows and Process Optimization",
+            "matched_groups": [
+              "classic_ml",
+              "generative",
+              "llm_foundation",
+              "other_ai",
+              "physics_informed_opt"
+            ],
+            "matched_terms": [
+              "agentic",
+              "ai",
+              "generative ai",
+              "learning",
+              "machine learning",
+              "ml",
+              "neural",
+              "neural networks",
+              "self-driving",
+              "training"
+            ],
+            "score": 10
+          },
+          {
+            "arxiv_id": "2603.05350",
+            "created_ym": "2026-03",
+            "primary_category": "cond-mat.mtrl-sci",
+            "title": "A Shift-Invariant Deep Learning Framework for Automated Analysis of XPS Spectra",
+            "matched_groups": [
+              "classic_ml",
+              "other_ai",
+              "physics_informed_opt"
+            ],
+            "matched_terms": [
+              "learning",
+              "learning framework",
+              "machine learning",
+              "neural",
+              "neural network",
+              "neural networks",
+              "self-driving",
+              "self-driving laboratories",
+              "trained"
+            ],
+            "score": 9
+          },
+          {
+            "arxiv_id": "2603.09744",
+            "created_ym": "2026-03",
+            "primary_category": "cond-mat.mtrl-sci",
+            "title": "AI-driven Inverse Design of Complex Oxide Thin Films for Semiconductor Devices",
+            "matched_groups": [
+              "classic_ml",
+              "mlip",
+              "other_ai",
+              "physics_informed_opt"
+            ],
+            "matched_terms": [
+              "ai-driven",
+              "inverse-design",
+              "learning",
+              "learning interatomic",
+              "learning interatomic potentials",
+              "machine learning",
+              "machine learning interatomic",
+              "neural",
+              "neural network"
+            ],
+            "score": 9
+          },
+          {
+            "arxiv_id": "2602.01215",
+            "created_ym": "2026-02",
+            "primary_category": "cond-mat.mtrl-sci",
+            "title": "AI Meets Plasticity: A Comprehensive Survey",
+            "matched_groups": [
+              "classic_ml",
+              "generative",
+              "other_ai",
+              "physics_informed_opt"
+            ],
+            "matched_terms": [
+              "ai",
+              "ai-driven",
+              "generative ai",
+              "learning",
+              "machine learning",
+              "ml",
+              "physics-informed"
+            ],
+            "score": 8
+          },
+          {
+            "arxiv_id": "2602.18538",
+            "created_ym": "2026-02",
+            "primary_category": "cond-mat.mtrl-sci",
+            "title": "AI/ML-Driven Surface Plasmon Resonance (SPR) and Spectroscopy: Materials Interfaces and Autonomous Experiments",
+            "matched_groups": [
+              "classic_ml",
+              "other_ai",
+              "physics_informed_opt"
+            ],
+            "matched_terms": [
+              "ai",
+              "ai-driven",
+              "closed-loop",
+              "learning",
+              "machine learning",
+              "ml",
+              "self-driving",
+              "training"
+            ],
+            "score": 8
+          }
+        ]
+      },
+      {
+        "quarter": "2025-Q3",
+        "matched_papers": 34,
+        "qoq_delta_papers": 15,
+        "representative_papers": [
+          {
+            "arxiv_id": "2507.12683",
+            "created_ym": "2025-07",
+            "primary_category": "cond-mat.soft",
+            "title": "A Physics-Informed Data-Driven Discovery for Constitutive Modeling of Compressible, Nonlinear, History-Dependent Soft Materials under Multiaxial Cyclic Loading",
+            "matched_groups": [
+              "classic_ml",
+              "other_ai",
+              "physics_informed_opt"
+            ],
+            "matched_terms": [
+              "learning",
+              "learning framework",
+              "machine learning",
+              "machine learning framework",
+              "neural",
+              "neural networks",
+              "physics-informed",
+              "trained",
+              "training"
+            ],
+            "score": 9
+          },
+          {
+            "arxiv_id": "2507.19298",
+            "created_ym": "2025-07",
+            "primary_category": "cond-mat.soft",
+            "title": "Controlling Topological Defects in Polar Fluids via Reinforcement Learning",
+            "matched_groups": [
+              "llm_foundation",
+              "other_ai",
+              "physics_informed_opt"
+            ],
+            "matched_terms": [
+              "ai",
+              "ai agents",
+              "closed-loop",
+              "learning",
+              "learning framework",
+              "trained"
+            ],
+            "score": 7
+          },
+          {
+            "arxiv_id": "2508.03278",
+            "created_ym": "2025-08",
+            "primary_category": "cond-mat.mtrl-sci",
+            "title": "Artificial Intelligence and Generative Models for Materials Discovery -- A Review",
+            "matched_groups": [
+              "classic_ml",
+              "other_ai",
+              "physics_informed_opt"
+            ],
+            "matched_terms": [
+              "ai",
+              "ai-driven",
+              "closed-loop",
+              "learning",
+              "machine learning",
+              "ml"
+            ],
+            "score": 7
+          },
+          {
+            "arxiv_id": "2508.10718",
+            "created_ym": "2025-08",
+            "primary_category": "cond-mat.mtrl-sci",
+            "title": "Symmetry-Constrained Multi-Scale Physics-Informed Neural Networks for Graphene Electronic Band Structure Prediction",
+            "matched_groups": [
+              "other_ai",
+              "physics_informed_opt"
+            ],
+            "matched_terms": [
+              "learning",
+              "neural",
+              "neural network",
+              "neural networks",
+              "physics-informed",
+              "training"
+            ],
+            "score": 7
+          },
+          {
+            "arxiv_id": "2508.13559",
+            "created_ym": "2025-08",
+            "primary_category": "cond-mat.soft",
+            "title": "Physics-Informed Neural Networks for Programmable Origami Metamaterials with Controlled Deployment",
+            "matched_groups": [
+              "other_ai",
+              "physics_informed_opt"
+            ],
+            "matched_terms": [
+              "learning",
+              "neural",
+              "neural network",
+              "neural networks",
+              "physics-informed",
+              "training"
+            ],
+            "score": 7
+          }
+        ]
+      },
+      {
+        "quarter": "2026-Q2",
+        "matched_papers": 62,
+        "qoq_delta_papers": 12,
+        "representative_papers": [
+          {
+            "arxiv_id": "2606.24480",
+            "created_ym": "2026-06",
+            "primary_category": "cond-mat.mtrl-sci",
+            "title": "Breaking Bottlenecks in Solid Electrolyte Discovery with Large Artificial Intelligence Models",
+            "matched_groups": [
+              "classic_ml",
+              "mlip",
+              "other_ai",
+              "physics_informed_opt"
+            ],
+            "matched_terms": [
+              "ai",
+              "ai-driven",
+              "closed-loop",
+              "interatomic potentials mlips",
+              "learning",
+              "learning interatomic",
+              "learning interatomic potentials",
+              "machine learning",
+              "machine learning interatomic",
+              "mlips",
+              "potentials mlips",
+              "uncertainty-aware"
+            ],
+            "score": 12
+          },
+          {
+            "arxiv_id": "2604.07979",
+            "created_ym": "2026-04",
+            "primary_category": "cond-mat.mtrl-sci",
+            "title": "Differentiable hybrid force fields support scalable autonomous electrolyte discovery",
+            "matched_groups": [
+              "classic_ml",
+              "llm_foundation",
+              "mlip",
+              "other_ai",
+              "physics_informed_opt"
+            ],
+            "matched_terms": [
+              "closed-loop",
+              "interatomic potentials mlips",
+              "learning",
+              "learning interatomic",
+              "learning interatomic potentials",
+              "machine learning",
+              "machine learning interatomic",
+              "mlips",
+              "potentials mlips",
+              "zero-shot"
+            ],
+            "score": 10
+          },
+          {
+            "arxiv_id": "2606.21796",
+            "created_ym": "2026-06",
+            "primary_category": "cond-mat.mtrl-sci",
+            "title": "The FAST Framework: Developing a Data-Efficient Machine Learning Potential to Decode Superionic Transition-Induced Thermophysical and Kinetic Anomalies in UO2 under Extreme Conditions",
+            "matched_groups": [
+              "classic_ml",
+              "mlip",
+              "other_ai",
+              "physics_informed_opt"
+            ],
+            "matched_terms": [
+              "active-learning",
+              "data-efficient",
+              "interatomic potential mlip",
+              "learning",
+              "learning interatomic",
+              "machine learning",
+              "machine learning interatomic",
+              "mlip",
+              "potential mlip",
+              "training"
+            ],
+            "score": 10
+          },
+          {
+            "arxiv_id": "2604.15985",
+            "created_ym": "2026-04",
+            "primary_category": "cond-mat.mes-hall",
+            "title": "Machine Learning and Deep Learning in Quantum Materials: Symmetry, Topology, and the Rise of Altermagnets",
+            "matched_groups": [
+              "classic_ml",
+              "gnn",
+              "other_ai",
+              "physics_informed_opt"
+            ],
+            "matched_terms": [
+              "active-learning",
+              "ai",
+              "equivariant",
+              "learning",
+              "machine learning",
+              "ml",
+              "neural",
+              "neural networks",
+              "symmetry-aware"
+            ],
+            "score": 9
+          },
+          {
+            "arxiv_id": "2606.07712",
+            "created_ym": "2026-06",
+            "primary_category": "cond-mat.mtrl-sci",
+            "title": "MatMind: A Structure-Activity Knowledge-Driven Generative Foundation Model for Materials Science",
+            "matched_groups": [
+              "generative",
+              "other_ai",
+              "physics_informed_opt"
+            ],
+            "matched_terms": [
+              "ai-driven",
+              "crystal generation",
+              "learning",
+              "neural",
+              "neural network",
+              "neural networks",
+              "physics-informed",
+              "training"
+            ],
+            "score": 9
+          }
+        ]
+      }
+    ],
+    "other_ai": [
+      {
+        "quarter": "2025-Q3",
+        "matched_papers": 328,
+        "qoq_delta_papers": 60,
+        "representative_papers": [
+          {
+            "arxiv_id": "2509.21647",
+            "created_ym": "2025-09",
+            "primary_category": "cond-mat.mtrl-sci",
+            "title": "Automated Machine Learning Pipeline: Large Language Models-Assisted Automated Dataset Generation for Training Machine-Learned Interatomic Potentials",
+            "matched_groups": [
+              "classic_ml",
+              "mlip",
+              "other_ai"
+            ],
+            "matched_terms": [
+              "interatomic potentials mlips",
+              "learning",
+              "learning interatomic",
+              "learning interatomic potentials",
+              "mace",
+              "machine learning",
+              "machine learning interatomic",
+              "machine-learned",
+              "machine-learned interatomic",
+              "machine-learned interatomic potentials",
+              "mlip",
+              "mlips",
+              "potentials mlips",
+              "training"
+            ],
+            "score": 15
+          },
+          {
+            "arxiv_id": "2508.21663",
+            "created_ym": "2025-08",
+            "primary_category": "cond-mat.mtrl-sci",
+            "title": "Surface Stability Modeling with Universal Machine Learning Interatomic Potentials: A Comprehensive Cleavage Energy Benchmarking Study",
+            "matched_groups": [
+              "classic_ml",
+              "mlip",
+              "other_ai"
+            ],
+            "matched_terms": [
+              "interatomic potentials mlips",
+              "learning",
+              "learning interatomic",
+              "learning interatomic potentials",
+              "machine learning",
+              "machine learning interatomic",
+              "mlips",
+              "potentials mlips",
+              "trained",
+              "training",
+              "umlips",
+              "universal machine learning",
+              "universal mlips"
+            ],
+            "score": 14
+          },
+          {
+            "arxiv_id": "2508.06311",
+            "created_ym": "2025-08",
+            "primary_category": "cond-mat.mtrl-sci",
+            "title": "On-the-Fly Machine Learning of Interatomic Potentials for Elastic Property Modeling in Al-Mg-Zr Solid Solutions",
+            "matched_groups": [
+              "classic_ml",
+              "gnn",
+              "mlip",
+              "other_ai"
+            ],
+            "matched_terms": [
+              "equivariant",
+              "interatomic potentials mlips",
+              "learning",
+              "mace",
+              "machine learning",
+              "machine-learned",
+              "machine-learned interatomic",
+              "machine-learned interatomic potentials",
+              "ml",
+              "mlips",
+              "neural",
+              "neural network",
+              "potentials mlips"
+            ],
+            "score": 13
+          },
+          {
+            "arxiv_id": "2507.02334",
+            "created_ym": "2025-07",
+            "primary_category": "cond-mat.mtrl-sci",
+            "title": "High-Throughput NEB for Li-Ion Conductor Discovery via Fine-Tuned CHGNet Potential",
+            "matched_groups": [
+              "classic_ml",
+              "llm_foundation",
+              "mlip",
+              "other_ai"
+            ],
+            "matched_terms": [
+              "chgnet",
+              "interatomic potentials umlips",
+              "learning",
+              "learning interatomic",
+              "learning interatomic potentials",
+              "machine learning",
+              "machine learning interatomic",
+              "potentials umlips",
+              "pretrained",
+              "training",
+              "umlips",
+              "universal machine learning"
+            ],
+            "score": 12
+          },
+          {
+            "arxiv_id": "2507.21297",
+            "created_ym": "2025-07",
+            "primary_category": "cond-mat.mtrl-sci",
+            "title": "Heterogeneous Ensemble Enables a Universal Uncertainty Metric for Atomistic Foundation Models",
+            "matched_groups": [
+              "classic_ml",
+              "llm_foundation",
+              "mlip",
+              "other_ai"
+            ],
+            "matched_terms": [
+              "interatomic potentials umlips",
+              "learning",
+              "learning interatomic",
+              "learning interatomic potentials",
+              "machine learning",
+              "machine learning interatomic",
+              "potentials umlips",
+              "pretrained",
+              "training",
+              "umlips",
+              "uncertainty-aware",
+              "universal machine learning"
+            ],
+            "score": 12
+          }
+        ]
+      },
+      {
+        "quarter": "2026-Q3",
+        "matched_papers": 414,
+        "qoq_delta_papers": 43,
+        "representative_papers": [
+          {
+            "arxiv_id": "2608.06662",
+            "created_ym": "2026-08",
+            "primary_category": "cond-mat.mtrl-sci",
+            "title": "Cross-Geometry Transferability Assessment of Universal Machine Learning Interatomic Potentials: From Bulk Materials to Atomic Nanowires",
+            "matched_groups": [
+              "classic_ml",
+              "llm_foundation",
+              "mlip",
+              "other_ai"
+            ],
+            "matched_terms": [
+              "interatomic potentials mlips",
+              "learning",
+              "learning interatomic",
+              "learning interatomic potentials",
+              "machine learning",
+              "machine learning interatomic",
+              "machine-learning",
+              "machine-learning interatomic",
+              "machine-learning interatomic potentials",
+              "mlips",
+              "potentials mlips",
+              "pretrained",
+              "training",
+              "universal machine learning",
+              "zero-shot"
+            ],
+            "score": 15
+          },
+          {
+            "arxiv_id": "2608.28100",
+            "created_ym": "2026-08",
+            "primary_category": "cond-mat.mtrl-sci",
+            "title": "uMOF: A Universal Database, Benchmark, and Machine Learning Interatomic Potentials for Metal-Organic Frameworks",
+            "matched_groups": [
+              "classic_ml",
+              "mlip",
+              "other_ai"
+            ],
+            "matched_terms": [
+              "interatomic potentials mlips",
+              "learning",
+              "learning interatomic",
+              "learning interatomic potentials",
+              "mace",
+              "machine learning",
+              "machine learning interatomic",
+              "mlip",
+              "mlips",
+              "potentials mlips",
+              "trained",
+              "training",
+              "universal mlips"
+            ],
+            "score": 13
+          },
+          {
+            "arxiv_id": "2607.07606",
+            "created_ym": "2026-07",
+            "primary_category": "cond-mat.mtrl-sci",
+            "title": "MLIP Studio: An Open Platform for Interactive Benchmarking and Atomistic Simulations Using Machine Learning Interatomic Potentials",
+            "matched_groups": [
+              "classic_ml",
+              "mlip",
+              "other_ai"
+            ],
+            "matched_terms": [
+              "ai",
+              "interatomic potentials mlips",
+              "learning",
+              "learning interatomic",
+              "learning interatomic potentials",
+              "machine learning",
+              "machine learning interatomic",
+              "mlip",
+              "mlips",
+              "potentials mlips",
+              "universal machine learning",
+              "universal mlips"
+            ],
+            "score": 12
+          },
+          {
+            "arxiv_id": "2607.19198",
+            "created_ym": "2026-07",
+            "primary_category": "cond-mat.mtrl-sci",
+            "title": "ATLAS: A Foundation Neural Sampler for Amorphous Materials",
+            "matched_groups": [
+              "classic_ml",
+              "gnn",
+              "mlip",
+              "other_ai",
+              "physics_informed_opt"
+            ],
+            "matched_terms": [
+              "equivariant",
+              "inverse-design",
+              "learning",
+              "learning interatomic",
+              "learning interatomic potentials",
+              "machine learning",
+              "machine learning interatomic",
+              "neural",
+              "neural network",
+              "training",
+              "universal machine learning"
+            ],
+            "score": 12
+          },
+          {
+            "arxiv_id": "2607.22316",
+            "created_ym": "2026-07",
+            "primary_category": "cond-mat.mtrl-sci",
+            "title": "Charge-Density-Wave Phase Transitions in Monolayer 1T-TaS2 from Universal Machine Learning Molecular Dynamics",
+            "matched_groups": [
+              "classic_ml",
+              "mlip",
+              "other_ai"
+            ],
+            "matched_terms": [
+              "interatomic potentials mlips",
+              "learning",
+              "machine learning",
+              "machine-learning",
+              "machine-learning interatomic",
+              "machine-learning interatomic potentials",
+              "mlips",
+              "potentials mlips",
+              "universal machine learning",
+              "universal machine-learning",
+              "universal machine-learning interatomic",
+              "universal mlips"
+            ],
+            "score": 12
+          }
+        ]
+      },
+      {
+        "quarter": "2020-Q4",
+        "matched_papers": 123,
+        "qoq_delta_papers": 41,
+        "representative_papers": [
+          {
+            "arxiv_id": "2010.03675",
+            "created_ym": "2020-10",
+            "primary_category": "cond-mat.mtrl-sci",
+            "title": "Predicting Mechanical Properties from Microstructure Images in Fiber-reinforced Polymers using Convolutional Neural Networks",
+            "matched_groups": [
+              "classic_ml",
+              "other_ai"
+            ],
+            "matched_terms": [
+              "learning",
+              "machine learning",
+              "ml",
+              "neural",
+              "neural network",
+              "neural networks",
+              "trained"
+            ],
+            "score": 8
+          },
+          {
+            "arxiv_id": "2010.04905",
+            "created_ym": "2020-10",
+            "primary_category": "cond-mat.mtrl-sci",
+            "title": "Accelerating Finite-temperature Kohn-Sham Density Functional Theory with Deep Neural Networks",
+            "matched_groups": [
+              "classic_ml",
+              "other_ai"
+            ],
+            "matched_terms": [
+              "learning",
+              "machine learning",
+              "machine-learning",
+              "ml",
+              "neural",
+              "neural networks"
+            ],
+            "score": 7
+          },
+          {
+            "arxiv_id": "2011.10883",
+            "created_ym": "2020-11",
+            "primary_category": "cond-mat.mtrl-sci",
+            "title": "Supervised deep learning prediction of the formation enthalpy of the full set of configurations in complex phases: the $σ-$phase as an example",
+            "matched_groups": [
+              "classic_ml",
+              "other_ai"
+            ],
+            "matched_terms": [
+              "learning",
+              "machine learning",
+              "ml",
+              "neural",
+              "neural network",
+              "training"
+            ],
+            "score": 7
+          },
+          {
+            "arxiv_id": "2012.01478",
+            "created_ym": "2020-12",
+            "primary_category": "cond-mat.mtrl-sci",
+            "title": "Leveraging Uncertainty from Deep Learning for Trustworthy Materials Discovery Workflows",
+            "matched_groups": [
+              "classic_ml",
+              "other_ai"
+            ],
+            "matched_terms": [
+              "learning",
+              "machine learning",
+              "neural",
+              "neural networks",
+              "training",
+              "uncertainty-aware"
+            ],
+            "score": 7
+          },
+          {
+            "arxiv_id": "2012.07578",
+            "created_ym": "2020-12",
+            "primary_category": "cond-mat.mtrl-sci",
+            "title": "Thermal conductivity of h-BN monolayers using machine learning interatomic potential",
+            "matched_groups": [
+              "classic_ml",
+              "mlip",
+              "other_ai"
+            ],
+            "matched_terms": [
+              "interatomic potential mlip",
+              "learning",
+              "learning interatomic",
+              "machine learning",
+              "machine learning interatomic",
+              "mlip",
+              "potential mlip"
+            ],
+            "score": 7
+          }
+        ]
+      }
+    ]
+  }
+}
