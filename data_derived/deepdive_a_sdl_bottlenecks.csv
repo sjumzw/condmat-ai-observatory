@@ -1,0 +1,8 @@
+category_id,label,papers,share_pct,bullets,sample_arxiv_ids
+B2_characterization_latency_and_proxy_noise,"Characterization Latency, Missing Contrast, Proxy Mismatch & Signal/Fitting Noise",42,51.2,55,2611.39849; 2611.36623; 2610.19404; 2609.29344; 2609.04015; 2608.19280; 2608.17742; 2607.24467
+B4_combinatorial_space_small_budget_and_surrogate_ood,"Combinatorial Space Explosion, Small-Budget Cold Start & Surrogate/Benchmark Gaps",41,50.0,56,2612.11787; 2611.01277; 2610.35535; 2610.19404; 2609.29344; 2609.18598; 2607.24467; 2606.13859
+B1_phase_kinetics_and_synthesis_physics,"Phase Purity, Kinetic Accessibility, Non-Equilibrium Growth & Interfacial Chemistry",38,46.3,79,2612.11787; 2611.39849; 2611.36623; 2610.35535; 2610.19404; 2609.29344; 2608.17742; 2605.18033
+B3_hardware_transfer_vacuum_and_serial_throughput,"Hardware Reliability, Robotic/Vacuum Transfer, Fluid/Powder Handling & Serial Cycle-Time Limits",35,42.7,49,2612.11787; 2611.39849; 2611.36623; 2609.29344; 2609.26661; 2608.19280; 2608.17742; 2608.08647
+B5_hidden_variables_ambient_and_manual_steps,"Hidden Uncontrolled Parameters, Ambient/Precursor Drift & Residual Manual Steps",35,42.7,50,2612.11787; 2611.01277; 2609.29344; 2609.18598; 2608.19280; 2608.17742; 2608.08647; 2607.24467
+B6_llm_agent_bias_and_guardrails,"LLM/Agent Confirmation Bias, Unverifiable Hypotheses, Session Limits & Guardrails",10,12.2,16,2611.36623; 2609.26661; 2609.18598; 2605.20242; 2604.11957; 2602.20669; 2511.11558; 2509.00098
+B7_device_integration_scaleup_and_durability,"Powder-to-Device Integration, Scale-Up Economics & Operational Durability",10,12.2,12,2609.29344; 2609.26661; 2606.13859; 2605.20242; 2605.00868; 2603.20858; 2511.16930; 2510.22121
