@@ -7,6 +7,7 @@ Detailed LLM system prompts are intentionally kept external (`private_*.txt`, ex
 2. **Stage 5b (`private_stage5b_7fields_prompt.txt`):** Extracts 7 grounded evidence fields (problem, validation level, dataset scale, compute cost, baselines, author-stated limitations, code/data availability) plus bottleneck tags from 3 full-text blocks.
 3. **Stage 6a Triage (`private_stage6a_sdl_triage_prompt.txt`):** Triages closed-loop / self-driving synthesis candidates into wet-lab autonomous SDL, human-in-the-loop BO, in-silico replay, review/perspective, or non-synthesis false positives.
 4. **Stage 6a 6-Field SDL Audit (`private_stage6a_sdl_6fields_prompt.txt`):** Extracts 6 wet-lab SDL fields (execution mode, trial budget, characterization feedback, physics prior integration, synthesis failure bottlenecks, and protocol/negative-data openness) paired with short verbatim quotes.
+5. **Stage 6b 6-Field Whitespace & CS-Flow Audit (`private_stage6b_6fields_prompt.txt`):** Extracts 6 structured fields (physics depth/role, validation level, physical barrier tags, CS method adaptation, code/data availability, and limitations) paired with short verbatim quotes across quantum whitespace, inbound `cs.*`, and battery control cohorts.
 
 ## Simplified Structured Output Example (1 Record)
 
@@ -34,3 +35,4 @@ To run the LLM stages locally against an OpenAI-compatible server, place your cu
 - `scripts/prompts/private_stage5b_7fields_prompt.txt`
 - `scripts/prompts/private_stage6a_sdl_triage_prompt.txt`
 - `scripts/prompts/private_stage6a_sdl_6fields_prompt.txt`
+- `scripts/prompts/private_stage6b_6fields_prompt.txt`

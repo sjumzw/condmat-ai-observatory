@@ -1,0 +1,32 @@
+{
+  "pipeline_started_at": "2026-12-12T14:46:02",
+  "pipeline_ended_at": "2026-12-12T20:42:52",
+  "total_targets": 832,
+  "fetch": {
+    "started_at": "2026-12-12T14:46:02",
+    "ended_at": "2026-12-12T16:02:14",
+    "duration_sec": 4572.5,
+    "reused_cached": 15,
+    "newly_fetched": 817,
+    "ok_count": 825,
+    "html_count": 652,
+    "pdf_count": 173,
+    "failed_count": 7
+  },
+  "qwen4_extraction": {
+    "started_at": "2026-12-12T16:02:14",
+    "ended_at": "2026-12-12T20:42:52",
+    "duration_sec": 16837.8,
+    "newly_processed": 821,
+    "total_extracted": 821,
+    "failed_now": 4,
+    "sec_per_paper": 20.51
+  },
+  "ssd_free_gib": {
+    "before": 80.98,
+    "after_fetch": 81.16,
+    "after_extract": 81.1,
+    "final": 81.1
+  },
+  "carbon_brief_bytes": 24323
+}
