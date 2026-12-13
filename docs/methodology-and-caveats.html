@@ -384,15 +384,66 @@ footer.site-footer {
   justify-content: space-between;
   gap: 10px;
 }
+
+/* v0.4 two-group navigation & 3-column footer */
+nav.nav-groups { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+nav.nav-groups > a, nav.nav-groups details > summary {
+  color: var(--muted); font-size: 0.84rem; font-weight: 500;
+  padding: 5px 11px; border-radius: 999px; border: 1px solid transparent;
+  cursor: pointer; list-style: none; user-select: none;
+}
+nav.nav-groups details > summary::-webkit-details-marker { display: none; }
+nav.nav-groups > a:hover, nav.nav-groups details > summary:hover {
+  background: var(--soft); color: var(--ink); text-decoration: none;
+}
+nav.nav-groups > a.active, nav.nav-groups details.active > summary {
+  background: var(--ink); color: #fff;
+}
+nav.nav-groups details { position: relative; }
+nav.nav-groups details .drop-menu {
+  position: absolute; top: calc(100% + 6px); left: 0; min-width: 245px;
+  background: var(--card); border: 1px solid var(--line); border-radius: 12px;
+  box-shadow: 0 10px 26px rgba(15,23,42,0.10); padding: 6px; z-index: 50;
+  display: flex; flex-direction: column; gap: 2px;
+}
+nav.nav-groups details .drop-menu a {
+  padding: 7px 10px; border-radius: 8px; color: var(--ink); font-size: 0.83rem; font-weight: 500;
+}
+nav.nav-groups details .drop-menu a:hover { background: var(--soft); text-decoration: none; }
+nav.nav-groups details .drop-menu a.active { background: var(--accent-soft); color: var(--accent); font-weight: 700; }
+.subnav { background: var(--soft); border-bottom: 1px solid var(--line); }
+.subnav-inner { max-width: 1140px; margin: 0 auto; padding: 7px 20px; display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.subnav-label { font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: var(--subtle); margin-right: 4px; }
+.subnav a { font-size: 0.81rem; color: var(--muted); padding: 3px 10px; border-radius: 999px; }
+.subnav a:hover { background: #fff; color: var(--ink); text-decoration: none; }
+.subnav a.active { background: var(--accent); color: #fff; font-weight: 600; }
+footer.site-footer { border-top: 1px solid var(--line); background: #fff; margin-top: 40px; padding: 28px 20px; }
+.footer-inner { max-width: 1140px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 20px; font-size: 0.82rem; color: var(--muted); }
+.footer-col h4 { margin: 0 0 8px; font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--ink); }
+.footer-col ul { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 5px; }
+.footer-col a { color: var(--muted); }
+
 </style>
 </head>
 <body>
 <div class="topbar">
   <div class="topbar-inner">
-    <a class="brand" href="index.html">Condensed Matter <span>AI Observatory</span></a>
-    <nav class="nav-links" aria-label="Primary navigation"><a href="index.html" class="">Overview</a><a href="part1-macro-map.html" class="">Part 1: 10-Year Map</a><a href="part2-recent-pulse.html" class="">Part 2: Recent Pulse</a><a href="part3-fulltext-evidence.html" class="">Part 3: Full-Text Audit</a><a href="deepdive-sdl.html" class="">Deep-Dive: SDL (82)</a><a href="deepdive-whitespace-csflow.html" class="">Deep-Dive: Whitespace &amp; CS (821)</a><a href="methodology-and-caveats.html" class="active">Methodology & Caveats</a></nav>
+    <a class="brand" href="index.html">Physics <span>AI Observatory</span></a>
+    <nav class="nav-groups" aria-label="Primary navigation">
+      <a href="index.html" class="">Overview</a>
+      <details class="">
+        <summary>cond-mat Series &#9662;</summary>
+        <div class="drop-menu"><a href="part1-macro-map.html" class="">Part 1: Macro Map</a><a href="part2-recent-pulse.html" class="">Part 2: Recent Pulse</a><a href="part3-fulltext-evidence.html" class="">Part 3: Full-Text Audit</a><a href="deepdive-sdl.html" class="">Deep-Dive A: SDL (82)</a><a href="deepdive-whitespace-csflow.html" class="">Deep-Dive B: Whitespace &amp; CS (821)</a></div>
+      </details>
+      <details class="">
+        <summary>Cross-Domain Physics &#9662;</summary>
+        <div class="drop-menu"><a href="cross4-physics-map.html" class="">4-Domain Synthesis</a><a href="deepdive-app-ph.html" class="">Applied Physics (787)</a><a href="deepdive-optics.html" class="">Optics &amp; Photonics (792)</a><a href="deepdive-quant-ph.html" class="">Quantum Physics (794)</a></div>
+      </details>
+      <a href="methodology-and-caveats.html" class="active">Methodology &amp; Caveats</a>
+    </nav>
   </div>
 </div>
+
 <main class="wrap">
 
 <header class="hero">
@@ -478,9 +529,51 @@ footer.site-footer {
 </section>
 
 <footer class="site-footer">
-  <div><strong>Condensed Matter AI Observatory</strong> (`cond-mat × AI`, 2016–2026) &middot; Code: MIT &middot; Derived Data &amp; Reports: CC BY 4.0</div>
-  <div>Thank you to arXiv for use of its open access interoperability.</div>
+  <div class="footer-inner">
+    <div class="footer-col">
+      <h4>cond-mat Series</h4>
+      <ul><li><a href="part1-macro-map.html">Part 1: Macro Map</a></li><li><a href="part2-recent-pulse.html">Part 2: Recent Pulse</a></li><li><a href="part3-fulltext-evidence.html">Part 3: Full-Text Audit</a></li><li><a href="deepdive-sdl.html">Deep-Dive A: SDL (82)</a></li><li><a href="deepdive-whitespace-csflow.html">Deep-Dive B: Whitespace &amp; CS (821)</a></li></ul>
+    </div>
+    <div class="footer-col">
+      <h4>Cross-Domain Physics</h4>
+      <ul><li><a href="cross4-physics-map.html">4-Domain Synthesis</a></li><li><a href="deepdive-app-ph.html">Applied Physics (787)</a></li><li><a href="deepdive-optics.html">Optics &amp; Photonics (792)</a></li><li><a href="deepdive-quant-ph.html">Quantum Physics (794)</a></li></ul>
+    </div>
+    <div class="footer-col">
+      <h4>Observatory &amp; Methods</h4>
+      <ul>
+        <li><a href="index.html">Overview Directory</a></li>
+        <li><a href="methodology-and-caveats.html">Methodology, Benchmarks &amp; Caveats</a></li>
+        <li style="margin-top:6px;color:var(--subtle);">Non-monetized personal research observatory. Self-contained static HTML (0 external CDNs).</li>
+      </ul>
+    </div>
+  </div>
 </footer>
+<!-- v0.4-methodology-benchmarks -->
+<section class="card">
+  <div class="eyebrow">v0.4 Expansion &middot; Phase A &amp; 3-Domain Full-Text Benchmarks</div>
+  <h2>Cross-Domain Physics Pipeline Benchmarks, Schema Comparability &amp; URL Policy</h2>
+  <p class="sec-desc">All v0.4 harvests and extractions ran locally on a single machine (polite 4.0s OAI-PMH / 4.5s full-text intervals, single local Qwen4-35B-A3B server, zero external APIs).</p>
+  <div style="overflow-x:auto;margin-bottom:16px;">
+    <table>
+      <thead><tr><th>Stage / Domain</th><th class="num">Targets / Scanned</th><th class="num">Kept / Extracted</th><th class="num">HTML / PDF / Fail</th><th class="num">Duration</th><th class="num">SSD Free</th></tr></thead>
+      <tbody>
+        <tr><td>Phase A OAI: <code>physics:quant-ph</code></td><td class="num">129,935 (100 pp)</td><td class="num">129,935</td><td class="num">&mdash;</td><td class="num">522.8 s</td><td class="num">81.10 &rarr; 80.65 GiB</td></tr>
+        <tr><td>Phase A OAI: <code>physics:physics</code> (filtered)</td><td class="num">237,913 (184 pp)</td><td class="num">63,784</td><td class="num">&mdash;</td><td class="num">1,534.6 s</td><td class="num">(355,392 union)</td></tr>
+        <tr><td>Phase A Vocab Normalization (Qwen4)</td><td class="num">2,500 new terms</td><td class="num">6,973 merged</td><td class="num">128 AI / 2,166 phys</td><td class="num">1,898.4 s</td><td class="num">&mdash;</td></tr>
+        <tr><td>Deep-Dive: <code>physics.app-ph</code> (30.7% prim)</td><td class="num">800</td><td class="num">787 (3 LLM fail)</td><td class="num">490 / 300 / 10</td><td class="num">14,388.1 s (18.28 s/p)</td><td class="num">80.62 &rarr; 79.79 GiB</td></tr>
+        <tr><td>Deep-Dive: <code>physics.optics</code> (100% prim)</td><td class="num">800</td><td class="num">792 (3 LLM fail)</td><td class="num">480 / 315 / 5</td><td class="num">14,327.5 s (18.09 s/p)</td><td class="num">79.79 &rarr; 79.75 GiB</td></tr>
+        <tr><td>Deep-Dive: <code>quant-ph</code> (100% prim)</td><td class="num">800</td><td class="num">794 (3 LLM fail)</td><td class="num">755 / 42 / 3</td><td class="num">15,135.5 s (19.06 s/p)</td><td class="num">79.75 &rarr; 79.07 GiB</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <h3>Schema Comparability &amp; Public URL Sanitization Policy</h3>
+  <ul style="font-size:0.88rem;color:var(--muted);padding-left:20px;">
+    <li><strong>No Denominator Conflation:</strong> <code>cond-mat</code> Track B used a 3-cohort targeted design (<code>quantum_whitespace</code>, <code>inbound_cs_ai</code>, <code>control_batteries</code>) and is never plotted on the same full-text axis as the 3-domain stratified 2025–2026* samples.</li>
+    <li><strong>3-Tier URL Hygiene:</strong> Boilerplate links (LaTeXML, arXiv feedback, ORCID, Creative Commons) are stripped (Tier 0). Third-party frameworks, base models, vendor SDKs, external benchmark datasets, and upstream PRs (e.g., <code>jax-ml/jax</code>, <code>pytorch-image-models</code>, <code>keras-tuner</code>, <code>Qwen3-30B</code>, <code>NVIDIA/cuda-quantum</code>, <code>pasqal-io/emulators</code>, <code>qiskit-machine-learning/pull/1041</code>) are moved to <code>reference_urls</code> (Tier 1) and never counted as author code repositories (Tier 2).</li>
+    <li><strong>Schema Anomalies Disclosed:</strong> <code>physics_solver_benchmark</code> was selected only once per domain (routed into <code>simulation_only</code>); <code>ai_method_adaptation = not_stated</code> is 34.1% in <code>app-ph</code>, 21.3% in <code>optics</code>, and 14.1% in <code>quant-ph</code>.</li>
+  </ul>
+</section>
+
 </main>
 
 </body>

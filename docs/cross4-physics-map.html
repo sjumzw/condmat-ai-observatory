@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>4-Domain Physics Synthesis — Physics AI Observatory</title>
+<style>
+:root {
+  --bg: #f8fafc;
+  --card: #ffffff;
+  --ink: #0f172a;
+  --muted: #475569;
+  --subtle: #64748b;
+  --line: #e2e8f0;
+  --soft: #f1f5f9;
+  --accent: #2563eb;
+  --accent-soft: #eff6ff;
+  --warm: #dc2626;
+  --warm-soft: #fef2f2;
+  --green: #059669;
+  --green-soft: #ecfdf5;
+  --amber: #b45309;
+  --amber-soft: #fffbeb;
+  --violet: #7c3aed;
+  --violet-soft: #f5f3ff;
+  --teal: #0d9488;
+  --teal-soft: #f0fdfa;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  background: var(--bg);
+  color: var(--ink);
+  line-height: 1.62;
+  font-size: 15px;
+}
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+code, pre { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
+code { background: var(--soft); padding: 1px 5px; border-radius: 4px; font-size: 0.86em; }
+.topbar {
+  position: sticky; top: 0; z-index: 40;
+  background: rgba(255,255,255,0.96); backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--line);
+}
+.topbar-inner {
+  max-width: 1140px; margin: 0 auto; padding: 10px 20px;
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
+}
+.brand { font-weight: 700; color: var(--ink); font-size: 0.96rem; letter-spacing: -0.01em; }
+.brand span { color: var(--accent); }
+nav.nav-groups { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+nav.nav-groups > a, nav.nav-groups details > summary {
+  color: var(--muted); font-size: 0.84rem; font-weight: 500;
+  padding: 5px 11px; border-radius: 999px; border: 1px solid transparent;
+  cursor: pointer; list-style: none; user-select: none;
+}
+nav.nav-groups details > summary::-webkit-details-marker { display: none; }
+nav.nav-groups > a:hover, nav.nav-groups details > summary:hover {
+  background: var(--soft); color: var(--ink); text-decoration: none;
+}
+nav.nav-groups > a.active, nav.nav-groups details.active > summary {
+  background: var(--ink); color: #fff;
+}
+nav.nav-groups details { position: relative; }
+nav.nav-groups details .drop-menu {
+  position: absolute; top: calc(100% + 6px); left: 0; min-width: 245px;
+  background: var(--card); border: 1px solid var(--line); border-radius: 12px;
+  box-shadow: 0 10px 26px rgba(15,23,42,0.10); padding: 6px; z-index: 50;
+  display: flex; flex-direction: column; gap: 2px;
+}
+nav.nav-groups details .drop-menu a {
+  padding: 7px 10px; border-radius: 8px; color: var(--ink); font-size: 0.83rem; font-weight: 500;
+}
+nav.nav-groups details .drop-menu a:hover { background: var(--soft); text-decoration: none; }
+nav.nav-groups details .drop-menu a.active { background: var(--accent-soft); color: var(--accent); font-weight: 700; }
+.subnav {
+  background: var(--soft); border-bottom: 1px solid var(--line);
+}
+.subnav-inner {
+  max-width: 1140px; margin: 0 auto; padding: 7px 20px;
+  display: flex; flex-wrap: wrap; align-items: center; gap: 6px;
+}
+.subnav-label { font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: var(--subtle); margin-right: 4px; }
+.subnav a {
+  font-size: 0.81rem; color: var(--muted); padding: 3px 10px; border-radius: 999px;
+}
+.subnav a:hover { background: #fff; color: var(--ink); text-decoration: none; }
+.subnav a.active { background: var(--accent); color: #fff; font-weight: 600; }
+.wrap { max-width: 1140px; margin: 0 auto; padding: 28px 20px 64px; }
+header.hero { margin-bottom: 22px; }
+.eyebrow {
+  display: inline-block; font-size: 0.74rem; font-weight: 700;
+  text-transform: uppercase; letter-spacing: 0.06em;
+  color: var(--accent); background: var(--accent-soft);
+  padding: 3px 10px; border-radius: 999px; margin-bottom: 10px;
+}
+h1 { font-size: 1.78rem; line-height: 1.25; margin: 0 0 8px; letter-spacing: -0.02em; }
+h2 { font-size: 1.2rem; margin: 0 0 8px; letter-spacing: -0.01em; }
+h3 { font-size: 1.0rem; margin: 12px 0 6px; }
+.lead { color: var(--muted); font-size: 0.95rem; margin: 0; max-width: 920px; }
+.kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin: 20px 0 24px; }
+.kpi { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 15px 17px; }
+.kpi .k-label { font-size: 0.78rem; color: var(--muted); font-weight: 500; }
+.kpi .k-val { font-size: 1.52rem; font-weight: 800; margin: 4px 0 3px; font-variant-numeric: tabular-nums; }
+.kpi .k-sub { font-size: 0.78rem; color: var(--subtle); }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 20px 22px; margin-bottom: 20px; }
+.sec-desc { color: var(--muted); font-size: 0.88rem; margin: 0 0 14px; }
+.notice {
+  background: var(--amber-soft); border: 1px solid #fde68a; border-left: 4px solid var(--amber);
+  border-radius: 10px; padding: 12px 15px; font-size: 0.86rem; color: #78350f; margin-bottom: 18px;
+}
+.caveat-box {
+  background: var(--soft); border: 1px solid var(--line); border-radius: 12px; padding: 16px 18px;
+  font-size: 0.86rem; color: var(--muted);
+}
+.caveat-box ul { margin: 6px 0 0; padding-left: 18px; }
+.caveat-box li { margin-bottom: 6px; }
+.grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 16px; }
+.grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 14px; }
+.subcard { background: var(--bg); border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; }
+.badge {
+  display: inline-block; font-size: 0.72rem; font-weight: 700; padding: 2px 8px;
+  border-radius: 999px; background: var(--soft); color: var(--muted); margin-right: 4px;
+}
+.badge.blue { background: var(--accent-soft); color: var(--accent); }
+.badge.green { background: var(--green-soft); color: var(--green); }
+.badge.amber { background: var(--amber-soft); color: var(--amber); }
+.badge.violet { background: var(--violet-soft); color: var(--violet); }
+.badge.warm { background: var(--warm-soft); color: var(--warm); }
+.badge.teal { background: var(--teal-soft); color: var(--teal); }
+table { width: 100%; border-collapse: collapse; font-size: 0.84rem; }
+th, td { padding: 8px 10px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+th { font-size: 0.76rem; text-transform: uppercase; letter-spacing: 0.04em; color: var(--subtle); background: var(--bg); }
+td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
+.svg-wrap { width: 100%; overflow-x: auto; }
+.svg-wrap svg { display: block; max-width: 100%; height: auto; }
+.spotlight-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(330px, 1fr)); gap: 14px; }
+.spot-card { background: var(--bg); border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; display: flex; flex-direction: column; gap: 6px; }
+.spot-title { font-weight: 700; font-size: 0.92rem; color: var(--ink); line-height: 1.35; }
+.spot-quote { font-size: 0.82rem; color: var(--muted); font-style: italic; border-left: 3px solid var(--line); padding-left: 10px; margin: 4px 0; }
+.controls { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; align-items: center; }
+.controls input, .controls select {
+  padding: 7px 10px; border: 1px solid var(--line); border-radius: 8px;
+  font-size: 0.83rem; background: #fff; color: var(--ink);
+}
+.controls input { min-width: 220px; flex: 1; }
+.exp-meta { font-size: 0.82rem; color: var(--subtle); margin-bottom: 10px; }
+.exp-list { display: grid; grid-template-columns: 1fr; gap: 10px; }
+.exp-item { background: var(--bg); border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; }
+.exp-pager { display: flex; gap: 8px; align-items: center; margin-top: 12px; font-size: 0.83rem; }
+.exp-pager button {
+  padding: 5px 12px; border: 1px solid var(--line); background: #fff; border-radius: 8px;
+  cursor: pointer; font-size: 0.82rem;
+}
+.exp-pager button:disabled { opacity: 0.45; cursor: default; }
+footer.site-footer {
+  border-top: 1px solid var(--line); background: #fff; margin-top: 40px; padding: 28px 20px;
+}
+.footer-inner {
+  max-width: 1140px; margin: 0 auto;
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 20px;
+  font-size: 0.82rem; color: var(--muted);
+}
+.footer-col h4 { margin: 0 0 8px; font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--ink); }
+.footer-col ul { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 5px; }
+.footer-col a { color: var(--muted); }
+.footer-col a:hover { color: var(--accent); }
+</style>
+</head>
+<body>
+<div class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="index.html">Physics <span>AI Observatory</span></a>
+    <nav class="nav-groups" aria-label="Primary navigation">
+      <a href="index.html" class="">Overview</a>
+      <details class="">
+        <summary>cond-mat Series &#9662;</summary>
+        <div class="drop-menu"><a href="part1-macro-map.html" class="">Part 1: Macro Map</a><a href="part2-recent-pulse.html" class="">Part 2: Recent Pulse</a><a href="part3-fulltext-evidence.html" class="">Part 3: Full-Text Audit</a><a href="deepdive-sdl.html" class="">Deep-Dive A: SDL (82)</a><a href="deepdive-whitespace-csflow.html" class="">Deep-Dive B: Whitespace &amp; CS (821)</a></div>
+      </details>
+      <details class="active">
+        <summary>Cross-Domain Physics &#9662;</summary>
+        <div class="drop-menu"><a href="cross4-physics-map.html" class="active">4-Domain Synthesis</a><a href="deepdive-app-ph.html" class="">Applied Physics (787)</a><a href="deepdive-optics.html" class="">Optics &amp; Photonics (792)</a><a href="deepdive-quant-ph.html" class="">Quantum Physics (794)</a></div>
+      </details>
+      <a href="methodology-and-caveats.html" class="">Methodology &amp; Caveats</a>
+    </nav>
+  </div>
+</div>
+<div class="subnav"><div class="subnav-inner"><span class="subnav-label">Cross-Domain Physics:</span><a href="cross4-physics-map.html" class="active">4-Domain Synthesis</a><a href="deepdive-app-ph.html" class="">Applied Physics (787)</a><a href="deepdive-optics.html" class="">Optics &amp; Photonics (792)</a><a href="deepdive-quant-ph.html" class="">Quantum Physics (794)</a></div></div>
+<main class="wrap">
+  <header class="hero">
+    <div class="eyebrow">Cross-Domain Physics &middot; 4-Domain Synthesis (2016–2026*)</div>
+    <h1>AI Penetration vs. Physical Grounding Across Four Physics Domains</h1>
+    <p class="lead">
+      Macro AI adoption and physical-world grounding move in opposite directions across physics.
+      <code>quant-ph</code> leads abstract-level AI penetration (<strong>21.98%</strong> in 2026*) and <code>cs.*</code> cross-listing (<strong>13.99%</strong>),
+      yet full-text auditing reveals <strong>77.0%</strong> of its recent AI papers rely solely on simulations or toy benchmarks.
+      Conversely, <code>physics.optics</code> (<strong>14.76%</strong> macro AI) and <code>physics.app-ph</code> (<strong>15.49%</strong>) achieve nearly
+      <strong>3&times; higher physical-hardware validation</strong> (<strong>58.3%</strong> and <strong>56.3%</strong> vs. <strong>20.2%</strong>).
+    </p>
+  </header>
+
+  <div class="kpis">
+    <div class="kpi">
+      <div class="k-label">4-Domain Macro Corpus (2016–2026*)</div>
+      <div class="k-val">355,392</div>
+      <div class="k-sub">Deduplicated arXiv union across 4 domains (shared 6,973-term vocab)</div>
+    </div>
+    <div class="kpi">
+      <div class="k-label">2026* Macro AI Spread</div>
+      <div class="k-val">13.0% &rarr; 22.0%</div>
+      <div class="k-sub"><code>cond-mat</code> 13.04% &middot; <code>optics</code> 14.76% &middot; <code>app-ph</code> 15.49% &middot; <code>quant-ph</code> 21.98%</div>
+    </div>
+    <div class="kpi">
+      <div class="k-label">3-Domain Full-Text Yield (2025–2026*)</div>
+      <div class="k-val">2,373 / 2,400</div>
+      <div class="k-sub">98.9% extracted (<code>app-ph</code> 787, <code>optics</code> 792, <code>quant-ph</code> 794)</div>
+    </div>
+    <div class="kpi">
+      <div class="k-label">Hardware-Grounding Gap</div>
+      <div class="k-val">58.3% vs. 20.2%</div>
+      <div class="k-sub"><code>optics</code> (58.3%) &amp; <code>app-ph</code> (56.3%) vs. <code>quant-ph</code> (20.2% hw/mixed)</div>
+    </div>
+  </div>
+
+  <section class="card">
+    <h2>Part A &middot; 10-Year Macro AI Penetration &amp; Method Fingerprint (4 Domains)</h2>
+    <p class="sec-desc">All four primary domains scored under the identical 6,973-term normalized vocabulary (<code>cond-mat</code> excludes <code>cond-mat.dis-nn</code>). <code>physics.app-ph</code> was established on arXiv in late 2016/2017 (0.0% in 2016).</p>
+    <div class="grid-2">
+      <div>
+        <h3>1. Annual AI Penetration Trajectory (2016–2026*)</h3>
+        <div class="svg-wrap"><svg id="chart-macro-lines" viewBox="0 0 540 240" role="img" aria-label="4-domain 10-year AI penetration trajectories"></svg></div>
+      </div>
+      <div>
+        <h3>2. 2026* AI Method Fingerprint (% of AI Papers, 6 Core Buckets)</h3>
+        <div class="svg-wrap"><svg id="chart-method-bars" viewBox="0 0 540 240" role="img" aria-label="2026 AI method fingerprint across 4 domains"></svg></div>
+        <p style="font-size:0.78rem;color:var(--subtle);margin:4px 0 0;">Multi-label shares; residual AI papers match generic <code>other_ai</code> terms (hence sums &lt; 100%). <code>mlip</code> is uniquely dominant in <code>cond-mat</code> (20.7%), whereas <code>physics_informed_opt</code> leads specialized methods in <code>quant-ph</code> (25.7%), <code>app-ph</code> (23.6%), and <code>optics</code> (16.6%).</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>3. Pairwise Cross-List Intersection Matrix (355,392 Union)</h2>
+    <p class="sec-desc">Physics-to-physics cross-list bridges carry low AI rates (4.3%–9.1%), whereas every <code>cs.*</code> cross-list bridge jumps to 42.8%–66.9% AI.</p>
+    <div style="overflow-x:auto;"><table id="tbl-intersections"></table></div>
+  </section>
+
+  <section class="card">
+    <h2>Part B &middot; 3-Domain Unified Full-Text Evidence Contrast (2,373 Papers)</h2>
+    <div class="notice">
+      <strong>Comparability Boundary:</strong> The charts below compare <em>only</em> the 3 domains evaluated under the unified 800-paper 2025–2026* stratified schema (<code>app-ph</code> n=787, <code>optics</code> n=792, <code>quant-ph</code> n=794). Existing <code>cond-mat</code> Track B used a 3-cohort targeted design and is intentionally excluded from these axes to avoid conflating denominators. Note also that <code>app-ph</code> comprises 242 primary + 545 cross-listed top-up papers (30.7% / 69.3% of extracted), with ~94 papers overlapping the <code>optics</code>/<code>cond-mat</code> cache.
+    </div>
+    <div class="grid-2">
+      <div>
+        <h3>4. Validation Depth (Hardware vs. Simulation/Toy)</h3>
+        <div class="svg-wrap"><svg id="chart-ft-val" viewBox="0 0 520 200"></svg></div>
+      </div>
+      <div>
+        <h3>5. Physical &amp; Engineering Barriers (% Citing Tag)</h3>
+        <div class="svg-wrap"><svg id="chart-ft-bar" viewBox="0 0 520 200"></svg></div>
+      </div>
+    </div>
+    <div class="grid-2" style="margin-top:16px;">
+      <div>
+        <h3>6. Openness Culture (Raw LLM Status)</h3>
+        <div class="svg-wrap"><svg id="chart-ft-open" viewBox="0 0 520 190"></svg></div>
+      </div>
+      <div>
+        <h3>7. The CS Cross-List Effect (Hardware+Mixed Validation %)</h3>
+        <div class="svg-wrap"><svg id="chart-ft-cs" viewBox="0 0 520 190"></svg></div>
+        <p style="font-size:0.78rem;color:var(--subtle);margin:4px 0 0;"><code>cs.*</code> cross-listing cuts hardware validation by <strong>-19.7 pp</strong> in <code>app-ph</code> and <strong>-6.9 pp</strong> in <code>optics</code>, but shows near-total symmetry (<strong>+1.8 pp</strong>) in <code>quant-ph</code>.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>Explore Each Domain Deep-Dive</h2>
+    <div class="grid-3">
+      <div class="subcard">
+        <span class="badge blue">app-ph &middot; n = 787</span>
+        <h3>Applied Physics</h3>
+        <p style="font-size:0.85rem;color:var(--muted);">56.3% hardware/mixed validated, highest experimental data scarcity (30.7%), and the steepest CS cross-list validation divide (-19.7 pp).</p>
+        <a href="deepdive-app-ph.html"><strong>Open Applied Physics Deep-Dive &rarr;</strong></a>
+      </div>
+      <div class="subcard">
+        <span class="badge teal">optics &middot; n = 792</span>
+        <h3>Optics &amp; Photonics</h3>
+        <p style="font-size:0.85rem;color:var(--muted);">58.3% hardware/mixed validated (highest), 37.2% fabrication-tolerance barrier, and an entrenched 19.1% <code>upon_request</code> publication culture.</p>
+        <a href="deepdive-optics.html"><strong>Open Optics Deep-Dive &rarr;</strong></a>
+      </div>
+      <div class="subcard">
+        <span class="badge violet">quant-ph &middot; n = 794</span>
+        <h3>Quantum Physics</h3>
+        <p style="font-size:0.85rem;color:var(--muted);">77.0% simulation/toy-only, 72.2% scalability barrier, 35.5% raw open code (highest), and near-total <code>with_cs</code> &approx; <code>without_cs</code> symmetry.</p>
+        <a href="deepdive-quant-ph.html"><strong>Open Quantum Physics Deep-Dive &rarr;</strong></a>
+      </div>
+    </div>
+  </section>
+
+  <div class="caveat-box">
+    <strong>Methodological Caveats:</strong>
+    <ul>
+      <li><strong>No Denominator Conflation:</strong> <code>cond-mat</code> Track B is excluded from Part B full-text charts because its 3-cohort targeted design is not comparable to the 3-domain stratified 2025–2026* samples.</li>
+      <li><strong><code>app-ph</code> Sample Composition:</strong> Because <code>physics.app-ph</code> had only 244 primary 2025–2026* AI papers, 556 cross-listed <code>has_app_ph</code> papers were added to reach 800 targets (yielding 242 primary + 545 cross-listed extracted).</li>
+      <li><strong>Lexical vs. Functional AI Duality:</strong> Macro AI rates include both AI-for-physics and physics-as-AI-substrate (optical neural networks in <code>optics</code>; QML/QNNs in <code>quant-ph</code>).</li>
+      <li><strong>Partial Quarter:</strong> <code>2026-Q4*</code> reflects submissions harvested through 2026-12-12.</li>
+    </ul>
+  </div>
+</main>
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-col">
+      <h4>cond-mat Series</h4>
+      <ul><li><a href="part1-macro-map.html">Part 1: Macro Map</a></li><li><a href="part2-recent-pulse.html">Part 2: Recent Pulse</a></li><li><a href="part3-fulltext-evidence.html">Part 3: Full-Text Audit</a></li><li><a href="deepdive-sdl.html">Deep-Dive A: SDL (82)</a></li><li><a href="deepdive-whitespace-csflow.html">Deep-Dive B: Whitespace &amp; CS (821)</a></li></ul>
+    </div>
+    <div class="footer-col">
+      <h4>Cross-Domain Physics</h4>
+      <ul><li><a href="cross4-physics-map.html">4-Domain Synthesis</a></li><li><a href="deepdive-app-ph.html">Applied Physics (787)</a></li><li><a href="deepdive-optics.html">Optics &amp; Photonics (792)</a></li><li><a href="deepdive-quant-ph.html">Quantum Physics (794)</a></li></ul>
+    </div>
+    <div class="footer-col">
+      <h4>Observatory &amp; Methods</h4>
+      <ul>
+        <li><a href="index.html">Overview Directory</a></li>
+        <li><a href="methodology-and-caveats.html">Methodology, Benchmarks &amp; Caveats</a></li>
+        <li style="margin-top:6px;color:var(--subtle);">Non-monetized personal research observatory. Self-contained static HTML (0 external CDNs).</li>
+      </ul>
+    </div>
+  </div>
+</footer>
+<script>
+const C4 = {"annual":{"2016":{"cond-mat":1.78,"physics.app-ph":0.0,"physics.optics":1.48,"quant-ph":3.24},"2017":{"cond-mat":2.19,"physics.app-ph":4.02,"physics.optics":2.84,"quant-ph":4.46},"2018":{"cond-mat":2.93,"physics.app-ph":4.84,"physics.optics":2.97,"quant-ph":7.37},"2019":{"cond-mat":3.36,"physics.app-ph":7.07,"physics.optics":4.76,"quant-ph":9.14},"2020":{"cond-mat":4.39,"physics.app-ph":6.73,"physics.optics":5.61,"quant-ph":11.98},"2021":{"cond-mat":5.46,"physics.app-ph":7.51,"physics.optics":5.81,"quant-ph":14.39},"2022":{"cond-mat":6.11,"physics.app-ph":9.05,"physics.optics":6.15,"quant-ph":16.18},"2023":{"cond-mat":7.43,"physics.app-ph":10.26,"physics.optics":8.37,"quant-ph":17.52},"2024":{"cond-mat":8.37,"physics.app-ph":12.51,"physics.optics":10.08,"quant-ph":18.57},"2025":{"cond-mat":9.86,"physics.app-ph":13.46,"physics.optics":13.92,"quant-ph":20.36},"2026":{"cond-mat":13.04,"physics.app-ph":15.49,"physics.optics":14.76,"quant-ph":21.98}},"methods":{"cond-mat":{"mlip":20.7,"llm_foundation":8.3,"physics_informed_opt":10.0,"gnn":3.3,"generative":6.1,"classic_ml":50.3},"physics.app-ph":{"mlip":4.1,"llm_foundation":3.3,"physics_informed_opt":23.6,"gnn":0.8,"generative":3.3,"classic_ml":29.3},"physics.optics":{"mlip":1.3,"llm_foundation":5.5,"physics_informed_opt":16.6,"gnn":0.5,"generative":4.1,"classic_ml":20.9},"quant-ph":{"mlip":1.1,"llm_foundation":4.1,"physics_informed_opt":25.7,"gnn":1.5,"generative":7.3,"classic_ml":34.0}},"intersections":[{"domain_a":"cond-mat","domain_b":"quant-ph","papers":32490,"ai_papers":2573,"ai_rate_pct":7.919},{"domain_a":"cs.*","domain_b":"quant-ph","papers":12626,"ai_papers":5406,"ai_rate_pct":42.816},{"domain_a":"cond-mat","domain_b":"physics.app-ph","papers":10003,"ai_papers":803,"ai_rate_pct":8.028},{"domain_a":"cond-mat","domain_b":"physics.optics","papers":9270,"ai_papers":403,"ai_rate_pct":4.347},{"domain_a":"physics.optics","domain_b":"quant-ph","papers":8796,"ai_papers":404,"ai_rate_pct":4.593},{"domain_a":"cond-mat","domain_b":"cs.*","papers":7008,"ai_papers":4685,"ai_rate_pct":66.852},{"domain_a":"physics.app-ph","domain_b":"physics.optics","papers":6453,"ai_papers":587,"ai_rate_pct":9.097},{"domain_a":"physics.app-ph","domain_b":"quant-ph","papers":1871,"ai_papers":128,"ai_rate_pct":6.841},{"domain_a":"cs.*","domain_b":"physics.optics","papers":1671,"ai_papers":1042,"ai_rate_pct":62.358},{"domain_a":"cs.*","domain_b":"physics.app-ph","papers":1499,"ai_papers":746,"ai_rate_pct":49.767}],"ft3":{"app_ph":{"n":787,"val":{"simulation_only":265,"physical_hardware_or_experiment":232,"mixed_exp_and_sim":211,"not_stated":47,"synthetic_or_toy_only":31,"physics_solver_benchmark":1},"role":{"device_or_hardware_design":238,"measurement_or_diagnostics":170,"inverse_design_or_surrogate":165,"theory_or_algorithm_discovery":124,"not_stated":43,"control_calibration_or_qec":33,"ml_benchmark_only":14},"bar":{"scalability_or_integration":374,"sim_to_hardware_gap":260,"experimental_data_scarcity":242,"fabrication_tolerance_or_noise":224,"compute_or_solver_cost":145,"none_or_not_stated":69,"benchmark_overfitting_or_leakage":15},"open":{"not_stated":497,"open_code_and_data":113,"upon_request":84,"open_code_only":69,"open_data_only":24},"cs":{"with_cs":{"n":270,"application_role":{"device_or_hardware_design":70,"inverse_design_or_surrogate":65,"measurement_or_diagnostics":58,"theory_or_algorithm_discovery":43,"control_calibration_or_qec":18,"ml_benchmark_only":9,"not_stated":7},"validation_level":{"simulation_only":120,"mixed_exp_and_sim":66,"physical_hardware_or_experiment":51,"synthetic_or_toy_only":20,"not_stated":12,"physics_solver_benchmark":1},"physical_or_engineering_barrier":{"scalability_or_integration":139,"sim_to_hardware_gap":105,"experimental_data_scarcity":97,"compute_or_solver_cost":65,"fabrication_tolerance_or_noise":56,"none_or_not_stated":14,"benchmark_overfitting_or_leakage":11},"ai_method_adaptation":{"physics_informed_or_differentiable_sim":117,"hybrid_solver_ml_pipeline":65,"not_stated":47,"off_the_shelf_cs_model":32,"llm_or_agent_guided":9},"open_raw":{"not_stated":161,"open_code_and_data":54,"open_code_only":30,"upon_request":20,"open_data_only":5},"open_reconciled":{"not_stated":152,"open_code_and_data":54,"open_code_only":30,"upon_request":20,"open_code_or_data_reconciled":9,"open_data_only":5}},"without_cs":{"n":517,"application_role":{"device_or_hardware_design":168,"measurement_or_diagnostics":112,"inverse_design_or_surrogate":100,"theory_or_algorithm_discovery":81,"not_stated":36,"control_calibration_or_qec":15,"ml_benchmark_only":5},"validation_level":{"physical_hardware_or_experiment":181,"mixed_exp_and_sim":145,"simulation_only":145,"not_stated":35,"synthetic_or_toy_only":11},"physical_or_engineering_barrier":{"scalability_or_integration":235,"fabrication_tolerance_or_noise":168,"sim_to_hardware_gap":155,"experimental_data_scarcity":145,"compute_or_solver_cost":80,"none_or_not_stated":55,"benchmark_overfitting_or_leakage":4},"ai_method_adaptation":{"not_stated":221,"physics_informed_or_differentiable_sim":124,"hybrid_solver_ml_pipeline":119,"off_the_shelf_cs_model":43,"llm_or_agent_guided":10},"open_raw":{"not_stated":336,"upon_request":64,"open_code_and_data":59,"open_code_only":39,"open_data_only":19},"open_reconciled":{"not_stated":328,"upon_request":64,"open_code_and_data":59,"open_code_only":39,"open_data_only":19,"open_code_or_data_reconciled":8}}}},"optics":{"n":792,"val":{"simulation_only":295,"physical_hardware_or_experiment":269,"mixed_exp_and_sim":193,"not_stated":24,"synthetic_or_toy_only":10,"physics_solver_benchmark":1},"role":{"device_or_hardware_design":290,"inverse_design_or_surrogate":227,"measurement_or_diagnostics":169,"theory_or_algorithm_discovery":77,"control_calibration_or_qec":20,"ml_benchmark_only":5,"not_stated":4},"bar":{"scalability_or_integration":428,"sim_to_hardware_gap":320,"fabrication_tolerance_or_noise":295,"experimental_data_scarcity":190,"compute_or_solver_cost":171,"none_or_not_stated":31,"benchmark_overfitting_or_leakage":3},"open":{"not_stated":449,"upon_request":151,"open_code_and_data":107,"open_code_only":63,"open_data_only":22},"cs":{"with_cs":{"n":192,"application_role":{"device_or_hardware_design":69,"inverse_design_or_surrogate":63,"measurement_or_diagnostics":35,"theory_or_algorithm_discovery":15,"control_calibration_or_qec":7,"ml_benchmark_only":2,"not_stated":1},"validation_level":{"simulation_only":84,"physical_hardware_or_experiment":51,"mixed_exp_and_sim":51,"not_stated":4,"synthetic_or_toy_only":2},"physical_or_engineering_barrier":{"scalability_or_integration":98,"sim_to_hardware_gap":96,"fabrication_tolerance_or_noise":64,"compute_or_solver_cost":51,"experimental_data_scarcity":50,"benchmark_overfitting_or_leakage":2,"none_or_not_stated":2},"ai_method_adaptation":{"physics_informed_or_differentiable_sim":102,"hybrid_solver_ml_pipeline":54,"not_stated":19,"llm_or_agent_guided":9,"off_the_shelf_cs_model":8},"open_raw":{"not_stated":115,"open_code_and_data":32,"upon_request":22,"open_code_only":20,"open_data_only":3},"open_reconciled":{"not_stated":110,"open_code_and_data":32,"upon_request":22,"open_code_only":20,"open_code_or_data_reconciled":5,"open_data_only":3}},"without_cs":{"n":600,"application_role":{"device_or_hardware_design":221,"inverse_design_or_surrogate":164,"measurement_or_diagnostics":134,"theory_or_algorithm_discovery":62,"control_calibration_or_qec":13,"ml_benchmark_only":3,"not_stated":3},"validation_level":{"physical_hardware_or_experiment":218,"simulation_only":211,"mixed_exp_and_sim":142,"not_stated":20,"synthetic_or_toy_only":8,"physics_solver_benchmark":1},"physical_or_engineering_barrier":{"scalability_or_integration":330,"fabrication_tolerance_or_noise":231,"sim_to_hardware_gap":224,"experimental_data_scarcity":140,"compute_or_solver_cost":120,"none_or_not_stated":29,"benchmark_overfitting_or_leakage":1},"ai_method_adaptation":{"physics_informed_or_differentiable_sim":225,"hybrid_solver_ml_pipeline":158,"not_stated":150,"off_the_shelf_cs_model":57,"llm_or_agent_guided":10},"open_raw":{"not_stated":334,"upon_request":129,"open_code_and_data":75,"open_code_only":43,"open_data_only":19},"open_reconciled":{"not_stated":332,"upon_request":129,"open_code_and_data":75,"open_code_only":43,"open_data_only":19,"open_code_or_data_reconciled":2}}}},"quant_ph":{"n":794,"val":{"simulation_only":560,"mixed_exp_and_sim":115,"synthetic_or_toy_only":51,"physical_hardware_or_experiment":45,"not_stated":22,"physics_solver_benchmark":1},"role":{"theory_or_algorithm_discovery":447,"inverse_design_or_surrogate":110,"control_calibration_or_qec":85,"measurement_or_diagnostics":69,"ml_benchmark_only":44,"device_or_hardware_design":34,"not_stated":5},"bar":{"scalability_or_integration":573,"sim_to_hardware_gap":395,"compute_or_solver_cost":252,"experimental_data_scarcity":85,"fabrication_tolerance_or_noise":62,"none_or_not_stated":38,"benchmark_overfitting_or_leakage":10},"open":{"not_stated":456,"open_code_and_data":172,"open_code_only":94,"upon_request":56,"open_data_only":16},"cs":{"with_cs":{"n":384,"application_role":{"theory_or_algorithm_discovery":210,"inverse_design_or_surrogate":66,"control_calibration_or_qec":41,"measurement_or_diagnostics":27,"ml_benchmark_only":25,"device_or_hardware_design":14,"not_stated":1},"validation_level":{"simulation_only":269,"mixed_exp_and_sim":60,"synthetic_or_toy_only":22,"physical_hardware_or_experiment":21,"not_stated":11,"physics_solver_benchmark":1},"physical_or_engineering_barrier":{"scalability_or_integration":293,"sim_to_hardware_gap":197,"compute_or_solver_cost":121,"experimental_data_scarcity":42,"fabrication_tolerance_or_noise":21,"none_or_not_stated":14,"benchmark_overfitting_or_leakage":8},"ai_method_adaptation":{"physics_informed_or_differentiable_sim":159,"hybrid_solver_ml_pipeline":127,"not_stated":51,"llm_or_agent_guided":26,"off_the_shelf_cs_model":21},"open_raw":{"not_stated":221,"open_code_and_data":83,"open_code_only":44,"upon_request":24,"open_data_only":12},"open_reconciled":{"not_stated":210,"open_code_and_data":83,"open_code_only":44,"upon_request":24,"open_data_only":12,"open_code_or_data_reconciled":11}},"without_cs":{"n":410,"application_role":{"theory_or_algorithm_discovery":237,"control_calibration_or_qec":44,"inverse_design_or_surrogate":44,"measurement_or_diagnostics":42,"device_or_hardware_design":20,"ml_benchmark_only":19,"not_stated":4},"validation_level":{"simulation_only":291,"mixed_exp_and_sim":55,"synthetic_or_toy_only":29,"physical_hardware_or_experiment":24,"not_stated":11},"physical_or_engineering_barrier":{"scalability_or_integration":280,"sim_to_hardware_gap":198,"compute_or_solver_cost":131,"experimental_data_scarcity":43,"fabrication_tolerance_or_noise":41,"none_or_not_stated":24,"benchmark_overfitting_or_leakage":2},"ai_method_adaptation":{"physics_informed_or_differentiable_sim":194,"hybrid_solver_ml_pipeline":122,"not_stated":61,"off_the_shelf_cs_model":17,"llm_or_agent_guided":16},"open_raw":{"not_stated":235,"open_code_and_data":89,"open_code_only":50,"upon_request":32,"open_data_only":4},"open_reconciled":{"not_stated":222,"open_code_and_data":89,"open_code_only":50,"upon_request":32,"open_code_or_data_reconciled":13,"open_data_only":4}}}}}};
+(function drawMacroLines() {
+  const svg = document.getElementById('chart-macro-lines');
+  const years = Object.keys(C4.annual).sort();
+  const doms = [
+    ['quant-ph', '#7c3aed', 'quant-ph'],
+    ['physics.app-ph', '#2563eb', 'app-ph'],
+    ['physics.optics', '#0d9488', 'optics'],
+    ['cond-mat', '#dc2626', 'cond-mat']
+  ];
+  const W = 540, H = 240, m = {t: 26, r: 72, b: 30, l: 38};
+  const pw = W - m.l - m.r, ph = H - m.t - m.b, maxY = 25;
+  const x = i => m.l + pw * i / (years.length - 1);
+  const y = v => m.t + ph - ph * v / maxY;
+  let out = '';
+  for (let v = 0; v <= 25; v += 5) {
+    out += `<line x1="${m.l}" y1="${y(v).toFixed(1)}" x2="${W-m.r}" y2="${y(v).toFixed(1)}" stroke="#e2e8f0"/>`;
+    out += `<text x="${m.l-6}" y="${(y(v)+3).toFixed(1)}" text-anchor="end" font-size="9.5" fill="#64748b">${v}%</text>`;
+  }
+  years.forEach((yr, i) => {
+    if (i % 2 === 0 || i === years.length - 1) {
+      out += `<text x="${x(i).toFixed(1)}" y="${H-10}" text-anchor="middle" font-size="9" fill="#64748b">${yr === '2026' ? '2026*' : yr}</text>`;
+    }
+  });
+  doms.forEach(([k, col, lbl]) => {
+    const pts = years.map((yr, i) => `${i===0?'M':'L'}${x(i).toFixed(1)},${y(C4.annual[yr][k] || 0).toFixed(1)}`).join(' ');
+    out += `<path d="${pts}" fill="none" stroke="${col}" stroke-width="2.2"/>`;
+    const lastV = C4.annual[years[years.length-1]][k] || 0;
+    out += `<circle cx="${x(years.length-1).toFixed(1)}" cy="${y(lastV).toFixed(1)}" r="3" fill="${col}"/>`;
+    out += `<text x="${(W-m.r+6).toFixed(1)}" y="${(y(lastV)+3).toFixed(1)}" font-size="9.5" font-weight="700" fill="${col}">${lbl} ${lastV.toFixed(1)}%</text>`;
+  });
+  svg.innerHTML = out;
+})();
+
+(function drawMethodBars() {
+  const svg = document.getElementById('chart-method-bars');
+  const buckets = ['classic_ml', 'physics_informed_opt', 'mlip', 'llm_foundation', 'generative', 'gnn'];
+  const labels = ['Classic ML', 'Phys-Inf / Opt', 'MLIP', 'LLM / Found.', 'Generative', 'GNN'];
+  const doms = [['cond-mat','#dc2626'],['physics.app-ph','#2563eb'],['physics.optics','#0d9488'],['quant-ph','#7c3aed']];
+  const W = 540, H = 240, m = {t: 22, r: 16, b: 22, l: 92};
+  const pw = W - m.l - m.r, ph = H - m.t - m.b, maxV = 55;
+  const rowH = ph / buckets.length;
+  let out = '';
+  doms.forEach(([d, col], i) => {
+    const lx = m.l + i * 102;
+    out += `<rect x="${lx}" y="4" width="9" height="9" rx="2" fill="${col}"/><text x="${lx+13}" y="12" font-size="9" fill="#334155">${d.replace('physics.','')}</text>`;
+  });
+  buckets.forEach((b, bi) => {
+    const y0 = m.t + bi * rowH;
+    out += `<text x="${m.l-6}" y="${(y0 + rowH/2 + 3).toFixed(1)}" text-anchor="end" font-size="9.5" fill="#334155">${labels[bi]}</text>`;
+    doms.forEach(([d, col], di) => {
+      const v = C4.methods[d][b] || 0;
+      const bw = pw * v / maxV;
+      const by = y0 + 3 + di * ((rowH - 8) / 4);
+      const bh = Math.max(4, (rowH - 10) / 4);
+      out += `<rect x="${m.l}" y="${by.toFixed(1)}" width="${bw.toFixed(1)}" height="${bh.toFixed(1)}" rx="1.5" fill="${col}" opacity="0.9"/>`;
+    });
+  });
+  svg.innerHTML = out;
+})();
+
+(function drawIntersections() {
+  const tbl = document.getElementById('tbl-intersections');
+  let html = '<thead><tr><th>Domain Pair</th><th class="num">Shared Papers</th><th class="num">AI Papers</th><th class="num">AI Rate</th><th>Bridge Type</th></tr></thead><tbody>';
+  C4.intersections.forEach(r => {
+    const isCs = r.domain_a === 'cs.*' || r.domain_b === 'cs.*';
+    const badge = isCs ? '<span class="badge violet">CS Cross-List Bridge</span>' : '<span class="badge">Physics–Physics Bridge</span>';
+    html += `<tr><td><code>${r.domain_a}</code> &cap; <code>${r.domain_b}</code></td><td class="num">${r.papers.toLocaleString()}</td><td class="num">${r.ai_papers.toLocaleString()}</td><td class="num"><strong>${r.ai_rate_pct.toFixed(1)}%</strong></td><td>${badge}</td></tr>`;
+  });
+  html += '</tbody>';
+  tbl.innerHTML = html;
+})();
+
+(function drawFTVal() {
+  const svg = document.getElementById('chart-ft-val');
+  const doms = [['optics','optics (792)'],['app_ph','app-ph (787)*'],['quant_ph','quant-ph (794)']];
+  const segs = [
+    ['physical_hardware_or_experiment','#059669','Hardware'],
+    ['mixed_exp_and_sim','#34d399','Mixed Exp+Sim'],
+    ['simulation_only','#94a3b8','Sim-Only'],
+    ['synthetic_or_toy_only','#f59e0b','Toy/Synth'],
+    ['not_stated','#e2e8f0','Other/NS']
+  ];
+  const W = 520, H = 200, m = {t: 28, r: 16, b: 14, l: 96};
+  const pw = W - m.l - m.r;
+  let out = '';
+  segs.forEach(([,col,lbl], i) => {
+    const lx = m.l + i * 82;
+    out += `<rect x="${lx}" y="6" width="9" height="9" rx="2" fill="${col}"/><text x="${lx+12}" y="14" font-size="8.8" fill="#334155">${lbl}</text>`;
+  });
+  doms.forEach(([d, lbl], i) => {
+    const obj = C4.ft3[d], n = obj.n, y0 = m.t + i * 50 + 8;
+    out += `<text x="${m.l-8}" y="${y0+18}" text-anchor="end" font-size="10" font-weight="600" fill="#0f172a">${lbl}</text>`;
+    let cx = m.l;
+    segs.forEach(([k, col]) => {
+      const c = (k === 'not_stated') ? ((obj.val.not_stated||0) + (obj.val.physics_solver_benchmark||0)) : (obj.val[k]||0);
+      const w = pw * c / n;
+      if (w > 1) {
+        out += `<rect x="${cx.toFixed(1)}" y="${y0}" width="${w.toFixed(1)}" height="28" fill="${col}"/>`;
+        if (w > 30) out += `<text x="${(cx+w/2).toFixed(1)}" y="${y0+17}" text-anchor="middle" font-size="9" font-weight="700" fill="${col==='#e2e8f0'?'#334155':'#fff'}">${(100*c/n).toFixed(0)}%</text>`;
+      }
+      cx += w;
+    });
+  });
+  svg.innerHTML = out;
+})();
+
+(function drawFTBar() {
+  const svg = document.getElementById('chart-ft-bar');
+  const tags = [
+    ['scalability_or_integration','Scalability'],
+    ['sim_to_hardware_gap','Sim-to-HW Gap'],
+    ['fabrication_tolerance_or_noise','Fab Tolerance'],
+    ['experimental_data_scarcity','Data Scarcity'],
+    ['compute_or_solver_cost','Compute Cost']
+  ];
+  const doms = [['app_ph','#2563eb','app-ph'],['optics','#0d9488','optics'],['quant_ph','#7c3aed','quant-ph']];
+  const W = 520, H = 200, m = {t: 22, r: 16, b: 14, l: 96};
+  const pw = W - m.l - m.r, ph = H - m.t - m.b, rowH = ph / tags.length;
+  let out = '';
+  doms.forEach(([,col,lbl], i) => {
+    const lx = m.l + i * 90;
+    out += `<rect x="${lx}" y="4" width="9" height="9" rx="2" fill="${col}"/><text x="${lx+13}" y="12" font-size="9" fill="#334155">${lbl}</text>`;
+  });
+  tags.forEach(([k, lbl], ti) => {
+    const y0 = m.t + ti * rowH;
+    out += `<text x="${m.l-8}" y="${(y0+rowH/2+3).toFixed(1)}" text-anchor="end" font-size="9.5" fill="#334155">${lbl}</text>`;
+    doms.forEach(([d, col], di) => {
+      const pctV = 100 * (C4.ft3[d].bar[k] || 0) / C4.ft3[d].n;
+      const bw = pw * pctV / 80;
+      const by = y0 + 3 + di * ((rowH - 8) / 3);
+      out += `<rect x="${m.l}" y="${by.toFixed(1)}" width="${bw.toFixed(1)}" height="7" rx="1.5" fill="${col}"/>`;
+    });
+  });
+  svg.innerHTML = out;
+})();
+
+(function drawFTOpen() {
+  const svg = document.getElementById('chart-ft-open');
+  const doms = [['quant_ph','quant-ph'],['app_ph','app-ph'],['optics','optics']];
+  const W = 520, H = 190, m = {t: 26, r: 16, b: 14, l: 76};
+  const pw = W - m.l - m.r;
+  let out = `<rect x="${m.l}" y="5" width="9" height="9" rx="2" fill="#059669"/><text x="${m.l+13}" y="13" font-size="9" fill="#334155">Open Code/Data (Raw)</text>`;
+  out += `<rect x="${m.l+145}" y="5" width="9" height="9" rx="2" fill="#d97706"/><text x="${m.l+158}" y="13" font-size="9" fill="#334155">Upon Request</text>`;
+  out += `<rect x="${m.l+250}" y="5" width="9" height="9" rx="2" fill="#cbd5e1"/><text x="${m.l+263}" y="13" font-size="9" fill="#334155">Not Stated</text>`;
+  doms.forEach(([d, lbl], i) => {
+    const o = C4.ft3[d].open, n = C4.ft3[d].n, y0 = m.t + i * 48 + 8;
+    const op = (o.open_code_and_data||0) + (o.open_code_only||0) + (o.open_data_only||0);
+    const ur = o.upon_request || 0, ns = o.not_stated || 0;
+    out += `<text x="${m.l-8}" y="${y0+17}" text-anchor="end" font-size="10" font-weight="600" fill="#0f172a">${lbl}</text>`;
+    let cx = m.l;
+    [[op,'#059669'],[ur,'#d97706'],[ns,'#cbd5e1']].forEach(([c, col]) => {
+      const w = pw * c / n;
+      out += `<rect x="${cx.toFixed(1)}" y="${y0}" width="${w.toFixed(1)}" height="26" fill="${col}"/>`;
+      if (w > 28) out += `<text x="${(cx+w/2).toFixed(1)}" y="${y0+16}" text-anchor="middle" font-size="9" font-weight="700" fill="${col==='#cbd5e1'?'#334155':'#fff'}">${(100*c/n).toFixed(1)}%</text>`;
+      cx += w;
+    });
+  });
+  svg.innerHTML = out;
+})();
+
+(function drawFTCS() {
+  const svg = document.getElementById('chart-ft-cs');
+  const doms = [['app_ph','app-ph','#2563eb'],['optics','optics','#0d9488'],['quant_ph','quant-ph','#7c3aed']];
+  const W = 520, H = 190, m = {t: 26, r: 40, b: 22, l: 76};
+  const pw = W - m.l - m.r;
+  let out = `<circle cx="${m.l+4}" cy="9" r="4.5" fill="#0f172a"/><text x="${m.l+13}" y="13" font-size="9" fill="#334155">Without cs.* cross-list</text>`;
+  out += `<circle cx="${m.l+165}" cy="9" r="4.5" fill="#fff" stroke="#dc2626" stroke-width="2"/><text x="${m.l+174}" y="13" font-size="9" fill="#334155">With cs.* cross-list</text>`;
+  const x = v => m.l + pw * v / 75;
+  doms.forEach(([d, lbl, col], i) => {
+    const cs = C4.ft3[d].cs, y0 = m.t + i * 48 + 20;
+    const hwNo = 100 * ((cs.without_cs.validation_level.physical_hardware_or_experiment||0)+(cs.without_cs.validation_level.mixed_exp_and_sim||0)) / cs.without_cs.n;
+    const hwYes = 100 * ((cs.with_cs.validation_level.physical_hardware_or_experiment||0)+(cs.with_cs.validation_level.mixed_exp_and_sim||0)) / cs.with_cs.n;
+    out += `<text x="${m.l-8}" y="${y0+3}" text-anchor="end" font-size="10" font-weight="600" fill="#0f172a">${lbl}</text>`;
+    out += `<line x1="${x(hwNo).toFixed(1)}" y1="${y0}" x2="${x(hwYes).toFixed(1)}" y2="${y0}" stroke="${col}" stroke-width="3"/>`;
+    out += `<circle cx="${x(hwNo).toFixed(1)}" cy="${y0}" r="5" fill="#0f172a"/>`;
+    out += `<circle cx="${x(hwYes).toFixed(1)}" cy="${y0}" r="5" fill="#fff" stroke="#dc2626" stroke-width="2.2"/>`;
+    out += `<text x="${(x(hwNo)+6).toFixed(1)}" y="${y0-8}" font-size="8.8" fill="#0f172a">${hwNo.toFixed(1)}%</text>`;
+    out += `<text x="${(x(hwYes)-4).toFixed(1)}" y="${y0+16}" text-anchor="middle" font-size="8.8" fill="#dc2626">${hwYes.toFixed(1)}%</text>`;
+  });
+  svg.innerHTML = out;
+})();
+</script>
+</body>
+</html>

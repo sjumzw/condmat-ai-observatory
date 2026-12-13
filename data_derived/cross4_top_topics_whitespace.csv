@@ -1,0 +1,101 @@
+domain,canonical,total_df,recent_25_26_df,baseline_21_24_df,surge_ratio,ai_papers_25_26,ai_penetration_25_26_pct,cs_crosslist_25_26_pct,sample_terms
+cond-mat,momentum-dependent spin splitting,127,115,8,13.499,7,6.09,0.0,momentum-dependent spin splitting
+cond-mat,momentum-dependent spin texture,162,134,20,8.517,7,5.22,0.0,momentum-dependent spin
+cond-mat,odd-parity spin,36,34,1,8.418,1,2.94,0.0,odd-parity spin
+cond-mat,odd-parity magnet,27,27,0,7.949,0,0.0,0.0,odd-parity magnets
+cond-mat,nonrelativistic spin splitting,124,105,19,6.991,5,4.76,0.0,non-relativistic spin; nonrelativistic spin splitting
+cond-mat,wave magnetism,66,56,8,6.8,1,1.79,0.0,wave magnet; wave magnetism
+cond-mat,nonrelativistic spin,88,73,13,6.47,4,5.48,0.0,nonrelativistic spin
+cond-mat,spin-split electronic structure,68,56,9,6.356,4,7.14,0.0,spin-split electronic
+cond-mat,altermagnetism,1549,1235,314,6.287,42,3.4,0.16,altermagnet; altermagnet am; altermagnet candidate; altermagnet mnte
+cond-mat,bilayer nickelates,100,83,17,6.057,3,3.61,0.0,bilayer nickelates
+cond-mat,magnon splitting,30,26,2,5.842,0,0.0,0.0,magnon splitting
+cond-mat,compensated collinear magnetism,29,25,2,5.646,1,4.0,0.0,compensated collinear
+cond-mat,defect-mediated,91,62,13,5.544,7,11.29,0.0,defect-mediated
+cond-mat,first-principles calculations,109,68,15,5.482,6,8.82,0.0,combining first-principles calculations; employ first-principles calculations
+cond-mat,wave magnets,52,44,8,5.437,0,0.0,0.0,wave magnets
+cond-mat,dynamics,30190,8074,10926,1.201,1122,13.9,1.81,dynamics
+cond-mat,coupling,33031,8200,11322,1.177,585,7.13,0.91,coupled; coupling
+cond-mat,materials,45358,11415,17773,1.044,2008,17.59,3.97,material; materials
+cond-mat,quantum,44596,10330,16092,1.043,773,7.48,0.91,quantum
+cond-mat,interactions,38939,8688,13871,1.018,719,8.28,1.01,interaction; interactions
+cond-mat,density,32815,7479,11998,1.013,993,13.28,1.87,density
+cond-mat,magnetism,42916,9314,15373,0.985,469,5.04,0.57,magnetic; magnetism
+cond-mat,energy,36966,7851,13405,0.952,1096,13.96,2.19,energy
+cond-mat,field,37623,7794,13520,0.937,562,7.21,1.03,field
+cond-mat,temperature,42581,8449,15368,0.894,784,9.28,1.05,temperature; temperatures
+physics.app-ph,leakage,169,56,42,3.306,8,14.29,7.14,leakage
+physics.app-ph,screening,105,32,27,2.929,7,21.88,15.62,screening
+physics.app-ph,band reconstruction,150,48,48,2.484,12,25.0,10.42,reconstruction
+physics.app-ph,readout,154,46,51,2.242,10,21.74,8.7,readout; readouts
+physics.app-ph,signal processing,136,39,44,2.201,6,15.38,12.82,signal processing
+physics.app-ph,conductance,188,48,55,2.17,12,25.0,4.17,conductance
+physics.app-ph,high-throughput,91,26,30,2.148,12,46.15,23.08,high-throughput
+physics.app-ph,lithium niobate,127,35,42,2.07,0,0.0,2.86,lithium niobate
+physics.app-ph,signal-to-noise ratio,93,25,30,2.066,4,16.0,8.0,signal-to-noise; signal-to-noise ratio
+physics.app-ph,niobate,131,35,44,1.977,0,0.0,2.86,niobate
+physics.app-ph,oscillation,126,30,38,1.96,5,16.67,6.67,oscillation
+physics.app-ph,steady state,100,26,33,1.955,2,7.69,11.54,steady-state
+physics.app-ph,scattering channels,277,64,84,1.898,11,17.19,3.12,channels
+physics.app-ph,aperture,99,25,33,1.88,1,4.0,8.0,aperture
+physics.app-ph,relaxation,201,49,65,1.876,8,16.33,4.08,relaxation
+physics.app-ph,coupling,1487,324,503,1.608,38,11.73,5.25,coupled; coupling
+physics.app-ph,physical response,1405,296,507,1.457,53,17.91,5.74,response; responses
+physics.app-ph,frequency,2142,346,791,1.092,35,10.12,4.05,frequencies; frequency
+physics.app-ph,device,1937,279,699,0.997,41,14.7,6.09,device
+physics.app-ph,energy,2225,321,832,0.963,48,14.95,4.36,energy
+physics.app-ph,potential,1885,288,774,0.929,35,12.15,3.82,potential
+physics.app-ph,field,2091,285,788,0.903,39,13.68,3.51,field
+physics.app-ph,surface,2165,278,783,0.887,25,8.99,6.47,surface; surfaces
+physics.app-ph,devices,2834,361,1043,0.864,52,14.4,5.54,devices
+physics.app-ph,materials,3571,448,1350,0.829,58,12.95,3.12,material; materials
+physics.optics,thin-film lithium tantalate,31,28,3,9.623,2,7.14,0.0,thin-film lithium tantalate
+physics.optics,Fourier-domain,35,26,5,5.991,11,42.31,15.38,fourier-domain
+physics.optics,tantalate,52,42,9,5.759,4,9.52,0.0,tantalate
+physics.optics,lithium tantalate,51,41,9,5.624,4,9.76,0.0,lithium tantalate
+physics.optics,photonic architecture,48,35,9,4.816,7,20.0,0.0,photonic architectures
+physics.optics,polarization-selective,46,27,7,4.669,1,3.7,0.0,polarization-selective
+physics.optics,polarization-resolved,78,47,14,4.294,1,2.13,0.0,polarization-resolved
+physics.optics,quantum dynamics,40,26,8,4.003,6,23.08,0.0,quantum dynamics
+physics.optics,readout,240,159,55,3.855,45,28.3,9.43,readout; readouts
+physics.optics,observables,78,49,19,3.358,8,16.33,2.04,accessible observables; observables
+physics.optics,full-wave simulation,319,165,70,3.155,34,20.61,6.06,full-wave
+physics.optics,Fisher information,80,46,20,3.005,5,10.87,0.0,classical fisher information; fisher information; fisher-information
+physics.optics,topological textures,134,83,37,2.978,5,6.02,0.0,textures
+physics.optics,quantum state populations,46,26,12,2.775,4,15.38,0.0,populations
+physics.optics,Monte Carlo simulation,52,30,15,2.594,5,16.67,0.0,carlo simulations
+physics.optics,spectral,4069,1430,1485,1.302,174,12.17,3.08,spectral
+physics.optics,photonics,7312,2531,2903,1.179,434,17.15,3.83,photonic; photonics
+physics.optics,coupling,4830,1414,1795,1.065,154,10.89,1.77,coupled; coupling
+physics.optics,optical properties,15046,4431,5933,1.01,715,16.14,3.57,optical
+physics.optics,quantum,4945,1488,1993,1.01,124,8.33,0.81,quantum
+physics.optics,frequency,5508,1507,2089,0.975,133,8.83,1.73,frequencies; frequency
+physics.optics,materials,5255,1526,2150,0.96,175,11.47,2.29,material; materials
+physics.optics,field,5519,1444,2144,0.911,171,11.84,3.32,field
+physics.optics,light,8840,2228,3649,0.826,255,11.45,2.6,light
+physics.optics,laser,6123,1526,2512,0.822,148,9.7,1.9,laser; lasers
+quant-ph,IBM Heron processor,109,106,3,20.684,62,58.49,29.25,heron processors; ibm heron; ibm heron r2
+quant-ph,Bell pair,49,48,1,14.074,8,16.67,12.5,bell-pair
+quant-ph,Pauli propagation,49,47,1,13.797,17,36.17,10.64,pauli propagation
+quant-ph,HERON circuit,143,134,9,13.394,77,57.46,30.6,heron
+quant-ph,Heron R2 (superconducting quantum processor),34,34,0,13.218,24,70.59,38.24,heron r2
+quant-ph,magic state cultivation,45,44,1,12.966,2,4.55,2.27,magic state cultivation
+quant-ph,bivariate bicycle quantum LDPC code,32,32,0,12.5,16,50.0,31.25,bivariate-bicycle
+quant-ph,CUDA-Q,43,42,1,12.411,24,57.14,42.86,cuda-q
+quant-ph,sample-based quantum diagonalization,69,65,4,11.14,27,41.54,12.31,sample-based quantum diagonalization
+quant-ph,IBM Marrakesh quantum processor,27,27,0,10.703,16,59.26,22.22,ibm marrakesh
+quant-ph,local unitary,27,26,0,10.343,3,11.54,7.69,local-unitary
+quant-ph,IBM FeZ qubit,54,51,3,10.227,37,72.55,33.33,fez; ibm fez
+quant-ph,quantum interferometry,44,42,2,10.101,8,19.05,33.33,decoded quantum interferometry
+quant-ph,BB84 quantum key distribution,34,33,1,9.917,12,36.36,33.33,bb code
+quant-ph,direct quantum interrogation,34,33,1,9.917,5,15.15,33.33,dqi
+quant-ph,dynamics,13404,5032,4790,1.272,839,16.67,5.05,dynamics
+quant-ph,noise,10875,4244,4132,1.244,1198,28.23,13.97,noise; noises
+quant-ph,circuit,14339,5949,5913,1.219,2296,38.59,22.32,circuit; circuits
+quant-ph,qubit,19364,6944,7649,1.1,1686,24.28,15.37,156-qubit; qubit; qubits; single qubit
+quant-ph,measurement,12055,3955,4387,1.092,879,22.23,10.11,measurement
+quant-ph,Hamiltonian,10288,3565,4025,1.073,906,25.41,10.13,hamiltonian; hamiltonians
+quant-ph,coupling,11915,3662,4350,1.02,380,10.38,3.19,coupled; coupling
+quant-ph,interactions,11575,3619,4342,1.01,519,14.34,5.55,interaction; interactions
+quant-ph,quantum,76808,24765,29887,1.004,5642,22.78,14.46,quantum
+quant-ph,entanglement,18596,5655,7106,0.964,809,14.31,9.48,entangled; entanglement; entangling

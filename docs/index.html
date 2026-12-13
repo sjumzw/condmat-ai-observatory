@@ -384,15 +384,66 @@ footer.site-footer {
   justify-content: space-between;
   gap: 10px;
 }
+
+/* v0.4 two-group navigation & 3-column footer */
+nav.nav-groups { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+nav.nav-groups > a, nav.nav-groups details > summary {
+  color: var(--muted); font-size: 0.84rem; font-weight: 500;
+  padding: 5px 11px; border-radius: 999px; border: 1px solid transparent;
+  cursor: pointer; list-style: none; user-select: none;
+}
+nav.nav-groups details > summary::-webkit-details-marker { display: none; }
+nav.nav-groups > a:hover, nav.nav-groups details > summary:hover {
+  background: var(--soft); color: var(--ink); text-decoration: none;
+}
+nav.nav-groups > a.active, nav.nav-groups details.active > summary {
+  background: var(--ink); color: #fff;
+}
+nav.nav-groups details { position: relative; }
+nav.nav-groups details .drop-menu {
+  position: absolute; top: calc(100% + 6px); left: 0; min-width: 245px;
+  background: var(--card); border: 1px solid var(--line); border-radius: 12px;
+  box-shadow: 0 10px 26px rgba(15,23,42,0.10); padding: 6px; z-index: 50;
+  display: flex; flex-direction: column; gap: 2px;
+}
+nav.nav-groups details .drop-menu a {
+  padding: 7px 10px; border-radius: 8px; color: var(--ink); font-size: 0.83rem; font-weight: 500;
+}
+nav.nav-groups details .drop-menu a:hover { background: var(--soft); text-decoration: none; }
+nav.nav-groups details .drop-menu a.active { background: var(--accent-soft); color: var(--accent); font-weight: 700; }
+.subnav { background: var(--soft); border-bottom: 1px solid var(--line); }
+.subnav-inner { max-width: 1140px; margin: 0 auto; padding: 7px 20px; display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.subnav-label { font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: var(--subtle); margin-right: 4px; }
+.subnav a { font-size: 0.81rem; color: var(--muted); padding: 3px 10px; border-radius: 999px; }
+.subnav a:hover { background: #fff; color: var(--ink); text-decoration: none; }
+.subnav a.active { background: var(--accent); color: #fff; font-weight: 600; }
+footer.site-footer { border-top: 1px solid var(--line); background: #fff; margin-top: 40px; padding: 28px 20px; }
+.footer-inner { max-width: 1140px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 20px; font-size: 0.82rem; color: var(--muted); }
+.footer-col h4 { margin: 0 0 8px; font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--ink); }
+.footer-col ul { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 5px; }
+.footer-col a { color: var(--muted); }
+
 </style>
 </head>
 <body>
 <div class="topbar">
   <div class="topbar-inner">
-    <a class="brand" href="index.html">Condensed Matter <span>AI Observatory</span></a>
-    <nav class="nav-links" aria-label="Primary navigation"><a href="index.html" class="active">Overview</a><a href="part1-macro-map.html" class="">Part 1: 10-Year Map</a><a href="part2-recent-pulse.html" class="">Part 2: Recent Pulse</a><a href="part3-fulltext-evidence.html" class="">Part 3: Full-Text Audit</a><a href="deepdive-sdl.html" class="">Deep-Dive: SDL (82)</a><a href="deepdive-whitespace-csflow.html" class="">Deep-Dive: Whitespace &amp; CS (821)</a><a href="methodology-and-caveats.html" class="">Methodology & Caveats</a></nav>
+    <a class="brand" href="index.html">Physics <span>AI Observatory</span></a>
+    <nav class="nav-groups" aria-label="Primary navigation">
+      <a href="index.html" class="active">Overview</a>
+      <details class="">
+        <summary>cond-mat Series &#9662;</summary>
+        <div class="drop-menu"><a href="part1-macro-map.html" class="">Part 1: Macro Map</a><a href="part2-recent-pulse.html" class="">Part 2: Recent Pulse</a><a href="part3-fulltext-evidence.html" class="">Part 3: Full-Text Audit</a><a href="deepdive-sdl.html" class="">Deep-Dive A: SDL (82)</a><a href="deepdive-whitespace-csflow.html" class="">Deep-Dive B: Whitespace &amp; CS (821)</a></div>
+      </details>
+      <details class="">
+        <summary>Cross-Domain Physics &#9662;</summary>
+        <div class="drop-menu"><a href="cross4-physics-map.html" class="">4-Domain Synthesis</a><a href="deepdive-app-ph.html" class="">Applied Physics (787)</a><a href="deepdive-optics.html" class="">Optics &amp; Photonics (792)</a><a href="deepdive-quant-ph.html" class="">Quantum Physics (794)</a></div>
+      </details>
+      <a href="methodology-and-caveats.html" class="">Methodology &amp; Caveats</a>
+    </nav>
   </div>
 </div>
+
 <main class="wrap">
 
 <header class="hero">
@@ -427,6 +478,38 @@ footer.site-footer {
   </div>
 </div>
 
+<!-- v0.4-crossdomain-directory -->
+<section class="card" style="border-left:4px solid var(--accent);">
+  <div class="eyebrow">New in v0.4 &middot; Cross-Domain Physics Expansion (355,392 Papers)</div>
+  <h2>Cross-Domain Physics: 4-Domain Macro Map &amp; 3-Domain Full-Text Deep-Dives</h2>
+  <p class="sec-desc">Extending the observatory beyond <code>cond-mat</code> to <code>physics.app-ph</code>, <code>physics.optics</code>, and <code>quant-ph</code> using a unified 6,973-term vocabulary and 2,373 newly extracted 2025–2026* full-text papers.</p>
+  <div class="subcard" style="margin-bottom:14px;background:var(--accent-soft);border-color:#bfdbfe;">
+    <span class="badge blue">4-Domain Synthesis</span>
+    <h3 style="margin:6px 0 4px;">AI Penetration vs. Physical Grounding Across Four Physics Domains</h3>
+    <p style="font-size:0.86rem;color:var(--muted);margin:0 0 8px;">10-year macro trajectories (355,392 union), 6-bucket AI method fingerprints, 5&times;5 cross-list intersection matrix, and 3-domain full-text contrasts (hardware validation, barriers, openness culture, and CS cross-list effects).</p>
+    <a class="cta-link" href="cross4-physics-map.html"><strong>Open 4-Domain Synthesis Map &rarr;</strong></a>
+  </div>
+  <div class="grid-3">
+    <div class="subcard">
+      <div class="badge blue">Applied Physics &middot; n = 787</div>
+      <h3>Hardware Grounding &amp; CS Divide</h3>
+      <p style="font-size:0.85rem;color:var(--muted);margin:6px 0;">56.3% hardware/mixed validated, 30.7% experimental data scarcity (highest), and a -19.7 pp CS cross-list validation drop.</p>
+      <a class="cta-link" href="deepdive-app-ph.html">Open Applied Physics Deep-Dive &rarr;</a>
+    </div>
+    <div class="subcard">
+      <div class="badge green">Optics &amp; Photonics &middot; n = 792</div>
+      <h3>Differentiable Photonics &amp; Upon-Request Culture</h3>
+      <p style="font-size:0.85rem;color:var(--muted);margin:6px 0;">58.3% hardware/mixed validated (highest), 37.2% fab-tolerance barrier, and 19.1% <code>upon_request</code> culture (21.5% non-CS).</p>
+      <a class="cta-link" href="deepdive-optics.html">Open Optics Deep-Dive &rarr;</a>
+    </div>
+    <div class="subcard">
+      <div class="badge violet">Quantum Physics &middot; n = 794</div>
+      <h3>77% Simulation Gap &amp; CS Symmetry</h3>
+      <p style="font-size:0.85rem;color:var(--muted);margin:6px 0;">21.98% macro AI and 35.5% raw open code, yet 77.0% simulation/toy-only and near-total <code>with_cs</code> &approx; <code>without_cs</code> symmetry.</p>
+      <a class="cta-link" href="deepdive-quant-ph.html">Open Quantum Physics Deep-Dive &rarr;</a>
+    </div>
+  </div>
+</section>
 <section class="card">
   <h2>Executive Summary &amp; Report Structure</h2>
   <p class="sec-desc">Explore each stage of the observatory via the self-contained interactive reports below.</p>
@@ -618,8 +701,24 @@ footer.site-footer {
 </section>
 
 <footer class="site-footer">
-  <div><strong>Condensed Matter AI Observatory</strong> (`cond-mat × AI`, 2016–2026) &middot; Code: MIT &middot; Derived Data &amp; Reports: CC BY 4.0</div>
-  <div>Thank you to arXiv for use of its open access interoperability.</div>
+  <div class="footer-inner">
+    <div class="footer-col">
+      <h4>cond-mat Series</h4>
+      <ul><li><a href="part1-macro-map.html">Part 1: Macro Map</a></li><li><a href="part2-recent-pulse.html">Part 2: Recent Pulse</a></li><li><a href="part3-fulltext-evidence.html">Part 3: Full-Text Audit</a></li><li><a href="deepdive-sdl.html">Deep-Dive A: SDL (82)</a></li><li><a href="deepdive-whitespace-csflow.html">Deep-Dive B: Whitespace &amp; CS (821)</a></li></ul>
+    </div>
+    <div class="footer-col">
+      <h4>Cross-Domain Physics</h4>
+      <ul><li><a href="cross4-physics-map.html">4-Domain Synthesis</a></li><li><a href="deepdive-app-ph.html">Applied Physics (787)</a></li><li><a href="deepdive-optics.html">Optics &amp; Photonics (792)</a></li><li><a href="deepdive-quant-ph.html">Quantum Physics (794)</a></li></ul>
+    </div>
+    <div class="footer-col">
+      <h4>Observatory &amp; Methods</h4>
+      <ul>
+        <li><a href="index.html">Overview Directory</a></li>
+        <li><a href="methodology-and-caveats.html">Methodology, Benchmarks &amp; Caveats</a></li>
+        <li style="margin-top:6px;color:var(--subtle);">Non-monetized personal research observatory. Self-contained static HTML (0 external CDNs).</li>
+      </ul>
+    </div>
+  </div>
 </footer>
 </main>
 <script>

@@ -1,0 +1,149 @@
+{
+  "generated_at": "2026-12-13T06:21:47Z",
+  "phase_a_macro_4domains": {
+    "start_timestamp": "2026-12-12T12:06:24Z",
+    "end_timestamp": "2026-12-12T13:14:20Z",
+    "free_ssd_gib_before": 81.1,
+    "free_ssd_gib_after": 80.65,
+    "oai_total_elapsed_sec": 2057.37,
+    "oai_sets": {
+      "quant_ph": {
+        "set_spec": "physics:quant-ph",
+        "pages": 100,
+        "records_scanned": 129935,
+        "records_kept": 129935,
+        "elapsed_sec": 522.76
+      },
+      "physics_app_optics": {
+        "set_spec": "physics:physics",
+        "pages": 184,
+        "records_scanned": 237913,
+        "records_kept": 63784,
+        "elapsed_sec": 1534.61
+      }
+    },
+    "parquet_3fields_summary": {
+      "unique_papers": 174449,
+      "raw_lines": 193719,
+      "skipped_period": 9243,
+      "primary_app_ph": 11781,
+      "primary_optics": 27261,
+      "primary_quant_ph": 88376,
+      "has_app_ph": 24898,
+      "has_optics": 43411,
+      "has_quant_ph": 122620,
+      "has_condmat": 47847
+    },
+    "condmat_parquet_rows": 228790,
+    "unique_papers_union": 355392,
+    "qwen4_vocab_elapsed_sec": 1898.36,
+    "vocab_stats": {
+      "new_candidates_total": 2500,
+      "merged_vocab_total": 6973,
+      "new_ai_method": 56,
+      "new_physics_target": 848,
+      "new_noise": 1596
+    }
+  },
+  "phase_b_3domain_fulltext": {
+    "app_ph": {
+      "domain": "app_ph",
+      "started_at": "2026-12-12T14:39:56Z",
+      "ended_at": "2026-12-12T19:20:44Z",
+      "total_targets": 800,
+      "fetch": {
+        "started_at": "2026-12-12T14:39:56Z",
+        "ended_at": "2026-12-12T15:20:56Z",
+        "duration_sec": 2459.66,
+        "reused_cached": 440,
+        "newly_fetched": 360,
+        "ok_count": 790,
+        "html_count": 490,
+        "pdf_count": 300,
+        "failed_count": 10
+      },
+      "qwen4_extraction": {
+        "started_at": "2026-12-12T15:20:56Z",
+        "ended_at": "2026-12-12T19:20:44Z",
+        "duration_sec": 14388.13,
+        "newly_processed": 787,
+        "total_extracted": 787,
+        "failed_now": 3,
+        "sec_per_paper": 18.28
+      },
+      "ssd_free_gib": {
+        "before": 80.62,
+        "after_fetch": 80.49,
+        "after_extract": 79.79,
+        "final": 79.79
+      },
+      "carbon_brief_bytes": 18824
+    },
+    "optics": {
+      "domain": "optics",
+      "started_at": "2026-12-12T19:20:44Z",
+      "ended_at": "2026-12-13T00:36:41Z",
+      "total_targets": 800,
+      "fetch": {
+        "started_at": "2026-12-12T19:20:44Z",
+        "ended_at": "2026-12-12T20:37:53Z",
+        "duration_sec": 4629.15,
+        "reused_cached": 94,
+        "newly_fetched": 706,
+        "ok_count": 795,
+        "html_count": 480,
+        "pdf_count": 315,
+        "failed_count": 5
+      },
+      "qwen4_extraction": {
+        "started_at": "2026-12-12T20:37:53Z",
+        "ended_at": "2026-12-13T00:36:41Z",
+        "duration_sec": 14327.47,
+        "newly_processed": 792,
+        "total_extracted": 792,
+        "failed_now": 3,
+        "sec_per_paper": 18.09
+      },
+      "ssd_free_gib": {
+        "before": 79.79,
+        "after_fetch": 79.75,
+        "after_extract": 79.75,
+        "final": 79.75
+      },
+      "carbon_brief_bytes": 18547
+    },
+    "quant_ph": {
+      "domain": "quant_ph",
+      "started_at": "2026-12-13T00:36:41Z",
+      "ended_at": "2026-12-13T05:52:43Z",
+      "total_targets": 800,
+      "fetch": {
+        "started_at": "2026-12-13T00:36:41Z",
+        "ended_at": "2026-12-13T01:40:27Z",
+        "duration_sec": 3826.39,
+        "reused_cached": 2,
+        "newly_fetched": 798,
+        "ok_count": 797,
+        "html_count": 755,
+        "pdf_count": 42,
+        "failed_count": 3
+      },
+      "qwen4_extraction": {
+        "started_at": "2026-12-13T01:40:27Z",
+        "ended_at": "2026-12-13T05:52:43Z",
+        "duration_sec": 15135.45,
+        "newly_processed": 794,
+        "total_extracted": 794,
+        "failed_now": 3,
+        "sec_per_paper": 19.06
+      },
+      "ssd_free_gib": {
+        "before": 79.75,
+        "after_fetch": 79.71,
+        "after_extract": 79.07,
+        "final": 79.07
+      },
+      "carbon_brief_bytes": 18558
+    }
+  }
+}
