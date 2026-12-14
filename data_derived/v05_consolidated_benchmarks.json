@@ -1,0 +1,268 @@
+{
+  "generated_at": "2026-12-14T05:46:09Z",
+  "version": "v0.5",
+  "seven_domain_primary_macro_total": 354142,
+  "six_domain_unified_fulltext_total": 3570,
+  "phase1_deepaudit_total": 614,
+  "phase_a_and_b_v04": {
+    "generated_at": "2026-12-13T06:21:47Z",
+    "phase_a_macro_4domains": {
+      "start_timestamp": "2026-12-12T12:06:24Z",
+      "end_timestamp": "2026-12-12T13:14:20Z",
+      "free_ssd_gib_before": 81.1,
+      "free_ssd_gib_after": 80.65,
+      "oai_total_elapsed_sec": 2057.37,
+      "oai_sets": {
+        "quant_ph": {
+          "set_spec": "physics:quant-ph",
+          "pages": 100,
+          "records_scanned": 129935,
+          "records_kept": 129935,
+          "elapsed_sec": 522.76
+        },
+        "physics_app_optics": {
+          "set_spec": "physics:physics",
+          "pages": 184,
+          "records_scanned": 237913,
+          "records_kept": 63784,
+          "elapsed_sec": 1534.61
+        }
+      },
+      "parquet_3fields_summary": {
+        "unique_papers": 174449,
+        "raw_lines": 193719,
+        "skipped_period": 9243,
+        "primary_app_ph": 11781,
+        "primary_optics": 27261,
+        "primary_quant_ph": 88376,
+        "has_app_ph": 24898,
+        "has_optics": 43411,
+        "has_quant_ph": 122620,
+        "has_condmat": 47847
+      },
+      "condmat_parquet_rows": 228790,
+      "unique_papers_union": 355392,
+      "qwen4_vocab_elapsed_sec": 1898.36,
+      "vocab_stats": {
+        "new_candidates_total": 2500,
+        "merged_vocab_total": 6973,
+        "new_ai_method": 56,
+        "new_physics_target": 848,
+        "new_noise": 1596
+      }
+    },
+    "phase_b_3domain_fulltext": {
+      "app_ph": {
+        "domain": "app_ph",
+        "started_at": "2026-12-12T14:39:56Z",
+        "ended_at": "2026-12-12T19:20:44Z",
+        "total_targets": 800,
+        "fetch": {
+          "started_at": "2026-12-12T14:39:56Z",
+          "ended_at": "2026-12-12T15:20:56Z",
+          "duration_sec": 2459.66,
+          "reused_cached": 440,
+          "newly_fetched": 360,
+          "ok_count": 790,
+          "html_count": 490,
+          "pdf_count": 300,
+          "failed_count": 10
+        },
+        "qwen4_extraction": {
+          "started_at": "2026-12-12T15:20:56Z",
+          "ended_at": "2026-12-12T19:20:44Z",
+          "duration_sec": 14388.13,
+          "newly_processed": 787,
+          "total_extracted": 787,
+          "failed_now": 3,
+          "sec_per_paper": 18.28
+        },
+        "ssd_free_gib": {
+          "before": 80.62,
+          "after_fetch": 80.49,
+          "after_extract": 79.79,
+          "final": 79.79
+        },
+        "carbon_brief_bytes": 18824
+      },
+      "optics": {
+        "domain": "optics",
+        "started_at": "2026-12-12T19:20:44Z",
+        "ended_at": "2026-12-13T00:36:41Z",
+        "total_targets": 800,
+        "fetch": {
+          "started_at": "2026-12-12T19:20:44Z",
+          "ended_at": "2026-12-12T20:37:53Z",
+          "duration_sec": 4629.15,
+          "reused_cached": 94,
+          "newly_fetched": 706,
+          "ok_count": 795,
+          "html_count": 480,
+          "pdf_count": 315,
+          "failed_count": 5
+        },
+        "qwen4_extraction": {
+          "started_at": "2026-12-12T20:37:53Z",
+          "ended_at": "2026-12-13T00:36:41Z",
+          "duration_sec": 14327.47,
+          "newly_processed": 792,
+          "total_extracted": 792,
+          "failed_now": 3,
+          "sec_per_paper": 18.09
+        },
+        "ssd_free_gib": {
+          "before": 79.79,
+          "after_fetch": 79.75,
+          "after_extract": 79.75,
+          "final": 79.75
+        },
+        "carbon_brief_bytes": 18547
+      },
+      "quant_ph": {
+        "domain": "quant_ph",
+        "started_at": "2026-12-13T00:36:41Z",
+        "ended_at": "2026-12-13T05:52:43Z",
+        "total_targets": 800,
+        "fetch": {
+          "started_at": "2026-12-13T00:36:41Z",
+          "ended_at": "2026-12-13T01:40:27Z",
+          "duration_sec": 3826.39,
+          "reused_cached": 2,
+          "newly_fetched": 798,
+          "ok_count": 797,
+          "html_count": 755,
+          "pdf_count": 42,
+          "failed_count": 3
+        },
+        "qwen4_extraction": {
+          "started_at": "2026-12-13T01:40:27Z",
+          "ended_at": "2026-12-13T05:52:43Z",
+          "duration_sec": 15135.45,
+          "newly_processed": 794,
+          "total_extracted": 794,
+          "failed_now": 3,
+          "sec_per_paper": 19.06
+        },
+        "ssd_free_gib": {
+          "before": 79.75,
+          "after_fetch": 79.71,
+          "after_extract": 79.07,
+          "final": 79.07
+        },
+        "carbon_brief_bytes": 18558
+      }
+    }
+  },
+  "phase1_deepaudits": {
+    "generated_at": "2026-12-13T10:13:28Z",
+    "pipeline_started_at": "2026-12-13T06:58:27Z",
+    "pipeline_ended_at": "2026-12-13T10:13:01Z",
+    "free_ssd_gib_before": 79.03,
+    "free_ssd_gib_after": 79.04,
+    "task_1a_agentic": {
+      "started_at": "2026-12-13T06:58:27Z",
+      "ended_at": "2026-12-13T07:40:33Z",
+      "total_targets": 139,
+      "total_extracted": 139,
+      "newly_processed": 139,
+      "failed_count": 4,
+      "duration_sec": 2526.42,
+      "sec_per_paper": 18.18
+    },
+    "task_1b_diffsim": {
+      "started_at": "2026-12-13T07:40:33Z",
+      "ended_at": "2026-12-13T10:13:01Z",
+      "total_targets": 475,
+      "total_extracted": 475,
+      "newly_processed": 475,
+      "failed_count": 4,
+      "duration_sec": 9147.51,
+      "sec_per_paper": 19.26
+    },
+    "brief_bytes": {
+      "audit_1a_agentic_brief.json": 20981,
+      "audit_1b_diffsim_brief.json": 20798
+    }
+  },
+  "phase2_adjacent_fields": {
+    "generated_at": "2026-12-13T21:57:28Z",
+    "free_ssd_gib_before_stage1": 79.01,
+    "free_ssd_gib_after_stage4": 72.25,
+    "stage1_oai_elapsed_sec": 2150.26,
+    "stage1_parquet_summary": {
+      "unique_papers": 86420,
+      "raw_lines": 92169,
+      "skipped_period": 5619,
+      "primary_chem_ph": 11890,
+      "primary_ins_det": 11691,
+      "primary_eess_sy": 28006,
+      "has_chem_ph": 21270,
+      "has_ins_det": 17831,
+      "has_eess_sy": 47613
+    },
+    "stage3_totals": {
+      "total_targets": 1200,
+      "total_fetched_ok": 1197,
+      "total_extracted": 1197,
+      "total_fetch_duration_sec": 3998.51,
+      "total_extract_duration_sec": 29528.67,
+      "mean_sec_per_paper": 24.67
+    },
+    "by_domain": {
+      "chem_ph": {
+        "domain": "chem_ph",
+        "started_at": "2026-12-13T12:38:38Z",
+        "ended_at": "2026-12-13T15:32:27Z",
+        "targets": 400,
+        "fetched_ok": 400,
+        "html": 326,
+        "pdf": 74,
+        "fetch_fail": 0,
+        "fetch_duration_sec": 0.06,
+        "extracted": 400,
+        "llm_fail": 10,
+        "extract_duration_sec": 10426.94,
+        "sec_per_paper": 26.07,
+        "ssd_free_gib_before": 75.74,
+        "ssd_free_gib_after": 71.74,
+        "brief_bytes": 16249
+      },
+      "ins_det": {
+        "domain": "ins_det",
+        "started_at": "2026-12-13T15:32:28Z",
+        "ended_at": "2026-12-13T18:49:39Z",
+        "targets": 400,
+        "fetched_ok": 400,
+        "html": 354,
+        "pdf": 46,
+        "fetch_fail": 0,
+        "fetch_duration_sec": 2008.81,
+        "extracted": 400,
+        "llm_fail": 7,
+        "extract_duration_sec": 9822.7,
+        "sec_per_paper": 24.56,
+        "ssd_free_gib_before": 71.74,
+        "ssd_free_gib_after": 72.68,
+        "brief_bytes": 17620
+      },
+      "eess_sy": {
+        "domain": "eess_sy",
+        "started_at": "2026-12-13T18:49:39Z",
+        "ended_at": "2026-12-13T21:57:28Z",
+        "targets": 400,
+        "fetched_ok": 397,
+        "html": 359,
+        "pdf": 38,
+        "fetch_fail": 3,
+        "fetch_duration_sec": 1989.64,
+        "extracted": 397,
+        "llm_fail": 4,
+        "extract_duration_sec": 9279.03,
+        "sec_per_paper": 23.37,
+        "ssd_free_gib_before": 72.68,
+        "ssd_free_gib_after": 72.25,
+        "brief_bytes": 14544
+      }
+    }
+  }
+}

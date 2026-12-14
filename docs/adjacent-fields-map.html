@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>7-Domain &amp; Adjacent Synthesis — Physics AI Observatory</title>
+<style>
+:root {
+  --bg: #f8fafc;
+  --card: #ffffff;
+  --ink: #0f172a;
+  --muted: #475569;
+  --subtle: #64748b;
+  --line: #e2e8f0;
+  --soft: #f1f5f9;
+  --accent: #2563eb;
+  --accent-soft: #eff6ff;
+  --warm: #dc2626;
+  --warm-soft: #fef2f2;
+  --green: #059669;
+  --green-soft: #ecfdf5;
+  --amber: #b45309;
+  --amber-soft: #fffbeb;
+  --violet: #7c3aed;
+  --violet-soft: #f5f3ff;
+  --teal: #0d9488;
+  --teal-soft: #f0fdfa;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  background: var(--bg);
+  color: var(--ink);
+  line-height: 1.62;
+  font-size: 15px;
+}
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+code, pre { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
+code { background: var(--soft); padding: 1px 5px; border-radius: 4px; font-size: 0.86em; }
+.topbar {
+  position: sticky; top: 0; z-index: 40;
+  background: rgba(255,255,255,0.96); backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--line);
+}
+.topbar-inner {
+  max-width: 1140px; margin: 0 auto; padding: 10px 20px;
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
+}
+.brand { font-weight: 700; color: var(--ink); font-size: 0.96rem; letter-spacing: -0.01em; }
+.brand span { color: var(--accent); }
+nav.nav-groups { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+nav.nav-groups > a, nav.nav-groups details > summary {
+  color: var(--muted); font-size: 0.84rem; font-weight: 500;
+  padding: 5px 11px; border-radius: 999px; border: 1px solid transparent;
+  cursor: pointer; list-style: none; user-select: none;
+}
+nav.nav-groups details > summary::-webkit-details-marker { display: none; }
+nav.nav-groups > a:hover, nav.nav-groups details > summary:hover {
+  background: var(--soft); color: var(--ink); text-decoration: none;
+}
+nav.nav-groups > a.active, nav.nav-groups details.active > summary {
+  background: var(--ink); color: #fff;
+}
+nav.nav-groups details { position: relative; }
+nav.nav-groups details .drop-menu {
+  position: absolute; top: calc(100% + 6px); left: 0; min-width: 260px;
+  background: var(--card); border: 1px solid var(--line); border-radius: 12px;
+  box-shadow: 0 10px 26px rgba(15,23,42,0.10); padding: 6px; z-index: 50;
+  display: flex; flex-direction: column; gap: 2px;
+}
+nav.nav-groups details .drop-menu a {
+  padding: 7px 10px; border-radius: 8px; color: var(--ink); font-size: 0.83rem; font-weight: 500;
+}
+nav.nav-groups details .drop-menu a:hover { background: var(--soft); text-decoration: none; }
+nav.nav-groups details .drop-menu a.active { background: var(--accent-soft); color: var(--accent); font-weight: 700; }
+.subnav { background: var(--soft); border-bottom: 1px solid var(--line); }
+.subnav-inner {
+  max-width: 1140px; margin: 0 auto; padding: 7px 20px;
+  display: flex; flex-wrap: wrap; align-items: center; gap: 6px;
+}
+.subnav-label { font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: var(--subtle); margin-right: 4px; }
+.subnav a { font-size: 0.81rem; color: var(--muted); padding: 3px 10px; border-radius: 999px; }
+.subnav a:hover { background: #fff; color: var(--ink); text-decoration: none; }
+.subnav a.active { background: var(--accent); color: #fff; font-weight: 600; }
+.wrap { max-width: 1140px; margin: 0 auto; padding: 28px 20px 64px; }
+header.hero { margin-bottom: 22px; }
+.eyebrow {
+  display: inline-block; font-size: 0.74rem; font-weight: 700;
+  text-transform: uppercase; letter-spacing: 0.06em;
+  color: var(--accent); background: var(--accent-soft);
+  padding: 3px 10px; border-radius: 999px; margin-bottom: 10px;
+}
+h1 { font-size: 1.78rem; line-height: 1.25; margin: 0 0 8px; letter-spacing: -0.02em; }
+h2 { font-size: 1.2rem; margin: 0 0 8px; letter-spacing: -0.01em; }
+h3 { font-size: 1.0rem; margin: 12px 0 6px; }
+.lead { color: var(--muted); font-size: 0.95rem; margin: 0; max-width: 920px; }
+.kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin: 20px 0 24px; }
+.kpi { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 15px 17px; }
+.kpi .k-label { font-size: 0.78rem; color: var(--muted); font-weight: 500; }
+.kpi .k-val { font-size: 1.52rem; font-weight: 800; margin: 4px 0 3px; font-variant-numeric: tabular-nums; }
+.kpi .k-sub { font-size: 0.78rem; color: var(--subtle); }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 20px 22px; margin-bottom: 20px; }
+.sec-desc { color: var(--muted); font-size: 0.88rem; margin: 0 0 14px; }
+.notice {
+  background: var(--amber-soft); border: 1px solid #fde68a; border-left: 4px solid var(--amber);
+  border-radius: 10px; padding: 12px 15px; font-size: 0.86rem; color: #78350f; margin-bottom: 18px;
+}
+.caveat-box {
+  background: var(--soft); border: 1px solid var(--line); border-radius: 12px; padding: 16px 18px;
+  font-size: 0.86rem; color: var(--muted);
+}
+.caveat-box ul { margin: 6px 0 0; padding-left: 18px; }
+.caveat-box li { margin-bottom: 6px; }
+.grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 16px; }
+.grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 14px; }
+.subcard { background: var(--bg); border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; }
+.badge {
+  display: inline-block; font-size: 0.72rem; font-weight: 700; padding: 2px 8px;
+  border-radius: 999px; background: var(--soft); color: var(--muted); margin: 0 4px 4px 0;
+}
+.badge.blue { background: var(--accent-soft); color: var(--accent); }
+.badge.green { background: var(--green-soft); color: var(--green); }
+.badge.amber { background: var(--amber-soft); color: var(--amber); }
+.badge.violet { background: var(--violet-soft); color: var(--violet); }
+.badge.warm { background: var(--warm-soft); color: var(--warm); }
+.badge.teal { background: var(--teal-soft); color: var(--teal); }
+table { width: 100%; border-collapse: collapse; font-size: 0.84rem; }
+th, td { padding: 8px 10px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+th { font-size: 0.76rem; text-transform: uppercase; letter-spacing: 0.04em; color: var(--subtle); background: var(--bg); }
+td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
+.svg-wrap { width: 100%; overflow-x: auto; }
+.svg-wrap svg { display: block; max-width: 100%; height: auto; }
+.spotlight-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(330px, 1fr)); gap: 14px; }
+.spot-card { background: var(--bg); border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; display: flex; flex-direction: column; gap: 6px; }
+.spot-title { font-weight: 700; font-size: 0.92rem; color: var(--ink); line-height: 1.35; }
+.spot-quote { font-size: 0.82rem; color: var(--muted); font-style: italic; border-left: 3px solid var(--line); padding-left: 10px; margin: 4px 0; }
+.tabs { display: flex; gap: 8px; margin-bottom: 14px; flex-wrap: wrap; }
+.tab-btn {
+  padding: 8px 16px; border: 1px solid var(--line); border-radius: 999px;
+  background: #fff; color: var(--muted); font-weight: 600; font-size: 0.86rem; cursor: pointer;
+}
+.tab-btn.active { background: var(--ink); color: #fff; border-color: var(--ink); }
+.controls { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; align-items: center; }
+.controls input, .controls select {
+  padding: 7px 10px; border: 1px solid var(--line); border-radius: 8px;
+  font-size: 0.83rem; background: #fff; color: var(--ink);
+}
+.controls input { min-width: 220px; flex: 1; }
+.exp-meta { font-size: 0.82rem; color: var(--subtle); margin-bottom: 10px; }
+.exp-list { display: grid; grid-template-columns: 1fr; gap: 10px; }
+.exp-item { background: var(--bg); border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; }
+.exp-pager { display: flex; gap: 8px; align-items: center; margin-top: 12px; font-size: 0.83rem; }
+.exp-pager button {
+  padding: 5px 12px; border: 1px solid var(--line); background: #fff; border-radius: 8px;
+  cursor: pointer; font-size: 0.82rem;
+}
+.exp-pager button:disabled { opacity: 0.45; cursor: default; }
+footer.site-footer {
+  border-top: 1px solid var(--line); background: #fff; margin-top: 40px; padding: 28px 20px;
+}
+.footer-inner {
+  max-width: 1140px; margin: 0 auto;
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 20px;
+  font-size: 0.82rem; color: var(--muted);
+}
+.footer-col h4 { margin: 0 0 8px; font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--ink); }
+.footer-col ul { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 5px; }
+.footer-col a { color: var(--muted); }
+.footer-col a:hover { color: var(--accent); }
+
+</style>
+</head>
+<body>
+<div class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="index.html">Physics &times; <span>AI Observatory</span></a>
+    <nav class="nav-groups" aria-label="Primary navigation">
+      <a href="index.html" class="">Overview</a>
+      <details class="">
+        <summary>cond-mat Series &#9662;</summary>
+        <div class="drop-menu"><a href="part1-macro-map.html" class="">Part 1: 10-Year Macro Map</a><a href="part2-recent-pulse.html" class="">Part 2: Recent Pulse</a><a href="part3-fulltext-evidence.html" class="">Part 3: Full-Text Audit</a><a href="deepdive-sdl.html" class="">Deep-Dive A: SDL (82)</a><a href="deepdive-whitespace-csflow.html" class="">Deep-Dive B: Whitespace & CS (821)</a></div>
+      </details>
+      <details class="">
+        <summary>Core Physics &#9662;</summary>
+        <div class="drop-menu"><a href="cross4-physics-map.html" class="">4-Domain Synthesis Map</a><a href="deepdive-app-ph.html" class="">Applied Physics (787)</a><a href="deepdive-optics.html" class="">Optics & Photonics (792)</a><a href="deepdive-quant-ph.html" class="">Quantum Physics (794)</a><a href="deepaudit-agentic-diffsim.html" class="">Deep Audits: Agentic & DiffSim (614)</a></div>
+      </details>
+      <details class="active">
+        <summary>Adjacent Fields &#9662;</summary>
+        <div class="drop-menu"><a href="adjacent-fields-map.html" class="active">7-Domain & Adjacent Synthesis</a><a href="deepdive-chem-ph.html" class="">Chemical Physics (400)</a><a href="deepdive-ins-det.html" class="">Instrumentation & Detectors (400)</a><a href="deepdive-eess-sy.html" class="">Systems & Control (397)</a></div>
+      </details>
+      <a href="methodology-and-caveats.html" class="">Methodology &amp; Caveats</a>
+    </nav>
+  </div>
+</div>
+<div class="subnav"><div class="subnav-inner"><span class="subnav-label">Adjacent Fields:</span><a href="adjacent-fields-map.html" class="active">7-Domain & Adjacent Synthesis</a><a href="deepdive-chem-ph.html" class="">Chemical Physics (400)</a><a href="deepdive-ins-det.html" class="">Instrumentation & Detectors (400)</a><a href="deepdive-eess-sy.html" class="">Systems & Control (397)</a></div></div>
+<main class="wrap">
+
+  <header class="hero">
+    <div class="eyebrow">Adjacent Fields &middot; 7-Domain Macro &amp; 6-Domain Unified Synthesis</div>
+    <h1>The 35-Point Hardware Cliff &amp; Disciplinary Openness Across Seven Domains</h1>
+    <p class="lead">
+      Extending the observatory into <code>physics.chem-ph</code>, <code>physics.ins-det</code>, and <code>eess.SY</code>
+      reveals two structural laws across <strong>7 macro domains (354,142 primary papers)</strong> and <strong>6 unified full-text domains (3,570 extractions)</strong>:
+      (1) physical validation splits sharply into a <strong>Hardware-Grounded Tier (55.0%&ndash;58.3%)</strong> vs. a <strong>Simulation-Dominated Tier (13.9%&ndash;20.2%)</strong>, inversely correlated with macro AI penetration;
+      (2) openness is disciplinary, not CS-driven&mdash;<code>chem-ph</code> reaches <strong>53.5%</strong> raw open code/data while <code>eess.SY</code> (100.0% <code>cs.SY</code> alias) posts the lowest rate at <strong>21.7%</strong>.
+    </p>
+  </header>
+
+  <div class="kpis">
+    <div class="kpi">
+      <div class="k-label">7-Domain Primary Macro Corpus</div>
+      <div class="k-val">354,142</div>
+      <div class="k-sub">Disjoint primary papers (2016&ndash;2026*; Phase 2 harvest = 86,420)</div>
+    </div>
+    <div class="kpi">
+      <div class="k-label">Fastest Physics AI Surge</div>
+      <div class="k-val">39.10%</div>
+      <div class="k-sub"><code>physics.chem-ph</code> in 2026* (41.77% in 2026-Q4*; 6.1&times; vs 2016)</div>
+    </div>
+    <div class="kpi">
+      <div class="k-label">6-Domain Bimodal Hardware Cliff</div>
+      <div class="k-val">55.0%&ndash;58.3% vs 13.9%&ndash;20.2%</div>
+      <div class="k-sub"><code>optics/app-ph/ins-det</code> vs <code>quant-ph/chem-ph/eess.SY</code></div>
+    </div>
+    <div class="kpi">
+      <div class="k-label">Openness Spread (6 Domains)</div>
+      <div class="k-val">53.5% vs 21.7%</div>
+      <div class="k-sub"><code>chem-ph</code> raw open vs <code>eess.SY</code> (0.0% <code>upon_request</code>)</div>
+    </div>
+  </div>
+
+  <div class="notice">
+    <strong>Mandatory Methodological Caveats:</strong>
+    (1) <code>eess.SY</code> is an official arXiv alias of <code>cs.SY</code> (<strong>100.0%</strong> <code>cs.*</code>) and shows classical multi-agent/control lexical overlap since 2016 (dashed line <code>&dagger;</code>).
+    (2) Phase 2&rsquo;s merged <code>classical_baseline_and_breakeven</code> enum (22%&ndash;28%) is <strong>non-comparable</strong> to Phase 1-B&rsquo;s separated <code>1.9%</code> explicit break-even disclosure.
+    (3) <code>cond-mat</code> Track B used a targeted 3-cohort design and is excluded from the 6-domain unified full-text axis.
+  </div>
+
+  <section class="card">
+    <h2>Part A &middot; 7-Domain 10-Year Macro Overview (354,142 Primary Papers)</h2>
+    <div class="grid-2">
+      <div>
+        <h3>1. AI Penetration Trajectory (2016 &rarr; 2026*)</h3>
+        <div class="svg-wrap"><svg viewBox="0 0 540 250" role="img"><line x1="46" y1="218.0" x2="390" y2="218.0" stroke="#e2e8f0" stroke-width="1"/><text x="40" y="222.0" text-anchor="end" font-size="10" fill="#64748b">0%</text><line x1="46" y1="179.5" x2="390" y2="179.5" stroke="#e2e8f0" stroke-width="1"/><text x="40" y="183.5" text-anchor="end" font-size="10" fill="#64748b">10%</text><line x1="46" y1="141.1" x2="390" y2="141.1" stroke="#e2e8f0" stroke-width="1"/><text x="40" y="145.1" text-anchor="end" font-size="10" fill="#64748b">20%</text><line x1="46" y1="102.6" x2="390" y2="102.6" stroke="#e2e8f0" stroke-width="1"/><text x="40" y="106.6" text-anchor="end" font-size="10" fill="#64748b">30%</text><line x1="46" y1="64.2" x2="390" y2="64.2" stroke="#e2e8f0" stroke-width="1"/><text x="40" y="68.2" text-anchor="end" font-size="10" fill="#64748b">40%</text><line x1="46" y1="25.7" x2="390" y2="25.7" stroke="#e2e8f0" stroke-width="1"/><text x="40" y="29.7" text-anchor="end" font-size="10" fill="#64748b">50%</text><text x="46.0" y="240" text-anchor="middle" font-size="10.5" fill="#475569">2016</text><text x="293.7" y="240" text-anchor="middle" font-size="10.5" fill="#475569">2025</text><text x="390.0" y="240" text-anchor="middle" font-size="10.5" fill="#475569">2026*</text><polyline fill="none" stroke="#64748b" stroke-width="2.2" stroke-dasharray="5,4" points="46.0,125.9 293.7,51.8 390.0,36.3"/><circle cx="46.0" cy="125.9" r="3" fill="#64748b"/><circle cx="293.7" cy="51.8" r="3" fill="#64748b"/><circle cx="390.0" cy="36.3" r="3" fill="#64748b"/><text x="396.0" y="40.3" font-size="10" font-weight="600" fill="#64748b">eess.SY† (alias cs.SY) 47.2%</text><polyline fill="none" stroke="#7c3aed" stroke-width="2.2" points="46.0,193.2 293.7,98.0 390.0,67.6"/><circle cx="46.0" cy="193.2" r="3" fill="#7c3aed"/><circle cx="293.7" cy="98.0" r="3" fill="#7c3aed"/><circle cx="390.0" cy="67.6" r="3" fill="#7c3aed"/><text x="396.0" y="71.6" font-size="10" font-weight="600" fill="#7c3aed">physics.chem-ph 39.1%</text><polyline fill="none" stroke="#2563eb" stroke-width="2.2" points="46.0,205.5 293.7,139.7 390.0,133.5"/><circle cx="46.0" cy="205.5" r="3" fill="#2563eb"/><circle cx="293.7" cy="139.7" r="3" fill="#2563eb"/><circle cx="390.0" cy="133.5" r="3" fill="#2563eb"/><text x="396.0" y="137.5" font-size="10" font-weight="600" fill="#2563eb">quant-ph 22.0%</text><polyline fill="none" stroke="#059669" stroke-width="2.2" points="46.0,208.8 293.7,171.5 390.0,158.2"/><circle cx="46.0" cy="208.8" r="3" fill="#059669"/><circle cx="293.7" cy="171.5" r="3" fill="#059669"/><circle cx="390.0" cy="158.2" r="3" fill="#059669"/><text x="396.0" y="162.2" font-size="10" font-weight="600" fill="#059669">physics.ins-det 15.6%</text><polyline fill="none" stroke="#0d9488" stroke-width="2.2" points="46.0,218.0 293.7,166.2 390.0,158.4"/><circle cx="46.0" cy="218.0" r="3" fill="#0d9488"/><circle cx="293.7" cy="166.2" r="3" fill="#0d9488"/><circle cx="390.0" cy="158.4" r="3" fill="#0d9488"/><text x="396.0" y="162.4" font-size="10" font-weight="600" fill="#0d9488">physics.app-ph* 15.5%</text><polyline fill="none" stroke="#b45309" stroke-width="2.2" points="46.0,212.3 293.7,164.5 390.0,161.2"/><circle cx="46.0" cy="212.3" r="3" fill="#b45309"/><circle cx="293.7" cy="164.5" r="3" fill="#b45309"/><circle cx="390.0" cy="161.2" r="3" fill="#b45309"/><text x="396.0" y="165.2" font-size="10" font-weight="600" fill="#b45309">physics.optics 14.8%</text><polyline fill="none" stroke="#dc2626" stroke-width="2.2" points="46.0,211.2 293.7,180.1 390.0,167.8"/><circle cx="46.0" cy="211.2" r="3" fill="#dc2626"/><circle cx="293.7" cy="180.1" r="3" fill="#dc2626"/><circle cx="390.0" cy="167.8" r="3" fill="#dc2626"/><text x="396.0" y="171.8" font-size="10" font-weight="600" fill="#dc2626">cond-mat 13.0%</text></svg></div>
+      </div>
+      <div>
+        <h3>2. 2026* Specialized Method Peaks (% of AI Papers)</h3>
+        <div class="svg-wrap"><svg viewBox="0 0 540 226" role="img"><text x="167" y="27" text-anchor="end" font-size="11.5" fill="#334155">chem-ph: mlip</text><rect x="175" y="16" width="280" height="15" rx="4" fill="#f1f5f9"/><rect x="175" y="16" width="233.3" height="15" rx="4" fill="#7c3aed"/><text x="463" y="27" font-size="11.5" font-weight="700" fill="#0f172a">23.0%</text><text x="167" y="55" text-anchor="end" font-size="11.5" fill="#334155">cond-mat: mlip</text><rect x="175" y="44" width="280" height="15" rx="4" fill="#f1f5f9"/><rect x="175" y="44" width="210.0" height="15" rx="4" fill="#dc2626"/><text x="463" y="55" font-size="11.5" font-weight="700" fill="#0f172a">20.7%</text><text x="167" y="83" text-anchor="end" font-size="11.5" fill="#334155">ins-det: generative</text><rect x="175" y="72" width="280" height="15" rx="4" fill="#f1f5f9"/><rect x="175" y="72" width="121.7" height="15" rx="4" fill="#059669"/><text x="463" y="83" font-size="11.5" font-weight="700" fill="#0f172a">12.0%</text><text x="167" y="111" text-anchor="end" font-size="11.5" fill="#334155">chem-ph: gnn</text><rect x="175" y="100" width="280" height="15" rx="4" fill="#f1f5f9"/><rect x="175" y="100" width="93.3" height="15" rx="4" fill="#7c3aed"/><text x="463" y="111" font-size="11.5" font-weight="700" fill="#0f172a">9.2%</text><text x="167" y="139" text-anchor="end" font-size="11.5" fill="#334155">eess.SY: phys_opt</text><rect x="175" y="128" width="280" height="15" rx="4" fill="#f1f5f9"/><rect x="175" y="128" width="280.0" height="15" rx="4" fill="#64748b"/><text x="463" y="139" font-size="11.5" font-weight="700" fill="#0f172a">27.6%</text><text x="167" y="167" text-anchor="end" font-size="11.5" fill="#334155">quant-ph: phys_opt</text><rect x="175" y="156" width="280" height="15" rx="4" fill="#f1f5f9"/><rect x="175" y="156" width="260.7" height="15" rx="4" fill="#2563eb"/><text x="463" y="167" font-size="11.5" font-weight="700" fill="#0f172a">25.7%</text><text x="167" y="195" text-anchor="end" font-size="11.5" fill="#334155">app-ph: phys_opt</text><rect x="175" y="184" width="280" height="15" rx="4" fill="#f1f5f9"/><rect x="175" y="184" width="239.4" height="15" rx="4" fill="#0d9488"/><text x="463" y="195" font-size="11.5" font-weight="700" fill="#0f172a">23.6%</text></svg></div>
+      </div>
+    </div>
+    <div style="overflow-x:auto;margin-top:14px;">
+      <table>
+        <thead><tr><th>Domain</th><th class="num">Primary Total</th><th class="num">AI Total</th><th class="num">2016 AI %</th><th class="num">2025 AI %</th><th class="num">2026* AI %</th><th class="num">2026-Q4*</th><th class="num">2026* cs.* %</th><th>Leading 2026* Methods</th></tr></thead>
+        <tbody>
+          <tr><td><code>cond-mat</code> (excl. dis-nn)</td><td class="num">175,137</td><td class="num">10,994</td><td class="num">1.78%</td><td class="num">9.86%</td><td class="num"><strong>13.04%</strong></td><td class="num">14.83%</td><td class="num">2.37%</td><td>classic_ml 50.3%, <strong>mlip 20.7%</strong>, phys_opt 10.0%, llm 8.3%</td></tr>
+          <tr><td><code>physics.optics</code></td><td class="num">27,261</td><td class="num">2,253</td><td class="num">1.48%</td><td class="num">13.92%</td><td class="num"><strong>14.76%</strong></td><td class="num">15.48%</td><td class="num">3.67%</td><td>classic_ml 20.9%, phys_opt 16.6%, llm 5.5%, gen 4.1%</td></tr>
+          <tr><td><code>physics.app-ph</code>*</td><td class="num">11,781</td><td class="num">1,018</td><td class="num">0.00%*</td><td class="num">13.46%</td><td class="num"><strong>15.49%</strong></td><td class="num">12.78%</td><td class="num">5.54%</td><td>classic_ml 29.3%, phys_opt 23.6%, mlip 4.1%, llm 3.3%</td></tr>
+          <tr><td><code>physics.ins-det</code></td><td class="num">11,691</td><td class="num">887</td><td class="num">2.40%</td><td class="num">12.09%</td><td class="num"><strong>15.55%</strong></td><td class="num">18.69%</td><td class="num">4.76%</td><td>classic_ml 43.7%, <strong>generative 12.0%</strong>, phys_opt 10.9%, llm 9.3%</td></tr>
+          <tr><td><code>quant-ph</code></td><td class="num">88,376</td><td class="num">13,628</td><td class="num">3.24%</td><td class="num">20.36%</td><td class="num"><strong>21.98%</strong></td><td class="num">22.40%</td><td class="num">13.99%</td><td>classic_ml 34.0%, phys_opt 25.7%, gen 7.3%, llm 4.1%</td></tr>
+          <tr><td><code>physics.chem-ph</code></td><td class="num">11,890</td><td class="num">2,660</td><td class="num">6.46%</td><td class="num">31.19%</td><td class="num"><strong>39.10%</strong></td><td class="num"><strong>41.77%</strong></td><td class="num">11.19%</td><td>classic_ml 57.2%, <strong>mlip 23.0%</strong>, llm 10.5%, <strong>gnn 9.2%</strong></td></tr>
+          <tr><td><code>eess.SY</code>&dagger; (alias cs.SY)</td><td class="num">28,006</td><td class="num">10,672</td><td class="num">23.95%&dagger;</td><td class="num">43.20%</td><td class="num"><strong>47.23%&dagger;</strong></td><td class="num">47.50%&dagger;</td><td class="num"><strong>100.0%&dagger;</strong></td><td>phys_opt 27.6%, llm 18.5%&dagger;, classic_ml 18.1%, gen 4.4%</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>Part B &middot; 6-Domain Unified Full-Text Synthesis (N = 3,570 Extractions)</h2>
+    <div class="grid-2">
+      <div>
+        <h3>3. Validation Depth Cliff (HW+Mixed vs Sim+Toy)</h3>
+        <div class="svg-wrap"><svg viewBox="0 0 540 226" role="img"><rect x="10" y="6" width="10" height="10" rx="2" fill="#059669"/><text x="24" y="15" font-size="10.5" fill="#475569">Pure Physical HW</text><rect x="135.2" y="6" width="10" height="10" rx="2" fill="#0d9488"/><text x="149.2" y="15" font-size="10.5" fill="#475569">Mixed HW+Sim</text><rect x="235.6" y="6" width="10" height="10" rx="2" fill="#94a3b8"/><text x="249.6" y="15" font-size="10.5" fill="#475569">Sim + Toy Only</text><rect x="348.4" y="6" width="10" height="10" rx="2" fill="#cbd5e1"/><text x="362.4" y="15" font-size="10.5" fill="#475569">Not Stated</text><text x="127" y="46" text-anchor="end" font-size="11.5" font-weight="600" fill="#0f172a">physics.optics (792)</text><rect x="135.0" y="34" width="108.8" height="17" fill="#059669"/><text x="189.4" y="46" text-anchor="middle" font-size="10" font-weight="700" fill="#fff">34.0%</text><rect x="243.8" y="34" width="78.1" height="17" fill="#0d9488"/><text x="282.8" y="46" text-anchor="middle" font-size="10" font-weight="700" fill="#fff">24.4%</text><rect x="321.9" y="34" width="123.2" height="17" fill="#94a3b8"/><text x="383.5" y="46" text-anchor="middle" font-size="10" font-weight="700" fill="#fff">38.5%</text><rect x="445.1" y="34" width="9.9" height="17" fill="#cbd5e1"/><text x="463" y="46" font-size="10.5" fill="#475569">58.3% HW+Mix</text><text x="127" y="76" text-anchor="end" font-size="11.5" font-weight="600" fill="#0f172a">physics.app-ph (787)</text><rect x="135.0" y="64" width="94.4" height="17" fill="#059669"/><text x="182.2" y="76" text-anchor="middle" font-size="10" font-weight="700" fill="#fff">29.5%</text><rect x="229.4" y="64" width="85.8" height="17" fill="#0d9488"/><text x="272.3" y="76" text-anchor="middle" font-size="10" font-weight="700" fill="#fff">26.8%</text><rect x="315.2" y="64" width="120.3" height="17" fill="#94a3b8"/><text x="375.3" y="76" text-anchor="middle" font-size="10" font-weight="700" fill="#fff">37.6%</text><rect x="435.5" y="64" width="19.5" height="17" fill="#cbd5e1"/><text x="463" y="76" font-size="10.5" fill="#475569">56.3% HW+Mix</text><text x="127" y="106" text-anchor="end" font-size="11.5" font-weight="600" fill="#0f172a">physics.ins-det (400)</text><rect x="135.0" y="94" width="111.4" height="17" fill="#059669"/><text x="190.7" y="106" text-anchor="middle" font-size="10" font-weight="700" fill="#fff">34.8%</text><rect x="246.4" y="94" width="65.0" height="17" fill="#0d9488"/><text x="278.8" y="106" text-anchor="middle" font-size="10" font-weight="700" fill="#fff">20.3%</text><rect x="311.3" y="94" width="130.6" height="17" fill="#94a3b8"/><text x="376.6" y="106" text-anchor="middle" font-size="10" font-weight="700" fill="#fff">40.8%</text><rect x="441.9" y="94" width="13.8" height="17" fill="#cbd5e1"/><text x="463" y="106" font-size="10.5" fill="#475569">55.0% HW+Mix</text><text x="127" y="136" text-anchor="end" font-size="11.5" font-weight="600" fill="#0f172a">quant-ph (794)</text><rect x="135.0" y="124" width="18.2" height="17" fill="#059669"/><rect x="153.2" y="124" width="46.4" height="17" fill="#0d9488"/><text x="176.4" y="136" text-anchor="middle" font-size="10" font-weight="700" fill="#fff">14.5%</text><rect x="199.6" y="124" width="246.4" height="17" fill="#94a3b8"/><text x="322.8" y="136" text-anchor="middle" font-size="10" font-weight="700" fill="#fff">77.0%</text><rect x="446.0" y="124" width="9.3" height="17" fill="#cbd5e1"/><text x="463" y="136" font-size="10.5" fill="#475569">20.2% HW+Mix</text><text x="127" y="166" text-anchor="end" font-size="11.5" font-weight="600" fill="#0f172a">physics.chem-ph (400)</text><rect x="135.0" y="154" width="7.4" height="17" fill="#059669"/><rect x="142.4" y="154" width="46.4" height="17" fill="#0d9488"/><text x="165.6" y="166" text-anchor="middle" font-size="10" font-weight="700" fill="#fff">14.5%</text><rect x="188.8" y="154" width="249.0" height="17" fill="#94a3b8"/><text x="313.2" y="166" text-anchor="middle" font-size="10" font-weight="700" fill="#fff">77.8%</text><rect x="437.7" y="154" width="17.6" height="17" fill="#cbd5e1"/><text x="463" y="166" font-size="10.5" fill="#475569">16.8% HW+Mix</text><text x="127" y="196" text-anchor="end" font-size="11.5" font-weight="600" fill="#0f172a">eess.SY (397)</text><rect x="135.0" y="184" width="19.2" height="17" fill="#059669"/><rect x="154.2" y="184" width="25.0" height="17" fill="#0d9488"/><rect x="179.2" y="184" width="253.8" height="17" fill="#94a3b8"/><text x="306.0" y="196" text-anchor="middle" font-size="10" font-weight="700" fill="#fff">79.3%</text><rect x="432.9" y="184" width="21.8" height="17" fill="#cbd5e1"/><text x="463" y="196" font-size="10.5" fill="#475569">13.9% HW+Mix</text></svg></div>
+      </div>
+      <div>
+        <h3>4. Openness Culture (Raw Open vs Upon Request)</h3>
+        <div class="svg-wrap"><svg viewBox="0 0 540 226" role="img"><rect x="10" y="6" width="10" height="10" rx="2" fill="#2563eb"/><text x="24" y="15" font-size="10.5" fill="#475569">Raw Open Code/Data</text><rect x="147.60000000000002" y="6" width="10" height="10" rx="2" fill="#b45309"/><text x="161.60000000000002" y="15" font-size="10.5" fill="#475569">Upon Request</text><rect x="248.00000000000003" y="6" width="10" height="10" rx="2" fill="#cbd5e1"/><text x="262.0" y="15" font-size="10.5" fill="#475569">Not Stated</text><text x="127" y="46" text-anchor="end" font-size="11.5" font-weight="600" fill="#0f172a">chem-ph (400)</text><rect x="135.0" y="34" width="171.2" height="17" fill="#2563eb"/><text x="220.6" y="46" text-anchor="middle" font-size="10" font-weight="700" fill="#fff">53.5%</text><rect x="306.2" y="34" width="2.6" height="17" fill="#b45309"/><rect x="308.8" y="34" width="146.6" height="17" fill="#cbd5e1"/><text x="382.0" y="46" text-anchor="middle" font-size="10" font-weight="700" fill="#fff">45.8%</text><text x="463" y="46" font-size="10.5" fill="#475569">53.5% raw open</text><text x="127" y="76" text-anchor="end" font-size="11.5" font-weight="600" fill="#0f172a">ins-det (400)</text><rect x="135.0" y="64" width="137.6" height="17" fill="#2563eb"/><text x="203.8" y="76" text-anchor="middle" font-size="10" font-weight="700" fill="#fff">43.0%</text><rect x="272.6" y="64" width="11.2" height="17" fill="#b45309"/><rect x="283.8" y="64" width="171.2" height="17" fill="#cbd5e1"/><text x="369.4" y="76" text-anchor="middle" font-size="10" font-weight="700" fill="#fff">53.5%</text><text x="463" y="76" font-size="10.5" fill="#475569">43.0% raw open</text><text x="127" y="106" text-anchor="end" font-size="11.5" font-weight="600" fill="#0f172a">quant-ph (794)</text><rect x="135.0" y="94" width="113.6" height="17" fill="#2563eb"/><text x="191.8" y="106" text-anchor="middle" font-size="10" font-weight="700" fill="#fff">35.5%</text><rect x="248.6" y="94" width="22.7" height="17" fill="#b45309"/><rect x="271.3" y="94" width="183.7" height="17" fill="#cbd5e1"/><text x="363.2" y="106" text-anchor="middle" font-size="10" font-weight="700" fill="#fff">57.4%</text><text x="463" y="106" font-size="10.5" fill="#475569">35.5% raw open</text><text x="127" y="136" text-anchor="end" font-size="11.5" font-weight="600" fill="#0f172a">app-ph (787)</text><rect x="135.0" y="124" width="83.8" height="17" fill="#2563eb"/><text x="176.9" y="136" text-anchor="middle" font-size="10" font-weight="700" fill="#fff">26.2%</text><rect x="218.8" y="124" width="34.2" height="17" fill="#b45309"/><rect x="253.1" y="124" width="202.2" height="17" fill="#cbd5e1"/><text x="354.2" y="136" text-anchor="middle" font-size="10" font-weight="700" fill="#fff">63.2%</text><text x="463" y="136" font-size="10.5" fill="#475569">26.2% raw open</text><text x="127" y="166" text-anchor="end" font-size="11.5" font-weight="600" fill="#0f172a">optics (792)</text><rect x="135.0" y="154" width="77.4" height="17" fill="#2563eb"/><text x="173.7" y="166" text-anchor="middle" font-size="10" font-weight="700" fill="#fff">24.2%</text><rect x="212.4" y="154" width="61.1" height="17" fill="#b45309"/><text x="243.0" y="166" text-anchor="middle" font-size="10" font-weight="700" fill="#fff">19.1%</text><rect x="273.6" y="154" width="181.4" height="17" fill="#cbd5e1"/><text x="364.3" y="166" text-anchor="middle" font-size="10" font-weight="700" fill="#fff">56.7%</text><text x="463" y="166" font-size="10.5" fill="#475569">19.1% upon_req</text><text x="127" y="196" text-anchor="end" font-size="11.5" font-weight="600" fill="#0f172a">eess.SY (397)</text><rect x="135.0" y="184" width="69.4" height="17" fill="#2563eb"/><text x="169.7" y="196" text-anchor="middle" font-size="10" font-weight="700" fill="#fff">21.7%</text><rect x="204.4" y="184" width="250.6" height="17" fill="#cbd5e1"/><text x="329.7" y="196" text-anchor="middle" font-size="10" font-weight="700" fill="#fff">78.3%</text><text x="463" y="196" font-size="10.5" fill="#475569">78.3% not_stated</text></svg></div>
+        <p style="font-size:0.78rem;color:var(--subtle);margin:6px 0 0;">Phase 2 OOD/noise tested: <code>chem-ph</code> 25.8%, <code>ins-det</code> 22.8%, <code>eess.SY</code> 20.7%. Speed+Accuracy vs. Classical (merged enum &mdash; non-comparable to Phase 1-B break-even): <code>chem-ph</code> 37.3%, <code>ins-det</code> 28.0%, <code>eess.SY</code> 26.2%.</p>
+      </div>
+    </div>
+    <div style="overflow-x:auto;margin-top:14px;">
+      <table>
+        <thead><tr><th>Domain</th><th class="num">Extracted N (Prim/Top-Up)</th><th class="num">HTML/PDF/Fail</th><th class="num">HW+Mixed</th><th class="num">Pure HW</th><th class="num">Sim+Toy</th><th class="num">Raw Open</th><th class="num">upon_req</th><th class="num">not_stated</th><th>Top Role</th></tr></thead>
+        <tbody>
+          <tr><td><a href="deepdive-optics.html"><code>physics.optics</code></a></td><td class="num">792 (792/0)</td><td class="num">480/315/5</td><td class="num"><strong>58.3%</strong> (462)</td><td class="num">34.0%</td><td class="num">38.5%</td><td class="num">24.2%</td><td class="num"><strong>19.1%</strong></td><td class="num">56.7%</td><td>Device/HW (36.6%)</td></tr>
+          <tr><td><a href="deepdive-app-ph.html"><code>physics.app-ph</code></a></td><td class="num">787 (242/545)</td><td class="num">490/300/10</td><td class="num"><strong>56.3%</strong> (443)</td><td class="num">29.5%</td><td class="num">37.6%</td><td class="num">26.2%</td><td class="num">10.7%</td><td class="num">63.2%</td><td>Device/HW (30.2%)</td></tr>
+          <tr><td><a href="deepdive-ins-det.html"><code>physics.ins-det</code></a></td><td class="num">400 (324/76)</td><td class="num">354/46/0</td><td class="num"><strong>55.0%</strong> (220)</td><td class="num"><strong>34.8%</strong></td><td class="num">40.8%</td><td class="num">43.0%</td><td class="num">3.5%</td><td class="num">53.5%</td><td><strong>Meas./Diag. (60.0%)</strong></td></tr>
+          <tr><td><a href="deepdive-quant-ph.html"><code>quant-ph</code></a></td><td class="num">794 (794/0)</td><td class="num">755/42/3</td><td class="num">20.2% (160)</td><td class="num">5.7%</td><td class="num"><strong>77.0%</strong></td><td class="num">35.5%</td><td class="num">7.1%</td><td class="num">57.4%</td><td>Theory/Alg. (56.3%)</td></tr>
+          <tr><td><a href="deepdive-chem-ph.html"><code>physics.chem-ph</code></a></td><td class="num">400 (400/0)</td><td class="num">326/74/0</td><td class="num">16.8% (67)</td><td class="num"><strong>2.3%</strong></td><td class="num"><strong>77.8%</strong></td><td class="num"><strong>53.5%</strong></td><td class="num">0.8%</td><td class="num">45.8%</td><td>Theory/Alg. (50.0%)</td></tr>
+          <tr><td><a href="deepdive-eess-sy.html"><code>eess.SY</code></a></td><td class="num">397 (397/0)</td><td class="num">359/38/3</td><td class="num">13.9% (55)</td><td class="num">6.0%</td><td class="num"><strong>79.3%</strong></td><td class="num"><strong>21.7%</strong></td><td class="num"><strong>0.0%</strong></td><td class="num"><strong>78.3%</strong></td><td><strong>Control/Cal. (56.7%)</strong></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+</main>
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-col"><h4>cond-mat Series</h4><ul><li><a href="part1-macro-map.html">Part 1: 10-Year Macro Map</a></li><li><a href="part2-recent-pulse.html">Part 2: Recent Pulse</a></li><li><a href="part3-fulltext-evidence.html">Part 3: Full-Text Audit</a></li><li><a href="deepdive-sdl.html">Deep-Dive A: SDL (82)</a></li><li><a href="deepdive-whitespace-csflow.html">Deep-Dive B: Whitespace & CS (821)</a></li></ul></div>
+    <div class="footer-col"><h4>Core Physics</h4><ul><li><a href="cross4-physics-map.html">4-Domain Synthesis Map</a></li><li><a href="deepdive-app-ph.html">Applied Physics (787)</a></li><li><a href="deepdive-optics.html">Optics & Photonics (792)</a></li><li><a href="deepdive-quant-ph.html">Quantum Physics (794)</a></li><li><a href="deepaudit-agentic-diffsim.html">Deep Audits: Agentic & DiffSim (614)</a></li></ul></div>
+    <div class="footer-col"><h4>Adjacent Fields</h4><ul><li><a href="adjacent-fields-map.html">7-Domain & Adjacent Synthesis</a></li><li><a href="deepdive-chem-ph.html">Chemical Physics (400)</a></li><li><a href="deepdive-ins-det.html">Instrumentation & Detectors (400)</a></li><li><a href="deepdive-eess-sy.html">Systems & Control (397)</a></li></ul></div>
+    <div class="footer-col"><h4>Observatory &amp; Methods</h4><ul><li><a href="index.html">Overview Directory</a></li><li><a href="methodology-and-caveats.html">Methodology, Benchmarks &amp; Caveats</a></li><li><span style="color:var(--subtle);">v0.5 &middot; 16 static pages &middot; 0 external CDNs</span></li></ul></div>
+  </div>
+</footer>
+<script>
+document.addEventListener('click',function(e){document.querySelectorAll('nav.nav-groups details[open]').forEach(function(d){if(!d.contains(e.target))d.removeAttribute('open');});});
+</script>
+</body>
+</html>
